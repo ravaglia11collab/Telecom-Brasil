@@ -82,6 +82,13 @@ input[type=range]{accent-color:var(--acc)}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:13.5px}
 .bar .tr{height:14px;background:var(--soft);display:flex;border-radius:2px;overflow:hidden}.bar .tr i{display:block;height:100%}
 .bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+svg .nd{cursor:pointer}svg .nd rect{fill:var(--bg);stroke:var(--line);stroke-width:1.2}svg .nd text{fill:var(--ink)}svg .nd .sm{fill:var(--mut);font-size:11px}
+svg .nd.on rect{fill:var(--accs);stroke:var(--acc);stroke-width:2}svg .nd.hl rect{stroke:var(--acc);stroke-width:2}svg .nd.dim{opacity:.35}
+svg .ed{stroke:var(--mut);stroke-width:1.3;fill:none}svg .ed.on{stroke:var(--acc);stroke-width:2.4}svg .ed.dim{opacity:.2}svg .fl{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{font:13.5px "Times New Roman",Tinos,serif;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tl{list-style:none;padding:0;margin:8px 0;border-left:2px solid var(--line)}.tl li{position:relative;padding:0 0 12px 16px;font-size:14px}.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--acc)}.tl b{display:block;font-size:13px;color:var(--mut)}
+.det{border:1px solid var(--line);padding:14px 16px}.det h3{margin-top:0}.det dl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 12px;font-size:14px;margin:8px 0}.det dt{color:var(--mut)}.det dd{margin:0}
+td.tx{text-align:left}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 summary{cursor:pointer;min-height:30px;font-weight:700;color:var(--acc)}
 .scroll{overflow-x:auto}
@@ -108,7 +115,7 @@ header{border-bottom:1px solid var(--line)}
   <div class="sidehd"><span>Telecom Brasil<small>Monitor setorial</small></span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
   <div class="grp">Empresas</div><a href="#empresas">Resultados</a><a href="#kpis">Indicadores operacionais</a>
   <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#ma">M&amp;A e torres</a><a href="#macro">Macro e pares globais</a>
-  <div class="grp">Mercado</div><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#precos">Preços e planos</a><a href="#mercado">Portabilidade e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
+  <div class="grp">Mercado</div><a href="#cadeia">Cadeia de valor</a><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#precos">Preços e planos</a><a href="#mercado">Portabilidade e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
   <div class="grp">Outros</div><a href="#noticias">Notícias</a><a href="#mudancas">Pedir mudanças</a><a href="#fontes">Fontes</a>
 </nav>
 <button class="tog" id="open" aria-label="Mostrar índice">Índice ›</button>
@@ -373,6 +380,10 @@ function valuation(){
 let prT='Pós';
 const PT=[['Pós','Pós-pago'],['Família','Família'],['Controle','Controle'],['Digital','Digitais (NuCel, Inter)'],['Pré','Pré-pago 30 dias'],['Fibra','Fibra']];
 function precos(){
+  $('#p-precos').innerHTML=`<div class="wrap"><div id="pr-planos"></div><div id="pr-forma"></div></div>`;
+  planos();forma();
+}
+function planos(){
   const P=D.precos,fib=prT==='Fibra',gu=fib?'Mega':'GB',ul=fib?'R$ por 100 Mega':'R$ por GB';
   const uv=r=>r[4]?(fib?r[3]/r[4]*100:r[3]/r[4]):null,R2=v=>'R$ '+nf(v,2);
   const rows=P.rows.filter(r=>r[1]===prT).sort((a,b)=>a[3]-b[3]),ops=[...new Set(rows.map(r=>r[0]))];
@@ -381,7 +392,7 @@ function precos(){
   const mob=P.rows.filter(r=>!['Fibra','Família'].includes(r[1])&&r[4]),mops=[...new Set(mob.map(r=>r[0]))];
   const srcs=[...new Set(P.rows.map(r=>r[6]))];
   const lab=r=>r[2].replace(r[0]+' ','');
-  $('#p-precos').innerHTML=`<div class="wrap"><h2>Preços e planos das operadoras</h2>
+  $('#pr-planos').innerHTML=`<h2>Preços e planos das operadoras</h2>
   <p class="sub">Preço de vitrine de cada plano, para quem contrata hoje, sem aparelho. ${esc(P.city)}, coletado em ${esc(P.asof)}; atualizado todo mês.</p>
   <div class="ctl"><div class="seg" role="group" aria-label="Tipo de plano">${PT.map(([k,l])=>`<button data-pt="${k}" aria-pressed="${k===prT}">${l}</button>`).join('')}</div></div>
   ${legend(ops)}
@@ -390,11 +401,72 @@ function precos(){
    <h3 style="margin-top:22px" id="preco-resumo">Resumo por operadora</h3>
    <div class="scroll"><table><thead><tr><th>Operadora</th><th>Planos</th><th>Menor preço</th><th>Maior preço</th><th>Menor ${ul}</th></tr></thead><tbody>${sum.map(s=>`<tr><td><b style="color:${col(s[0])}">${esc(s[0])}</b></td><td>${s[1]}</td><td>${R2(s[2])}</td><td>${R2(s[3])}</td><td>${s[4]==null?'—':R2(s[4])}</td></tr>`).join('')}</tbody></table></div></div></div>
   <h3 style="margin-top:28px" id="preco-curva">Planos móveis de uma linha: preço x GB (pós, controle, digitais e pré)</h3>${legend(mops)}<div class="fig tall" id="pr1"></div>
-  <details><summary>Ver todos os planos coletados</summary><div class="scroll"><table><thead><tr><th>Operadora</th><th>Tipo</th><th>Plano</th><th>R$/mês</th><th>GB ou Mega</th><th>O que inclui</th><th>Fonte</th></tr></thead><tbody>${P.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(lab(r))}</td><td>${nf(r[3],2)}</td><td>${r[4]==null?'—':nf(r[4])}</td><td style="text-align:left">${esc(r[5])}</td><td>${ref(r[6])}</td></tr>`).join('')}</tbody></table></div></details>
+  <details><summary>Ver todos os planos coletados</summary><div class="scroll"><table><thead><tr><th>Operadora</th><th>Tipo</th><th>Plano</th><th>R$/mês</th><th>GB ou Mega</th><th>O que inclui</th><th>Fonte</th></tr></thead><tbody>${P.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(lab(r))}</td><td>${nf(r[3],2)}</td><td>${r[4]==null?'—':nf(r[4])}</td><td class="tx">${esc(r[5])}</td><td>${ref(r[6])}</td></tr>`).join('')}</tbody></table></div></details>
   <ul class="note">${P.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
-  ${srcBlock(srcs)}</div>`;
-  $('#p-precos').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{prT=b.dataset.pt;precos()});
+  ${srcBlock(srcs)}`;
+  $('#pr-planos').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{prT=b.dataset.pt;planos()});
   scatter($('#pr1'),{pts:mob.map(r=>({x:r[4],y:r[3],c:col(r[0]),lab:r[2]})),xfmt:v=>nf(v)+' GB',yfmt:v=>'R$ '+nf(v),xl:'GB por mês (com bônus)',yl:'R$ por mês'});
+}
+
+/* ---------- Formação de preço: quem paga o quê a quem ---------- */
+let flSel=null;
+const FN={'Cliente':[90,210],'Governo':[300,50],'Operadora':[400,210],'MVNO':[250,370],'Torreira':[720,40],'Rede neutra':[740,115],'Conteúdo (OTTs)':[760,190],'Fornecedores':[750,265],'Data centers e cabos':[720,340]};
+function forma(){
+  const C=D.cadeia,F=C.flows;
+  const hit=f=>!flSel||f[0]===flSel||f[1]===flSel;
+  const nodes=Object.entries(FN).map(([n,[x,y]])=>{const w=n.length>12?150:118;return `<g class="nd fl${flSel===n?' on':''}${flSel&&flSel!==n&&!F.some(f=>hit(f)&&(f[0]===n||f[1]===n))?' dim':''}" data-n="${esc(n)}"><rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="3"/><text x="${x}" y="${y+5}" text-anchor="middle">${esc(n)}</text></g>`}).join('');
+  const edge=(f,i)=>{const a=FN[f[0]],b=FN[f[1]];if(!a||!b)return '';const on=flSel&&hit(f),cls=`ed${on?' on':''}${flSel&&!hit(f)?' dim':''}`;
+    if(f[0]===f[1])return `<path class="${cls}" d="M${a[0]-30},${a[1]-18} C${a[0]-40},${a[1]-80} ${a[0]+40},${a[1]-80} ${a[0]+30},${a[1]-18}" marker-end="url(#ah)"/>`;
+    const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,o=Math.abs(ux)>.8?62:24;return `<line class="${cls}" x1="${a[0]+ux*o}" y1="${a[1]+uy*20}" x2="${b[0]-ux*(o+6)}" y2="${b[1]-uy*24}" marker-end="url(#ah)"/>`};
+  const rows=F.filter(hit);
+  $('#pr-forma').innerHTML=`<h2 style="margin-top:44px" id="quem-paga">Quem paga o quê a quem</h2>
+  <p class="sub">Cada seta é um pagamento: sai de quem paga e aponta para quem recebe. Clique numa caixa para ver só os pagamentos dela; clique de novo para ver todos.</p>
+  <div style="margin:10px 0 14px"><svg viewBox="0 0 860 410" role="img" aria-label="Fluxo de pagamentos no setor" style="width:100%;height:auto;display:block;font-size:13px">
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>
+   ${F.map(edge).join('')}${nodes}</svg></div>
+  <div class="scroll"><table><thead><tr><th class="tx">Quem paga → quem recebe</th><th class="tx">Pelo quê</th><th class="tx">Como o preço se forma</th><th class="tx">Regra e números</th><th>Fonte</th></tr></thead>
+  <tbody>${rows.map(f=>`<tr><td class="tx"><b>${esc(f[0])}</b> → <b>${esc(f[1])}</b></td><td class="tx">${esc(f[2])}</td><td class="tx">${esc(f[3])}</td><td class="tx">${esc(f[4])}</td><td>${f[5].map(ref).join(' ')}</td></tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:44px" id="anatel">O que a Anatel regula no preço</h2>
+  <p class="sub">No varejo o preço é livre; a Anatel regula a forma da oferta, o atacado entre operadoras e o espectro.</p>
+  <div class="scroll"><table><thead><tr><th class="tx">Serviço</th><th class="tx">Regime</th><th class="tx">Preço</th><th class="tx">O que a regra exige</th><th>Fonte</th></tr></thead>
+  <tbody>${C.reg.map(r=>`<tr><td class="tx"><b>${esc(r[0])}</b></td><td class="tx">${esc(r[1])}</td><td class="tx">${esc(r[2])}</td><td class="tx">${esc(r[3])}</td><td>${r[4].map(ref).join(' ')}</td></tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:44px" id="preco-hist">Linha do tempo: preços antes e depois da saída da Oi</h2>
+  <ul class="tl">${C.hist.map(h=>`<li><b>${esc(h[0])}</b>${esc(h[1])} ${h[2].map(ref).join(' ')}</li>`).join('')}</ul>
+  ${srcBlock([...F.flatMap(f=>f[5]),...C.reg.flatMap(r=>r[4]),...C.hist.flatMap(h=>h[2])])}`;
+  $('#pr-forma').querySelectorAll('.fl').forEach(g=>g.onclick=()=>{const n=g.dataset.n;flSel=flSel===n?null:n;forma()});
+}
+
+/* ---------- Cadeia de valor ---------- */
+let elSel='oper',coSel=null;
+const EP={ott:[260,34],cabo:[125,120],dc:[395,120],fibra:[260,206],torre:[125,292],acesso:[395,292],oper:[260,378],mvno:[125,464],cli:[260,550]};
+function cadeia(){
+  const C=D.cadeia,E=C.elos,em=Object.fromEntries(E.map(e=>[e.id,e])),co=coSel?C.links.find(l=>l[0]===coSel):null;
+  const W=210,H=58,act=id=>co?co[2].includes(id):false;
+  const ed=C.edges.map(([a,b])=>{const p=EP[a],q=EP[b];let x1,y1,x2,y2;if(Math.abs(p[1]-q[1])<5){x1=p[0]+W/2;y1=p[1];x2=q[0]-W/2-4;y2=q[1]}else{x1=p[0]+(q[0]-p[0])*.25;y1=p[1]+H/2;x2=q[0]-(q[0]-p[0])*.15;y2=q[1]-H/2-4}
+    const on=a===elSel||b===elSel;return `<line class="ed${on?' on':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah2)"/>`}).join('');
+  const nd=E.map(e=>{const [x,y]=EP[e.id];return `<g class="nd${e.id===elSel?' on':''}${act(e.id)?' hl':''}${co&&!act(e.id)&&e.id!==elSel?' dim':''}" data-e="${e.id}" tabindex="0" role="button" aria-label="${esc(e.n)}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="3"/><text x="${x}" y="${y-3}" text-anchor="middle" style="font-weight:700">${esc(e.n)}</text><text class="sm" x="${x}" y="${y+15}" text-anchor="middle">${esc(e.s)}</text></g>`}).join('');
+  const e=em[elSel];
+  let extra='';
+  if(e.data==='towers'){const T=F3().towers;extra=`<h3 style="margin-top:14px">Torres por empresa independente (mil)</h3>${hbars(T.rows.map(r=>[r[0],r[1]/1000,'var(--Outros)',r[2]]),{fmt:v=>nf(v,1)+' mil',lab:'12em',val:'5em'})}`}
+  if(e.data==='margens'){const F=D.fin,i=F.years.indexOf('2025'),cs=['Vivo','TIM','Claro','Brisanet','Unifique','Desktop'].filter(c=>F.a[c]&&F.a[c].rec[i]);extra=`<h3 style="margin-top:14px">Margem EBITDA em 2025</h3>${hbars(cs.map(c=>[c,F.a[c].ebitda[i]/F.a[c].rec[i]*100]),{fmt:v=>pct(v),lab:'7em',val:'4.5em'})}<p class="note">Calculada com os resultados da aba Resultados.</p>`}
+  if(e.data==='mvno'&&A.mvno){const M=A.mvno.ph,ks=Object.keys(M).filter(k=>!['Algar','Brisanet','Unifique'].includes(k)).map(k=>[k,M[k].at(-1)]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);extra=`<h3 style="margin-top:14px">Telefones por empresa na base da Anatel (${mlab(A.lastm)}, mil)</h3>${hbars(ks.map(([k,v])=>[k,v/1e3]),{fmt:v=>nf(v)+' mil',lab:'8em',val:'6em'})}`}
+  const srcs=[...e.num.flatMap(n=>n[2]),...(e.data==='towers'?['torSP','torMQ']:[]),...(e.data==='mvno'?['anaDA']:[])];
+  $('#p-cadeia').innerHTML=`<div class="wrap"><h2>Cadeia de valor das telecomunicações</h2>
+  <p class="sub">O caminho do dado, do conteúdo até o cliente. Clique num elo para ver quem faz o quê, quem cobra de quem, os números e onde fica. Embaixo, escolha uma empresa para ver em quais elos ela está.</p>
+  <div class="g2"><div><svg viewBox="0 0 520 590" role="img" aria-label="Elos da cadeia de valor" style="width:100%;height:auto;display:block;font-size:14px">
+   <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>${ed}${nd}</svg>
+   <p class="note">Setas: sentido em que o serviço é entregue. Por baixo de tudo: fornecedores de equipamento (Ericsson, Huawei, Nokia) e a Anatel (espectro e licenças).</p></div>
+  <div class="det" id="cad-det"><h3>${esc(e.n)}</h3><p style="margin:0">${esc(e.faz)}</p>
+   <dl><dt>Quem são</dt><dd>${e.quem.map(esc).join(', ')}</dd><dt>Cobra</dt><dd>${esc(e.cobra)}</dd><dt>Paga</dt><dd>${esc(e.paga)}</dd><dt>Onde fica</dt><dd>${esc(e.geo)}</dd></dl>
+   <table><tbody>${e.num.map(n=>`<tr><td class="tx">${esc(n[0])}</td><td class="tx"><b>${esc(n[1])}</b> ${n[2].map(ref).join(' ')}</td></tr>`).join('')}</tbody></table>${extra}</div></div>
+  <h2 style="margin-top:40px" id="cad-ligacoes">Quem está ligado a quem</h2>
+  <p class="sub">Controladores e participações em mais de um elo. Clique numa empresa para destacar os elos onde ela atua.</p>
+  <div class="chips">${C.links.map(l=>`<button data-co="${esc(l[0])}" aria-pressed="${l[0]===coSel}">${esc(l[0])}</button>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th class="tx">Empresa</th><th class="tx">Controlador</th><th class="tx">Elos</th><th class="tx">Ligações</th><th>Fonte</th></tr></thead><tbody>${C.links.map(l=>`<tr${l[0]===coSel?' style="background:var(--accs)"':''}><td class="tx"><b>${esc(l[0])}</b></td><td class="tx">${esc(l[1])}</td><td class="tx">${l[2].map(i=>esc(em[i].n)).join(', ')}</td><td class="tx">${esc(l[3])}</td><td>${l[4].map(ref).join(' ')}</td></tr>`).join('')}</tbody></table></div>
+  ${srcBlock([...srcs,...C.links.flatMap(l=>l[4])])}</div>`;
+  const P=$('#p-cadeia');
+  P.querySelectorAll('[data-e]').forEach(g=>{const go=()=>{elSel=g.dataset.e;cadeia()};g.onclick=go;g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}});
+  P.querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{coSel=coSel===b.dataset.co?null:b.dataset.co;cadeia()});
 }
 
 /* ---------- Mercado: portabilidade e MVNOs ---------- */
@@ -575,8 +647,8 @@ function mudancas(){
   </div></div>`;
 }
 
-const TABS=['empresas','kpis','valuation','ma','macro','radar','mapa','regionais','precos','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
-const RUN={empresas,kpis,valuation,ma,macro,radar,mapa,regionais,precos,mercado,qualidade,espectro,noticias,mudancas,fontes};
+const TABS=['empresas','kpis','valuation','ma','macro','radar','mapa','regionais','cadeia','precos','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
+const RUN={empresas,kpis,valuation,ma,macro,radar,mapa,regionais,cadeia,precos,mercado,qualidade,espectro,noticias,mudancas,fontes};
 function route(){
   const h=location.hash.slice(1),t=TABS.includes(h)?h:'empresas';scrollTo(0,0);
   TABS.forEach(x=>$('#p-'+x).classList.toggle('on',x===t));
