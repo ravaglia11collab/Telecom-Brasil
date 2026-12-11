@@ -1,0 +1,51 @@
+TIM Controle 2020T3: página sem preços em texto (card de plano renderizado com valores vazios: "R$ , /mês")
+TIM Controle 2020T4: página sem preços em texto (card de plano renderizado com valores vazios: "R$ , /mês")
+TIM Controle 2021T1: página sem preços em texto (card de plano renderizado com valores vazios: "R$ , /mês")
+TIM Controle 2021T2: sem snapshot no Wayback
+TIM Controle 2021T3: sem snapshot no Wayback
+TIM Controle 2021T4: sem snapshot no Wayback
+TIM Controle 2023T2: sem snapshot no Wayback
+TIM Controle 2023T3: sem snapshot no Wayback
+TIM Controle 2024T2: sem snapshot no Wayback
+TIM Controle 2024T3: sem snapshot no Wayback
+TIM Controle 2024T4: sem snapshot no Wayback
+TIM Controle 2025T1: sem snapshot no Wayback
+TIM Controle 2025T2: sem snapshot no Wayback
+TIM Controle 2026T2: sem snapshot no Wayback
+TIM Controle 2026T3: sem snapshot no Wayback
+TIM Pós 2020T3: página sem preços em texto (card de plano renderizado com valores vazios: "GB R$ ,")
+TIM Pós 2021T1: sem snapshot no Wayback
+TIM Pós 2021T3: sem snapshot no Wayback
+TIM Pós 2021T4: sem snapshot no Wayback
+TIM Pós 2023T2: sem snapshot no Wayback
+TIM Pós 2023T4: sem snapshot no Wayback
+TIM Pós 2024T1: sem snapshot no Wayback
+TIM Pós 2024T2: sem snapshot no Wayback
+TIM Pós 2024T4: sem snapshot no Wayback
+TIM Pós 2025T1: sem snapshot no Wayback
+TIM Pós 2025T2: sem snapshot no Wayback
+TIM Pós 2025T3: sem snapshot no Wayback
+TIM Pós 2025T4: sem snapshot no Wayback
+TIM Pós 2026T1: sem snapshot no Wayback
+TIM Pós 2026T2: sem snapshot no Wayback
+TIM Pós 2026T3: página sem preços em texto (cards TIM Black listam só GB, sem preço)
+TIM Pós 2026T4: sem snapshot no Wayback
+TIM Pré 2020T3: página sem preços em texto
+TIM Pré 2020T4: página sem preços em texto
+TIM Pré 2021T1: página sem preços em texto
+TIM Pré 2021T2: sem snapshot no Wayback
+TIM Pré 2021T3: sem snapshot no Wayback
+TIM Pré 2021T4: sem snapshot no Wayback
+TIM Pré 2022T1: página sem preços de oferta em texto (só botões de valor de recarga R$ 15/R$ 30, sem benefícios associados)
+TIM Pré 2022T2: página sem preços de oferta em texto (só botões de valor de recarga R$ 15/R$ 20/R$ 30, sem benefícios associados)
+TIM Pré 2023T3: sem snapshot no Wayback
+TIM Pré 2023T4: sem snapshot no Wayback
+TIM Pré 2024T4: sem snapshot no Wayback
+TIM Pré 2025T1: página sem preços em texto (cards TIM Pré listam GB sem valor de recarga)
+TIM Pré 2025T2: página sem preços em texto (TIM Pré XIP sem cards com valor)
+TIM Pré 2025T3: sem snapshot no Wayback
+TIM Pré 2025T4: página sem preços em texto (cards TIM Pré XIP Plus listam só GB)
+TIM Pré 2026T1: página sem preços em texto (TIM Pré XIP sem cards com valor)
+TIM Pré 2026T2: sem snapshot no Wayback
+TIM Pré 2026T3: página sem preços em texto (cards TIM Pré XIP Plus listam só GB; banner "Recarregue R$30" sem franquia)
+TIM Pré 2026T4: sem snapshot no Wayback

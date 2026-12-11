@@ -15,7 +15,7 @@ Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das
 | `munGeo.json` | Malha (contorno) dos municípios para o mapa. |
 | `data.json` → chave `f3` | Dados da Fase 3 (M&A, torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade), montados por `scripts/fase3.py`. |
 | `alvos.json` | Provedores regionais de fibra avaliados como alvo de M&A para Vivo e TIM: acessos, overlap, convergência e acessos por município. Feito por `scripts/ma_bl.py`. |
-| `data.json` → `plansHist` | Histórico trimestral de planos móveis desde 2020 (Wayback Machine), com link de cada página. Montado por `scripts/merge_planos.py`. |
+| `data.json` → `plansHist` | Histórico trimestral de planos móveis desde 2020 (Wayback Machine), com link de cada página. Montado por `scripts/merge_planos.py`. Alimenta a aba **Pricing tracker** (`#precos`). Link direto para um segmento e trimestre: `?seg=Pós&q=2021T4#precos`. |
 | `data.json` → `kpiQ` | ARPU, churn, bases e receita trimestrais de 1T24 a 3T26, com fonte por número. Montado por `scripts/merge_kpiq.py`. |
 | `data.json` → `mav` | Transações de provedores usadas no valuation dos alvos, caixa dos compradores e EBITDA dos provedores listados. Montado por `scripts/merge_mav.py`. |
 | `scripts/` | Scripts Python que baixam e montam os dados da Anatel e dos RIs (veja `scripts/README.md`). Não são necessários para ver o site. |
@@ -110,7 +110,8 @@ Para funcionar, faça uma vez no GitHub: **Settings → Actions → General → 
 - Churn não está disponível de forma comparável.
 - O FCL da TIM é *operating free cash flow*, não comparável ao das outras.
 - A NuCel aparece dentro da Claro nas bases da Anatel.
-- Planos de preço: a foto atual é de São Paulo em 09/12/2026. O histórico trimestral desde 2020 vem de páginas arquivadas no Wayback Machine; trimestres sem página legível estão listados como "a preencher" no site.
+- Planos de preço: São Paulo, uma leitura por trimestre desde 2020, de páginas arquivadas no Wayback Machine e de notícias; trimestres sem página legível estão listados como "a preencher" no site.
+- Pricing tracker: trimestre sem leitura (ou com leitura parcial, menos de 1/3 dos planos normais da operadora) repete o último dado visto, em linha tracejada e com aviso no tooltip; não é estimativa. As manchetes comparam o mesmo plano (mesma franquia ou mesmo preço) entre as duas últimas leituras; mudança do plano de entrada só entra se as leituras forem de trimestres seguidos.
 - Claro (América Móvil) não divulga ARPU pós, pré, de fibra nem churn pós do Brasil, e arredonda o ARPU móvel para reais inteiros.
 - Alvos de M&A: overlap, convergência e EV estimado são cálculo nosso (definições na própria aba). O EV é uma ordem de grandeza: média de transações passadas, sem prêmio, sinergias ou dívida do alvo.
 - A Anatel publica dados mensais com defasagem; resultados das empresas são trimestrais.

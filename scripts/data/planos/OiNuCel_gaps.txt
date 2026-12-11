@@ -1,0 +1,33 @@
+LACUNAS - Oi Móvel (2020T1-2022T2) e NuCel (lançamento-2026T4)
+
+Oi Controle
+- Oi Controle 2021T2: não encontrado (havia o Controle Ilimitado R$ 99,90 com adesão até 01/05/2021, mas a fonte é de 23/03/2021 e foi registrada em 2021T1)
+- Oi Controle 2022T1: não encontrado (melhorplano.net afirma que a Oi deixou de oferecer planos de celular "desde fevereiro de 2022"; não há data oficial confirmada)
+- Oi Controle 2022T2: não encontrado (provavelmente fora de comercialização; venda da Oi Móvel aprovada pelo Cade em 09/02/2022 e concluída em abr/2022)
+
+Oi Pós
+- Oi Pós 2020T1: não encontrado (o único plano encontrado, Oi Mais Top 100GB R$ 129,90, é de 17/12/2019, fora do período; o Oi Controle 100GB R$ 129,90 de 05/02/2020 está na linha Controle)
+- Oi Pós 2020T2: não encontrado
+- Oi Pós 2020T3: não encontrado
+- Oi Pós 2021T2: não encontrado
+- Oi Pós 2022T1: não encontrado
+- Oi Pós 2022T2: não encontrado
+- Oi Pós 2021T1: preço COM fidelização do Pós Ilimitado não informado na fonte lida (só R$ 219,80 sem fidelização)
+
+Oi Pré
+- Oi Pré 2020T1: não encontrado
+- Oi Pré 2020T2: só bônus de recarga digital (franquia base não informada)
+- Oi Pré 2020T3: não encontrado
+- Oi Pré 2021T2: não encontrado
+- Oi Pré 2021T3: não encontrado
+- Oi Pré 2022T1: não encontrado
+- Oi Pré 2022T2: não encontrado
+
+NuCel (anúncio/lançamento oficial 29/10/2024 - Teletime; disponibilização a clientes a partir de 20/01/2025 - Mobile Time)
+- NuCel Controle 2025T2: não encontrado (provável continuidade da linha 15/20/35GB de jan/2025 até o release de 23/07/2025, mas sem fonte datada no trimestre)
+- NuCel Controle 2026T1: não encontrado (provável continuidade 25/30/40GB, sem fonte datada no trimestre)
+- NuCel Controle 2026T3: não encontrado (sem fonte datada no trimestre; a matéria do portaldeprefeitura que aparecia como 08/2026 é na verdade de 03/10/2025)
+- NuCel Pré: só encontrado na página oficial sem data (acessada 11/12/2026, registrada em 2026T4); data de lançamento do NuCel Pré não encontrada
+- NuCel bônus por plano: as fontes não separam franquia/bônus; "Reserva de GB" (1GB por vez para Ultravioleta/Croma/aniversário/gasto R$ 1.000) e GB extra Ultravioleta/Nubank+ sem quantidade definida - não registrados como gbBonus
+
+Fontes bloqueadas (não lidas, não usadas): tecnoblog.net (403), idec.org.br (403), tudocelular.com (429), estadao/tecmundo (bloqueado), seucreditodigital (403).
