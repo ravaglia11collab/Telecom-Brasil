@@ -1,0 +1,79 @@
+# Setor de telecom no Brasil
+
+Site interativo com dados do setor de telecomunicações brasileiro: participação de mercado (Anatel), resultados das operadoras (RIs), múltiplos de valuation, portabilidade, planos, qualidade e cobertura, mapa por município (incluindo 5G) e notícias.
+
+Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das empresas). Cada número no site traz o link da fonte.
+
+## O que tem em cada arquivo
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | O site inteiro: textos, layout, cores e o código que desenha os gráficos e o mapa. |
+| `data.json` | Dados das empresas: DRE, KPIs, fontes, proventos, múltiplos, portabilidade, planos, notícias. |
+| `anatel.json` | Séries mensais da Anatel: acessos móvel e banda larga, por UF, MVNOs, cobertura, reclamações e o contorno dos estados. |
+| `mun.json` | Acessos e 5G por município. |
+| `munGeo.json` | Malha (contorno) dos municípios para o mapa. |
+| `.nojekyll` | Arquivo vazio que avisa o GitHub Pages para publicar os arquivos como estão. Não apague. |
+
+## Como abrir no seu computador
+
+O site lê os arquivos `.json` com `fetch`, e o navegador bloqueia isso quando você só dá dois cliques no `index.html`. Por isso é preciso um "servidor local", que é simples:
+
+1. Baixe o repositório: no GitHub, botão verde **Code** → **Download ZIP**, e descompacte.
+2. Abra um terminal dentro da pasta (no Windows: clique com o botão direito na pasta → "Abrir no Terminal").
+3. Rode `python -m http.server 8000` (precisa ter Python instalado).
+4. Abra no navegador: http://localhost:8000
+
+Alternativa sem terminal: no VS Code, instale a extensão **Live Server** e clique em "Go Live".
+
+Se o GitHub Pages estiver ligado (abaixo), nada disso é necessário para só ver o site.
+
+## Onde mexer
+
+**Cores.** Ficam no começo do `index.html`, no bloco `:root{ ... }`. Cada empresa tem uma variável com duas cores, a do modo claro e a do modo escuro, por exemplo:
+
+```css
+--Vivo:light-dark(#660099,#b46cf0);
+```
+
+Troque o código hexadecimal (`#660099`) pela cor desejada. As cores gerais da página são `--bg` (fundo), `--ink` (texto), `--mut` (texto secundário) e `--line` (linhas).
+
+**Fonte.** A fonte serifada (Tinos, parecida com Times New Roman) vem do Google Fonts, no `<link>` do topo do `index.html`.
+
+**Dados.** Para atualizar um número, edite o `.json` correspondente (tabela acima). Cuidados:
+
+- Mantenha a estrutura: aspas duplas nos nomes, vírgula entre itens, nenhuma vírgula depois do último item de uma lista.
+- Números usam ponto como separador decimal (`12.5`, não `12,5`).
+- Ao mudar um dado, atualize também o campo de data (`asof`) e a fonte (`src`/`u`) para o site continuar mostrando de onde veio.
+- Se o site ficar em branco depois de uma edição, quase sempre é um erro de vírgula ou aspas no JSON. Cole o arquivo em um validador (por exemplo, jsonlint.com) para achar a linha.
+
+**Textos e seções.** Ficam no `index.html`. Cada seção tem um `id` (`mercado`, `empresas`, `valuation`, `mapa`, `qualidade`, `noticias` etc.), que é também o link do menu.
+
+## Como colocar o site no ar (GitHub Pages)
+
+O GitHub Pages publica o site de graça a partir deste repositório. É só fazer uma vez:
+
+1. Neste repositório, clique em **Settings** (aba de cima, com ícone de engrenagem).
+2. No menu da esquerda, clique em **Pages**.
+3. Em **Build and deployment** → **Source**, escolha **Deploy from a branch**.
+4. Em **Branch**, escolha **main** e a pasta **/ (root)**. Clique em **Save**.
+5. Espere 1 a 2 minutos e recarregue a página. Aparece no topo: "Your site is live at https://ravaglia11collab.github.io/Telecom-Brasil/".
+
+Depois disso, toda alteração salva na `main` (por exemplo, editando um arquivo direto no GitHub, com o ícone de lápis, e clicando em **Commit changes**) atualiza o site sozinha em 1 ou 2 minutos.
+
+Atenção: o repositório é público, então o site e os dados ficam visíveis para qualquer pessoa com o link.
+
+## Trabalhando em dupla
+
+- Para dar acesso de edição a um colega: **Settings** → **Collaborators** → **Add people**, e digite o usuário GitHub dele.
+- Para mudanças pequenas, editem direto no GitHub (ícone de lápis no arquivo).
+- Para mudanças maiores, ou se quiserem revisar antes de publicar, criem um branch e abram um *Pull Request*; o site só muda quando o PR for aceito na `main`.
+
+## Limites conhecidos dos dados
+
+- Claro não divulga capex, lucro líquido nem fluxo de caixa livre no Brasil.
+- Churn não está disponível de forma comparável.
+- O FCL da TIM é *operating free cash flow*, não comparável ao das outras.
+- A NuCel aparece dentro da Claro nas bases da Anatel.
+- Planos de preço são uma foto de São Paulo em 09/12/2026.
+- A Anatel publica dados mensais com defasagem; resultados das empresas são trimestrais.
