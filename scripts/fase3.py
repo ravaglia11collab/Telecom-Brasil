@@ -28,7 +28,6 @@ S.update({
  'l850':{'n':'TCU nega acordo na renovação do 850 MHz (Teletime)','u':'https://teletime.com.br/25/11/2026/tcu-nega-pactuacao-por-consenso-na-renovacao-das-faixas-de-850-mhz/','d':'25/11/2026'},
  'l5gcob':{'n':'Cobertura 5G chega a 2 mil cidades, acima do previsto (Agência Gov)','u':'https://agenciagov.ebc.com.br/noticias/202512/cobertura-5g-chega-a-mais-de-2-mil-cidades-e-avanca-em-ritmo-acima-do-previsto','d':'02/12/2025'},
  'l5ged':{'n':'Leilão do 5G: o que Claro, Vivo e TIM terão de cumprir (Tecnoblog)','u':'https://tecnoblog.net/especiais/leilao-do-5g-no-brasil-a-saga-ate-agora-e-o-que-falta-acontecer/','d':'edital de 2021'},
- 'fr26':{'n':'Telefônica Brasil, Formulário de Referência 2026 (itens 4.4 a 4.7)','u':'https://ri.telefonica.com.br/','d':'posição de 31/12/2025'},
  'copom':{'n':'Copom mantém Selic em 13,75% na última reunião de 2026 (Forbes)','u':'https://forbes.com.br/forbes-money/2026/12/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/','d':'dez/2026'},
  'pib25':{'n':'IBGE: PIB cresce 2,3% em 2025','u':'https://agenciadenoticias.ibge.gov.br/agencia-noticias/45969-pib-cresce-2-3-em-2025.html','d':'03/03/2026'},
  'ipca25':{'n':'IBGE: IPCA acumula 4,26% em 2025','u':'https://agenciadenoticias.ibge.gov.br/agencia-noticias/45613-ipca-em-dezembro-vai-a-0-33-e-acumula-4-26-em-2025.html','d':'09/01/2026'},
@@ -69,19 +68,6 @@ F['cron5g']=[['jul/2022','Capitais e DF'],['jul/2025','Cidades com mais de 500 m
 F['cron5gNote']='Cronograma resumido da obrigação de 3,5 GHz do edital do 5G, para Claro, Vivo e TIM (densidade de antenas cresce em cada etapa). Em dez/2025 a Anatel informou 2.019 municípios e 64,9% da população com 5G, acima da meta de 57,7% para 2027.'
 # regionais
 F['reg']=R
-# contingências Vivo (FR 2026, posição 31/12/2025) [grupo, descrição, R$ mi, chance]
-F['cont']=[
- ['Tributário','Ágio da compra da GVT e VPART (IRPJ/CSLL), 2011 a 2021: 7 autos somados',37032,'Possível'],
- ['Tributário','Ágios antigos (13 teleoperadoras, Navytree, TDBP), 2006 a 2012',1890,'Possível'],
- ['Tributário','ICMS e multas por obrigações acessórias e recarga pré-paga (2020)',4475,'Possível'],
- ['Tributário','PIS/COFINS: créditos extemporâneos de 2022',1157,'Possível'],
- ['Tributário','FUST: exclusão de interconexão e EILD da base',657,'Provável (provisionado)'],
- ['Regulatório','Ônus de renovação de autorizações e da concessão (Anatel), 7 ações',2269,'Misto'],
- ['Regulatório','Multa da Anatel com exigibilidade suspensa',663,'Remoto'],
- ['Cível','Marca "bina" (Lune) e patente do identificador de chamadas',None,'Possível, valor não estimado'],
-]
-F['contProv']=[['Regulatório (itens 4.4)',748.6],['Tributário (itens 4.4)',657.4],['Consumidor (cíveis em massa)',250.0],['Planos de expansão (PEX/PCT)',133.3]]
-F['contNote']='Valores envolvidos informados pela própria Vivo no Formulário de Referência 2026, posição de 31/12/2025. "Possível" não é provisionado no balanço. O maior valor é a disputa sobre a amortização fiscal do ágio da GVT: somando os autos, R$ 37 bi, cerca de um terço do valor de mercado. Um dos autos aparece no FR como "R$ 2,237 milhões"; tratamos como R$ 2.237 milhões, coerente com os demais. TIM e Claro ficam para a próxima versão.'
 # macro
 F['macro']={'years':['2021','2022','2023','2024','2025','2026'],
  'selic':[9.25,13.75,11.75,12.25,15.0,13.75],

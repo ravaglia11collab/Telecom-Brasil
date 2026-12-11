@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setor de telecom no Brasil</title>
-<meta name="claude:search" content="Painel interativo do setor de telecomunicações no Brasil para analistas de ações, com gráficos desde 2021: resultados de Vivo, TIM e Claro, múltiplos com simulador de preço, market share mensal da Anatel, mapa por município de móvel, banda larga e cobertura 5G, portabilidade, preços de planos, MVNOs, reclamações, notícias e retorno ao acionista. Cada empresa aparece na sua cor de marca, com tipografia serifada estilo jornal. Parecido com um monitor setorial de research de banco.">
+<meta name="claude:search" content="Painel interativo do setor de telecomunicações no Brasil para analistas de ações, com gráficos desde 2021: resultados de Vivo, TIM e Claro, múltiplos, M&A, market share mensal da Anatel, mapa por município de móvel, banda larga e cobertura 5G, preços e planos atuais de cada operadora, portabilidade, MVNOs, qualidade, espectro e notícias. Cada empresa aparece na sua cor de marca, com tipografia serifada estilo jornal. Parecido com um monitor setorial de research de banco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
    COLOUR and TYPE: papel branco, tinta preta; cores de marca só nos dados; Times New Roman (Tinos) em tudo.
    LAYOUT: números-chave no topo, abas por painel, gráfico primeiro e tabela recolhida embaixo. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111111,#eceae4);--mut:light-dark(#5d5d5d,#a3a19b);--line:light-dark(#dedcd6,#2c2e33);--soft:light-dark(#f1f4f9,#1a1d24);--acc:light-dark(#1f4e9c,#7aa2ff);--accs:light-dark(#eaf0fa,#1b2540);--side:236px;
---Vivo:light-dark(#660099,#b46cf0);--Claro:light-dark(#da291c,#ff6b5f);--TIM:light-dark(#004b9b,#5c9cf0);--Oi:light-dark(#c99700,#f0c419);--Brisanet:light-dark(#f26b21,#ff9358);--Desktop:light-dark(#00a3ad,#35d0d9);--Unifique:light-dark(#1e9e4a,#4fd07c);--Algar:light-dark(#7aa82e,#a6d65a);--Starlink:light-dark(#2b2b2b,#d8d8d8);--Outros:light-dark(#a9a9a9,#6d6d6d);--NuCel:light-dark(#820ad1,#c07cff);--Todas:light-dark(#111111,#eceae4);--Surf:light-dark(#e6007e,#ff5fb5);--Vero:light-dark(#5a2d82,#a77ad6);--Telecall:light-dark(#0099cc,#4cc3ee);--Datora:light-dark(#6b4f2a,#c9a46b);--Ligga:light-dark(#ff4f00,#ff8a4c)}
+--Vivo:light-dark(#660099,#b46cf0);--Claro:light-dark(#da291c,#ff6b5f);--TIM:light-dark(#004b9b,#5c9cf0);--Oi:light-dark(#c99700,#f0c419);--Brisanet:light-dark(#f26b21,#ff9358);--Desktop:light-dark(#00a3ad,#35d0d9);--Unifique:light-dark(#1e9e4a,#4fd07c);--Algar:light-dark(#7aa82e,#a6d65a);--Starlink:light-dark(#2b2b2b,#d8d8d8);--Outros:light-dark(#a9a9a9,#6d6d6d);--NuCel:light-dark(#b57bf2,#d3a8ff);--Todas:light-dark(#111111,#eceae4);--Surf:light-dark(#e6007e,#ff5fb5);--Vero:light-dark(#5a2d82,#a77ad6);--Telecall:light-dark(#0099cc,#4cc3ee);--Datora:light-dark(#6b4f2a,#c9a46b);--Ligga:light-dark(#ff4f00,#ff8a4c);--Inter:light-dark(#ff7a00,#ffa04d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Times New Roman",Tinos,Times,serif;overflow-x:clip}
@@ -106,9 +106,9 @@ header{border-bottom:1px solid var(--line)}
 </div></header>
 <nav class="side" id="tabs" aria-label="Índice">
   <div class="sidehd"><span>Telecom Brasil<small>Monitor setorial</small></span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
-  <div class="grp">Empresas</div><a href="#empresas">Resultados</a><a href="#kpis">Indicadores operacionais</a><a href="#acionista">Retorno ao acionista</a><a href="#riscos">Contingências</a>
+  <div class="grp">Empresas</div><a href="#empresas">Resultados</a><a href="#kpis">Indicadores operacionais</a>
   <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#ma">M&amp;A e torres</a><a href="#macro">Macro e pares globais</a>
-  <div class="grp">Mercado</div><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#mercado">Portabilidade, planos e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
+  <div class="grp">Mercado</div><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#precos">Preços e planos</a><a href="#mercado">Portabilidade e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
   <div class="grp">Outros</div><a href="#noticias">Notícias</a><a href="#mudancas">Pedir mudanças</a><a href="#fontes">Fontes</a>
 </nav>
 <button class="tog" id="open" aria-label="Mostrar índice">Índice ›</button>
@@ -121,7 +121,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=(v,d=0)=>v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=1)=>v==null||isNaN(v)?'—':nf(v,d)+'%';
-const ck=n=>n==='Oi/Nio'?'Oi':(['Vivo','Claro','TIM','Oi','Brisanet','Desktop','Unifique','Algar','Starlink','NuCel','Todas','Surf','Vero','Telecall','Datora','Ligga'].includes(n)?n:'Outros');
+const ck=n=>n==='Oi/Nio'?'Oi':n==='Inter Cel'?'Inter':(['Vivo','Claro','TIM','Oi','Brisanet','Desktop','Unifique','Algar','Starlink','NuCel','Todas','Surf','Vero','Telecall','Datora','Ligga'].includes(n)?n:'Outros');
 const col=n=>`var(--${ck(n)})`;
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
 const rgb=n=>{probe.style.color=col(n);const m=getComputedStyle(probe).color.match(/[\d.]+/g)||[150,150,150];return m.slice(0,3).map(Number)};
@@ -180,17 +180,23 @@ function barChart(el,{cats,series,yfmt=v=>nf(v),tfmt=yfmt,stack=false,nd=true}){
     el.firstChild.onmouseleave=hideTip;
   });
 }
-const mlab=m=>{const [y,mm]=m.split('-');return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm-1]+'/'+y.slice(2)};
-
-/* ---------- top ---------- */
-function top(){
-  const M=A.mov,i=M.months.length-1,tot=M.ops.reduce((s,o)=>s+M.ph[o][i],0),q=D.fin.q;
-  const k=[[pct(M.ph.Vivo[i]/tot*100),'Share móvel da Vivo (sem M2M)','Anatel, '+mlab(A.lastm)],
-    [['Vivo','TIM','Claro'].map(c=>pct(q[c].ebitda[2]/q[c].rec[2]*100,0)).join(' · '),'Margem EBITDA 3T26: Vivo · TIM · Claro','RIs, 3T26'],
-    [nf(A.bl.t.Claro.at(-1)/1e6,1)+' mi','Banda larga da Claro, já com Desktop','Anatel, '+mlab(A.lastb)],
-    ['R$ '+nf(D.rem.Vivo.years.at(-1)[4]/1000,1)+' bi','Proventos da Vivo pagos em 2026','RI, 9M26']];
-  $('#topkpis').innerHTML=k.map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('');
+function scatter(el,{pts,xfmt=v=>nf(v),yfmt=v=>nf(v),xl='',yl=''}){
+  mount(el,()=>{
+    const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+    const m={l:W<520?44:58,r:14,t:12,b:42},iw=W-m.l-m.r,ih=H-m.t-m.b;
+    const ext=(mx,n)=>{const t=ticks(0,mx,n),st=t[1]-t[0];while(t.at(-1)<mx)t.push(+(t.at(-1)+st).toFixed(10));return t};
+    const xt=ext(Math.max(...pts.map(p=>p.x)),W<520?4:6),yt=ext(Math.max(...pts.map(p=>p.y)),4),xm=xt.at(-1),ym=yt.at(-1);
+    const X=v=>m.l+v/xm*iw,Y=v=>m.t+ih-v/ym*ih;
+    let s=yt.map(t=>`<line class="${t?'grid':'zero'}" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${esc(yfmt(t))}</text>`).join('');
+    s+=xt.map(t=>`<text x="${X(t)}" y="${m.t+ih+16}" text-anchor="middle">${esc(xfmt(t))}</text>`).join('');
+    s+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle">${esc(xl)}</text><text x="${m.l}" y="${m.t-2}" text-anchor="start" style="font-size:10px">${esc(yl)}</text>`;
+    pts.forEach((p,i)=>{s+=`<circle data-i="${i}" cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="${p.c}" fill-opacity=".85" stroke="var(--bg)" stroke-width="1.2"/>`});
+    el.innerHTML=`<svg role="img">${s}</svg>`;
+    el.firstChild.onmousemove=e=>{const t=e.target;if(t.tagName!=='circle'){hideTip();return}const p=pts[+t.dataset.i];showTip(e,`<b>${esc(p.lab)}</b><br>${esc(yfmt(p.y))} · ${esc(xfmt(p.x))}`)};
+    el.firstChild.onmouseleave=hideTip;
+  });
 }
+const mlab=m=>{const [y,mm]=m.split('-');return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm-1]+'/'+y.slice(2)};
 
 /* ---------- 1. Resultados ---------- */
 let met='rec',grp='todas';
@@ -363,14 +369,39 @@ function valuation(){
   M.forEach(([k,l,u])=>barChart($('#mf-'+k),{cats:C,series:[{n:l,c:'var(--Outros)',cs:C.map(c=>col(c)),v:C.map(c=>R[c][k])}],yfmt:v=>u==='x'?nf(v,0)+'x':nf(v,0)+'%',tfmt:v=>u==='x'?nf(v,1)+'x':pct(v)}));
 }
 
-/* ---------- Mercado: portabilidade, planos, MVNOs ---------- */
-let planF='Todos';
+/* ---------- Preços e planos ---------- */
+let prT='Pós';
+const PT=[['Pós','Pós-pago'],['Família','Família'],['Controle','Controle'],['Digital','Digitais (NuCel, Inter)'],['Pré','Pré-pago 30 dias'],['Fibra','Fibra']];
+function precos(){
+  const P=D.precos,fib=prT==='Fibra',gu=fib?'Mega':'GB',ul=fib?'R$ por 100 Mega':'R$ por GB';
+  const uv=r=>r[4]?(fib?r[3]/r[4]*100:r[3]/r[4]):null,R2=v=>'R$ '+nf(v,2);
+  const rows=P.rows.filter(r=>r[1]===prT).sort((a,b)=>a[3]-b[3]),ops=[...new Set(rows.map(r=>r[0]))];
+  const byU=rows.filter(r=>r[4]).sort((a,b)=>uv(a)-uv(b));
+  const sum=ops.map(o=>{const rr=rows.filter(r=>r[0]===o),us=rr.map(uv).filter(v=>v!=null);return [o,rr.length,Math.min(...rr.map(r=>r[3])),Math.max(...rr.map(r=>r[3])),us.length?Math.min(...us):null]});
+  const mob=P.rows.filter(r=>!['Fibra','Família'].includes(r[1])&&r[4]),mops=[...new Set(mob.map(r=>r[0]))];
+  const srcs=[...new Set(P.rows.map(r=>r[6]))];
+  const lab=r=>r[2].replace(r[0]+' ','');
+  $('#p-precos').innerHTML=`<div class="wrap"><h2>Preços e planos das operadoras</h2>
+  <p class="sub">Preço de vitrine de cada plano, para quem contrata hoje, sem aparelho. ${esc(P.city)}, coletado em ${esc(P.asof)}; atualizado todo mês.</p>
+  <div class="ctl"><div class="seg" role="group" aria-label="Tipo de plano">${PT.map(([k,l])=>`<button data-pt="${k}" aria-pressed="${k===prT}">${l}</button>`).join('')}</div></div>
+  ${legend(ops)}
+  <div class="g2"><div><h3 id="preco-mes">Preço mensal (R$)</h3>${hbars(rows.map(r=>[r[2],r[3],col(r[0]),r[4]?nf(r[4])+' '+gu+' · '+r[5]:r[5]]),{fmt:R2,lab:'19em',val:'6.5em'})}</div>
+  <div><h3 id="preco-unit">${ul}</h3>${byU.length?hbars(byU.map(r=>[r[2],uv(r),col(r[0])]),{fmt:R2,lab:'15em',val:'5.5em'}):'<p class="note">Sem franquia informada para este tipo.</p>'}
+   <h3 style="margin-top:22px" id="preco-resumo">Resumo por operadora</h3>
+   <div class="scroll"><table><thead><tr><th>Operadora</th><th>Planos</th><th>Menor preço</th><th>Maior preço</th><th>Menor ${ul}</th></tr></thead><tbody>${sum.map(s=>`<tr><td><b style="color:${col(s[0])}">${esc(s[0])}</b></td><td>${s[1]}</td><td>${R2(s[2])}</td><td>${R2(s[3])}</td><td>${s[4]==null?'—':R2(s[4])}</td></tr>`).join('')}</tbody></table></div></div></div>
+  <h3 style="margin-top:28px" id="preco-curva">Planos móveis de uma linha: preço x GB (pós, controle, digitais e pré)</h3>${legend(mops)}<div class="fig tall" id="pr1"></div>
+  <details><summary>Ver todos os planos coletados</summary><div class="scroll"><table><thead><tr><th>Operadora</th><th>Tipo</th><th>Plano</th><th>R$/mês</th><th>GB ou Mega</th><th>O que inclui</th><th>Fonte</th></tr></thead><tbody>${P.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(lab(r))}</td><td>${nf(r[3],2)}</td><td>${r[4]==null?'—':nf(r[4])}</td><td style="text-align:left">${esc(r[5])}</td><td>${ref(r[6])}</td></tr>`).join('')}</tbody></table></div></details>
+  <ul class="note">${P.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+  ${srcBlock(srcs)}</div>`;
+  $('#p-precos').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{prT=b.dataset.pt;precos()});
+  scatter($('#pr1'),{pts:mob.map(r=>({x:r[4],y:r[3],c:col(r[0]),lab:r[2]})),xfmt:v=>nf(v)+' GB',yfmt:v=>'R$ '+nf(v),xl:'GB por mês (com bônus)',yl:'R$ por mês'});
+}
+
+/* ---------- Mercado: portabilidade e MVNOs ---------- */
 function mercado(){
-  const Pt=D.port,PL=D.plans,MV=A.mvno,x=MV.months.map(mlab);
+  const Pt=D.port,MV=A.mvno,x=MV.months.map(mlab);
   const ops=Object.keys(Pt.net),ytd=Object.entries(Pt.ytd);
   const mxY=Math.max(...ytd.map(r=>Math.abs(r[1])));
-  const rows=PL.rows.filter(r=>planF==='Todos'||r[1]===planF).sort((a,b)=>a[3]-b[3]);
-  const mxP=Math.max(...PL.rows.map(r=>r[3]));
   const phN=['Surf','Brisanet','Algar','Vero','Unifique','Telecall'],m2N=['Datora','Surf','Algar','Telecall','Next Level','1NCE'];
   $('#p-mercado').innerHTML=`<div class="wrap"><h2>Portabilidade numérica móvel</h2>
   <p class="sub">Saldo de portabilidade numérica móvel (linhas recebidas menos perdidas). ${esc(Pt.mkt)}</p>
@@ -379,11 +410,6 @@ function mercado(){
    <p class="note">Regionais = Brisanet, Unifique e Surf somadas. Vivo: +84 mil em jan–jul, +5 mil em set; agosto não publicado.</p></div>
   <div><h3 id="port-mes">Saldo por período (mil linhas)</h3>${legend(ops)}<div class="fig sm" id="pt1"></div></div></div>
   <ol class="note">${Pt.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>${srcBlock(Pt.srcs)}
-  <h2 style="margin-top:40px" id="planos">Preços de planos móveis</h2>
-  <p class="sub">Preço de vitrine em ${esc(PL.city)}, coletado em ${esc(PL.asof)}. Barra = R$ por mês; ao lado, quanto custa cada GB.</p>
-  <div class="ctl"><div class="seg" role="group" aria-label="Tipo de plano">${['Todos','Controle','Pós'].map(t=>`<button data-pf="${t}" aria-pressed="${t===planF}">${t}</button>`).join('')}</div></div>
-  <div class="bars">${rows.map(r=>`<div class="bar" style="grid-template-columns:minmax(0,17em) minmax(0,1fr) 9.5em"><span><b style="color:${col(r[0])}">${r[0]}</b> ${esc(r[2])}</span><span class="tr"><i style="width:${r[3]/mxP*100}%;background:${col(r[0])}"></i></span><em>R$ ${nf(r[3],2)} · ${nf(r[3]/r[4],2)}/GB</em></div>`).join('')}</div>
-  <ul class="note">${PL.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${srcBlock(PL.srcs)}
   <h2 style="margin-top:40px" id="mvnos">MVNOs e operadoras regionais no móvel</h2>
   <p class="sub">Linhas por empresa na base da Anatel, jan/2021 a ${mlab(A.lastm)}. A NuCel (Nubank) e outras marcas que usam a licença de uma grande aparecem dentro dessa grande, por isso não estão aqui; muitas marcas virtuais (como Correios Celular) rodam sobre a Surf.</p>
   <div class="g2"><div><h3 id="mvno-ph">Telefones (mil linhas)</h3>${legend(phN)}<div class="fig" id="mv1"></div></div>
@@ -391,7 +417,6 @@ function mercado(){
   <p class="note">Algar e Brisanet têm rede própria (não são MVNO), mas competem no mesmo espaço regional.</p>
   ${srcBlock(['anaDA','nucel'])}</div>`;
   const P=$('#p-mercado');
-  P.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{planF=b.dataset.pf;mercado()});
   barChart($('#pt1'),{cats:Pt.months,series:ops.map(o=>({n:o,v:Pt.net[o]})),yfmt:v=>nf(v),tfmt:v=>(v>0?'+':'')+nf(v)+' mil'});
   const pal=n=>({'1NCE':'var(--Desktop)','Next Level':'var(--Starlink)'}[n]);
   lineChart($('#mv1'),{x,series:phN.map(n=>({n,v:MV.ph[n].map(v=>v/1e3)})),yMin:0,yfmt:v=>nf(v),tfmt:v=>nf(v)+' mil'});
@@ -514,21 +539,6 @@ function regionais(){
   barChart($('#rg1'),{cats:ufs.map(u=>u[0]),series:[{n:'Pequeno porte',c:'var(--Brisanet)',v:ufs.map(u=>u[1])}],yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v)});
 }
 
-/* ---------- Contingências ---------- */
-function riscos(){
-  const F=F3(),C=F.cont,mc=D.mult.cos.Vivo.px*D.mult.cos.Vivo.sh,poss=C.filter(c=>c[3]==='Possível').reduce((s,c)=>s+c[2],0);
-  const cc=ch=>ch.startsWith('Possível')?'var(--Claro)':ch.startsWith('Provável')?'var(--Vivo)':ch==='Remoto'?'var(--Outros)':'var(--Oi)';
-  $('#p-riscos').innerHTML=`<div class="wrap"><h2>Contingências da Vivo</h2>
-  <p class="sub">Processos que a própria Vivo lista como relevantes no Formulário de Referência 2026. Perda "possível" não entra no balanço; só a "provável" é provisionada.</p>
-  <div class="g3"><div><h3 id="risco-val">Valor envolvido por processo ou grupo, R$ bi</h3>
-   <div class="legend">${[['Possível','var(--Claro)'],['Provável','var(--Vivo)'],['Misto','var(--Oi)'],['Remoto','var(--Outros)']].map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
-   ${hbars(C.map(([g,d,v,ch])=>[d,v==null?null:v/1000,cc(ch),g+' · '+ch]),{fmt:v=>'R$ '+nf(v,1)+' bi',lab:'20em',val:'6.5em'})}</div>
-  <div><p style="margin-top:8px"><span class="stat" style="color:var(--Claro)">R$ ${nf(poss/1000,0)} bi</span><br><span class="note">em processos de perda possível listados, ${pct(poss/mc*100,0)} do valor de mercado da Vivo (preço de ${esc(D.mult.asof)})</span></p>
-   <h3 style="margin-top:20px">Já provisionado (R$ mi, dez/2025)</h3>${hbars(F.contProv.map(([n,v])=>[n,v,'var(--Vivo)']),{fmt:v=>nf(v,0),lab:'12em',val:'4em'})}</div></div>
-  <p class="note">${esc(F.contNote)}</p>
-  ${srcBlock(['fr26'])}</div>`;
-}
-
 /* ---------- Macro e pares globais ---------- */
 function macro(){
   const M=F3().macro,P=F3().peers;
@@ -549,24 +559,6 @@ function macro(){
   barChart($('#mc2'),{cats:x,series:[{n:'PIB',c:'var(--Vivo)',v:M.pib}],yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v)});
 }
 
-/* ---------- 5. Acionista ---------- */
-function acionista(){
-  const R=D.rem,V=R.Vivo,T=R.TIM,vm=V.px*V.shares,tm=T.px*T.shares;
-  const parts=[['JCP e dividendos','var(--Vivo)'],['Redução de capital','color-mix(in srgb, var(--Vivo) 55%, var(--bg))'],['Recompra','color-mix(in srgb, var(--Vivo) 25%, var(--bg))']];
-  $('#p-acionista').innerHTML=`<div class="wrap"><h2>Retorno ao acionista: Vivo e TIM</h2>
-  <p class="sub">Soma de JCP, dividendos, reduções de capital e recompras, por ano. Yield calculado por nós com o preço de 18/11/2026.</p>
-  <div class="g2"><div id="rem-vivo"><h3>Vivo (VIVT3), R$ bi</h3><div class="legend">${parts.map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div><div class="fig" id="a1"></div>
-   <p><span class="stat" style="color:var(--Vivo)">${pct(V.years.at(-1)[4]/vm*100)}</span><br><span class="note">yield de 2026: R$ ${nf(V.years.at(-1)[4]/1000,2)} bi ÷ R$ ${nf(vm/1000,1)} bi de valor de mercado</span></p>
-   <ul class="note">${V.years.map(y=>`<li>${esc(y[0])}: ${esc(y[5])}</li>`).join('')}${V.extra.map(e=>`<li>${esc(e)}</li>`).join('')}<li>${esc(V.sharesNote)}</li></ul>${srcBlock(V.srcs)}</div>
-  <div id="rem-tim"><h3>TIM (TIMS3), R$ bi</h3><div class="legend"><span><i style="background:var(--TIM)"></i>Total sem abertura</span></div><div class="fig" id="a2"></div>
-   <p><span class="stat" style="color:var(--TIM)">${pct(T.years.at(-1)[4]/tm*100)}</span><br><span class="note">yield de 2026e: R$ ${nf(T.years.at(-1)[4]/1000,2)} bi ÷ R$ ${nf(tm/1000,1)} bi de valor de mercado</span></p>
-   <ul class="note">${T.years.map(y=>`<li>${esc(y[0])}: ${esc(y[5])}</li>`).join('')}${T.extra.map(e=>`<li>${esc(e)}</li>`).join('')}<li>${esc(T.sharesNote)}</li></ul>${srcBlock(T.srcs)}</div></div>
-  <p class="note">A TIM de 2021 a 2023 e as menores (Brisanet, Unifique) entram numa próxima versão.</p></div>`;
-  const fm=v=>nf(v/1000,0),tf=v=>'R$ '+nf(v/1000,2)+' bi';
-  barChart($('#a1'),{cats:V.years.map(y=>y[0]),stack:true,series:parts.map(([n,c],j)=>({n,c,v:V.years.map(y=>y[1+j]||null)})),yfmt:fm,tfmt:tf});
-  barChart($('#a2'),{cats:T.years.map(y=>y[0]),stack:true,series:[{n:'Total',c:'var(--TIM)',v:T.years.map(y=>y[4])}],yfmt:fm,tfmt:tf});
-}
-
 function fontes(){
   const ks=Object.keys(S);
   $('#p-fontes').innerHTML=`<div class="wrap"><h2>Fontes</h2>
@@ -578,13 +570,13 @@ function mudancas(){
   <p class="sub">Esta página aceita comentários de quem recebeu o link. Selecione o gráfico, tabela ou número e deixe o pedido ali; o Marco e o Claude leem e respondem no próprio comentário.</p>
   <div class="cards">
    <div class="card"><h3>Como pedir</h3><dl><dt>Onde</dt><dd>No gráfico ou número exato</dd><dt>O quê</dt><dd>Métrica, empresa, correção ou fonte melhor</dd><dt>Fonte</dt><dd>Se tiver, cole o link (só fontes gratuitas)</dd></dl></div>
-   <div class="card"><h3>Atualização dos dados</h3><dl><dt>Anatel</dt><dd>Mensal, 30 a 45 dias de defasagem</dd><dt>RIs</dt><dd>Trimestral (próximo: 4T26 em fev/2027)</dd><dt>Preços</dt><dd>Hoje fixo em 18/11/2026</dd></dl></div>
-   <div class="card"><h3>Versões</h3><dl><dt>Fase 2</dt><dd>No ar: múltiplos, planos, portabilidade, reclamações, cobertura 5G, notícias, MVNOs</dd><dt>Fase 3</dt><dd>No ar: M&amp;A e torres, leilões, provedores regionais, contingências, macro, pares globais</dd></dl></div>
+   <div class="card"><h3>Atualização dos dados</h3><dl><dt>Anatel</dt><dd>Mensal, 30 a 45 dias de defasagem</dd><dt>RIs</dt><dd>Trimestral (próximo: 4T26 em fev/2027)</dd><dt>Planos</dt><dd>Coleta mensal nos sites das operadoras</dd></dl></div>
+   <div class="card"><h3>Versões</h3><dl><dt>Fase 2</dt><dd>No ar: múltiplos, planos, portabilidade, reclamações, cobertura 5G, notícias, MVNOs</dd><dt>Fase 3</dt><dd>No ar: M&amp;A e torres, leilões, provedores regionais, macro, pares globais, preços e planos</dd></dl></div>
   </div></div>`;
 }
 
-const TABS=['empresas','kpis','acionista','riscos','valuation','ma','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
-const RUN={empresas,kpis,acionista,riscos,valuation,ma,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas,fontes};
+const TABS=['empresas','kpis','valuation','ma','macro','radar','mapa','regionais','precos','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
+const RUN={empresas,kpis,valuation,ma,macro,radar,mapa,regionais,precos,mercado,qualidade,espectro,noticias,mudancas,fontes};
 function route(){
   const h=location.hash.slice(1),t=TABS.includes(h)?h:'empresas';scrollTo(0,0);
   TABS.forEach(x=>$('#p-'+x).classList.toggle('on',x===t));
