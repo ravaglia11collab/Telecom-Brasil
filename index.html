@@ -13,7 +13,7 @@
    PICTURE: séries desde 2021 e o mapa do Brasil por município, grandes e clicáveis.
    COLOUR and TYPE: papel branco, tinta preta; cores de marca só nos dados; Times New Roman (Tinos) em tudo.
    LAYOUT: números-chave no topo, abas por painel, gráfico primeiro e tabela recolhida embaixo. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111111,#eceae4);--mut:light-dark(#5d5d5d,#a3a19b);--line:light-dark(#dedcd6,#2c2e33);--soft:light-dark(#f1f4f9,#1a1d24);--acc:light-dark(#1d4ed8,#7aa2ff);--accs:light-dark(#e8efff,#1b2540);--side:236px;
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111111,#eceae4);--mut:light-dark(#5d5d5d,#a3a19b);--line:light-dark(#dedcd6,#2c2e33);--soft:light-dark(#f1f4f9,#1a1d24);--acc:light-dark(#1f4e9c,#7aa2ff);--accs:light-dark(#eaf0fa,#1b2540);--side:236px;
 --Vivo:light-dark(#660099,#b46cf0);--Claro:light-dark(#da291c,#ff6b5f);--TIM:light-dark(#004b9b,#5c9cf0);--Oi:light-dark(#c99700,#f0c419);--Brisanet:light-dark(#f26b21,#ff9358);--Desktop:light-dark(#00a3ad,#35d0d9);--Unifique:light-dark(#1e9e4a,#4fd07c);--Algar:light-dark(#7aa82e,#a6d65a);--Starlink:light-dark(#2b2b2b,#d8d8d8);--Outros:light-dark(#a9a9a9,#6d6d6d);--NuCel:light-dark(#820ad1,#c07cff);--Todas:light-dark(#111111,#eceae4);--Surf:light-dark(#e6007e,#ff5fb5);--Vero:light-dark(#5a2d82,#a77ad6);--Telecall:light-dark(#0099cc,#4cc3ee);--Datora:light-dark(#6b4f2a,#c9a46b);--Ligga:light-dark(#ff4f00,#ff8a4c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,30 +24,39 @@ a{color:inherit}
 .band{padding:clamp(18px,2.6vw,36px) max(3.5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mut);max-width:80ch;margin:8px 0 0;font-size:14.5px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:18px;border-top:2px solid var(--acc)}
-.kpi{padding:14px 16px 12px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px;border-top:1px solid var(--ink)}
+.kpi{padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
 .kpi b{display:block;font-size:clamp(20px,2vw,27px);line-height:1.1}
 .kpi span{display:block;font-size:13.5px;margin-top:4px}.kpi small{color:var(--mut);font-size:12px}
-nav.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);z-index:6;background:var(--bg);border-right:1px solid var(--line);overflow-y:auto;padding:14px 10px 24px;transition:transform .2s}
-nav.side .grp{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 10px 4px}
-nav.side a{display:block;padding:6px 10px;border-radius:5px;text-decoration:none;color:var(--ink);font-size:14px;border-left:3px solid transparent}
-nav.side a:hover{background:var(--soft)}
-nav.side a[aria-current=true]{background:var(--accs);color:var(--acc);border-left-color:var(--acc);font-weight:700}
-.sidehd{display:flex;justify-content:space-between;align-items:center;padding:0 4px 6px 10px;border-bottom:1px solid var(--line);font-weight:700}
-.tog{font:14px "Times New Roman",Tinos,serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:5px 9px;cursor:pointer}
-#open{position:fixed;top:10px;left:10px;z-index:7;display:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+nav.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);z-index:6;background:#0f2340;color:#c9d3e3;overflow-y:auto;padding:0 0 24px;transition:transform .2s}
+nav.side .grp{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7d8fab;margin:18px 18px 4px}
+nav.side a{display:block;padding:5px 18px;text-decoration:none;color:#d7deea;font-size:13.5px;border-left:3px solid transparent}
+nav.side a:hover{background:rgba(255,255,255,.06);color:#fff}
+nav.side a[aria-current=true]{background:rgba(255,255,255,.09);color:#fff;border-left-color:#5b8def;font-weight:700}
+.sidehd{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 12px 14px 18px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;color:#fff;font-size:15px}
+.sidehd small{display:block;font-weight:400;color:#7d8fab;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+nav.side .tog{background:transparent;color:#c9d3e3;border-color:rgba(255,255,255,.25)}
+.tog{font:13px "Times New Roman",Tinos,serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:4px 8px;cursor:pointer}
+#open{position:fixed;top:10px;left:10px;z-index:7;display:none;background:#0f2340;color:#fff;border-color:#0f2340}
 body.closed nav.side{transform:translateX(-100%)}body.closed #open{display:block}
 #page{margin-left:var(--side);transition:margin .2s}body.closed #page{margin-left:0}
-body.closed header .wrap{padding-left:34px}
+body.closed header .wrap{padding-left:64px}
+@media(max-width:900px){#page{margin-left:0}nav.side{box-shadow:2px 0 12px rgba(0,0,0,.25)}}
+.kick{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+a.ref{text-decoration:none;color:var(--acc);font-size:.9em}
+ol.fontes{padding-left:2.4em;margin:0;font-size:13.5px;columns:2 420px;column-gap:40px}
+ol.fontes li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line)}ol.fontes li span{display:block;color:var(--mut);font-size:12px}
+ol.fontes li.hl{background:var(--accs)}
+section.panel h2{padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:10px}
 @media(max-width:900px){#page{margin-left:0}nav.side{box-shadow:2px 0 12px rgba(0,0,0,.15)}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 section.panel{display:none}section.panel.on{display:block}
 .sub{color:var(--mut);max-width:86ch;margin:0 0 14px;font-size:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 14px}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .seg button{font:14px "Times New Roman",Tinos,serif;padding:6px 11px;min-height:34px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-select,input,.btn{font:14px "Times New Roman",Tinos,serif;min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+select,input,.btn{font:14px "Times New Roman",Tinos,serif;min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
 .btn{cursor:pointer}
 input[type=range]{accent-color:var(--acc)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
@@ -64,7 +73,7 @@ input[type=range]{accent-color:var(--acc)}
 .card h3+p,.note{font-size:13px;color:var(--mut)}
 .note{margin:8px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:12px}
-.card{border:1px solid var(--line);border-radius:6px;padding:16px}
+.card{border:1px solid var(--line);border-radius:2px;padding:14px}
 .card .tk{font-size:14px;font-weight:700}
 .card dl{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 10px;font-size:13.5px}
 .card dt{color:var(--mut)}.card dd{margin:0}
@@ -79,31 +88,31 @@ table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:
 th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
 thead th{border-bottom:2px solid var(--ink);font-weight:700}
-.src{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.src{margin-top:12px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
 .src ol{margin:4px 0 0;padding-left:20px}
 .stat{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1}
 .mapbox{position:relative;aspect-ratio:674/600;width:100%;background:var(--bg)}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .loading{color:var(--mut);font-style:italic;padding:20px 0}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
-header{background:linear-gradient(180deg,var(--accs),var(--bg))}
+header{border-bottom:1px solid var(--line)}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:6em minmax(0,1fr) 5.6em;font-size:14px}.fig{height:260px}.fig.tall{height:300px}}
 </style>
 </head>
 <body>
 <div id="page"><header class="band"><div class="wrap">
-  <h1>Setor de telecom no Brasil</h1>
-  <p class="lede">Monitor setorial com séries desde 2021. Cada empresa tem a sua cor; cada gráfico traz a fonte e a data do dado; cálculos nossos e aproximações vêm marcados.</p>
+  <div class="kick" id="kick">Monitor setorial</div><h1>Setor de telecom no Brasil</h1>
+  <p class="lede">Operadoras móveis e de banda larga, séries desde 2021. Fontes públicas e gratuitas, numeradas em cada seção e listadas em Fontes.</p>
   <div class="kpis" id="topkpis"></div>
 </div></header>
 <nav class="side" id="tabs" aria-label="Índice">
-  <div class="sidehd"><span>Índice</span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
+  <div class="sidehd"><span>Telecom Brasil<small>Monitor setorial</small></span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
   <div class="grp">Empresas</div><a href="#empresas">Resultados</a><a href="#kpis">Indicadores operacionais</a><a href="#acionista">Retorno ao acionista</a><a href="#riscos">Contingências</a>
   <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#sensib">Sensibilidade</a><a href="#ma">M&amp;A e torres</a><a href="#macro">Macro e pares globais</a>
   <div class="grp">Mercado</div><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#mercado">Portabilidade, planos e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
-  <div class="grp">Outros</div><a href="#noticias">Notícias</a><a href="#mudancas">Pedir mudanças</a>
+  <div class="grp">Outros</div><a href="#noticias">Notícias</a><a href="#mudancas">Pedir mudanças</a><a href="#fontes">Fontes</a>
 </nav>
-<button class="tog" id="open" aria-label="Mostrar índice">☰ Índice</button>
+<button class="tog" id="open" aria-label="Mostrar índice">Índice ›</button>
 <main id="main"><p class="band loading" id="status">Carregando dados…</p></main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 </div><div class="tip" id="tip"></div>
@@ -122,7 +131,9 @@ const showTip=(e,html)=>{tip.innerHTML=html;tip.style.display='block';const w=ti
 const hideTip=()=>tip.style.display='none';
 const legend=names=>`<div class="legend">${names.map(n=>`<span><i style="background:${col(n)}"></i>${esc(n)}</span>`).join('')}</div>`;
 let D,A,S;
-const srcBlock=ids=>`<div class="src"><b>Fontes e data do dado</b><ol>${ids.map(i=>S[i]).filter(Boolean).map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a> · ${esc(s.d)}</li>`).join('')}</ol></div>`;
+const SN=()=>{if(!SN.m){SN.m={};Object.keys(S).forEach((k,i)=>SN.m[k]=i+1)}return SN.m};
+const ref=k=>S[k]?`<a class="ref" href="#fontes" data-ref="${k}" title="${esc(S[k].n)} · ${esc(S[k].d)}">[${SN()[k]}]</a>`:'';
+const srcBlock=ids=>{const u=[...new Set(ids)].filter(i=>S[i]).sort((a,b)=>SN()[a]-SN()[b]);return `<p class="src">Fontes: ${u.map(i=>`${ref(i)} ${esc(S[i].n.split(' (')[0].split(',')[0])}`).join('; ')}.</p>`};
 
 /* ---------- chart helpers ---------- */
 const charts=new Map();
@@ -192,7 +203,7 @@ function empresas(){
   const tbl=(per,src)=>`<table><thead><tr><th>${esc(md[1])} (${esc(md[2])})</th>${per.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><td>${c}</td>${per.map((_,i)=>`<td>${isP?pct(val(src[c],met,i)):nf(val(src[c],met,i),2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const P=$('#p-empresas');
   P.innerHTML=`<div class="wrap"><h2>Resultados financeiros: Vivo, TIM e Claro</h2>
-  <p class="sub">Escolha a métrica. À esquerda, os anos de 2021 a 2025; à direita, os trimestres de 2026. Claro é a operação brasileira da América Móvil e divulga menos linhas. Passe o mouse nas barras para ver os valores.</p>
+  <p class="sub">Escolha a métrica. À esquerda, os anos de 2021 a 2025; à direita, os trimestres de 2026. Claro é a operação brasileira da América Móvil e divulga menos linhas.</p>
   <div class="ctl"><div class="seg" role="group" aria-label="Métrica">${F.metrics.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===met}">${l}</button>`).join('')}</div></div>
   ${legend(C)}
   <div class="g3"><div><h3 id="res-anual">${esc(md[1])}, por ano</h3><div class="fig tall" id="fa"></div></div><div><h3 id="res-tri">${esc(md[1])}, 2026 por trimestre</h3><div class="fig tall" id="fq"></div></div></div>
@@ -200,7 +211,7 @@ function empresas(){
   ${srcBlock(F.srcs)}
   <h2 style="margin-top:44px" id="menores">Empresas menores e históricas</h2>
   <p class="sub">Fichas simples. Desktop e Oi ficam como histórico; NuCel representa as MVNOs de marca forte. A evolução de clientes de cada uma pela Anatel está no Radar.</p>
-  <div class="cards">${D.small.map(s=>{const c=s.nome.startsWith('NuCel')?'NuCel':s.nome;return `<article class="card" id="ficha-${esc(s.id)}"><div class="tk" style="color:${col(c)}">${esc(s.tk)} · ${esc(s.per)}</div><h3>${esc(s.nome)}</h3><p>${esc(s.tag)}</p><dl>${s.kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="src" style="margin-top:10px">Fonte: <a href="${esc(S[s.src].u)}" target="_blank" rel="noopener">${esc(S[s.src].n)}</a> · ${esc(S[s.src].d)}</div></article>`}).join('')}</div>
+  <div class="cards">${D.small.map(s=>{const c=s.nome.startsWith('NuCel')?'NuCel':s.nome;return `<article class="card" id="ficha-${esc(s.id)}"><div class="tk" style="color:${col(c)}">${esc(s.tk)} · ${esc(s.per)}</div><h3>${esc(s.nome)}</h3><p>${esc(s.tag)}</p><dl>${s.kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="src">Fonte: ${ref(s.src)} ${esc(S[s.src].d)}</p></article>`}).join('')}</div>
   <p class="note">Ticker da Brisanet na B3 é BRST3. Claro (via América Móvil, ticker AMX) não tem ação no Brasil.</p></div>`;
   P.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{met=b.dataset.k;empresas()});
   barChart($('#fa'),{cats:F.years,series:serA,yfmt:fm,tfmt:tf});
@@ -278,7 +289,7 @@ function mapa(){
   const ops=MAPOPS[svc];if(svc==='c'){if(!ops.includes(mm))mm='Todas'}else if(mm!=='lider'&&!ops.includes(mm))mm='lider';
   const ufs=Object.keys(A.ufGeo).sort();
   P.innerHTML=`<div class="wrap"><h2>Mapa por município: ${svc==='m'?'telefonia móvel':svc==='b'?'banda larga fixa':'cobertura 5G'}</h2>
-  <p class="sub">${svc==='c'?'Cobertura 5G em '+mlab(A.cob.last)+': % dos moradores de cada município cobertos, base Meu Município da Anatel.':'Acessos por município em '+mlab(svc==='m'?A.lastm:A.lastb)+', base aberta da Anatel.'} Cor = quem lidera (mais forte quanto maior a fatia) ou a fatia de uma empresa. Passe o mouse, clique num município, escolha um estado ou busque pelo nome.</p>
+  <p class="sub">${svc==='c'?'Cobertura 5G em '+mlab(A.cob.last)+': % dos moradores de cada município cobertos, base Meu Município da Anatel.':'Acessos por município em '+mlab(svc==='m'?A.lastm:A.lastb)+', base aberta da Anatel.'} Cor = quem lidera (mais forte quanto maior a fatia) ou a fatia de uma empresa. Clique num município para ver o detalhe.</p>
   <div class="ctl"><div class="seg" role="group" aria-label="Serviço"><button data-s="m" aria-pressed="${svc==='m'}">Móvel</button><button data-s="b" aria-pressed="${svc==='b'}">Banda larga</button><button data-s="c" aria-pressed="${svc==='c'}">Cobertura 5G</button></div>
    <div class="seg" role="group" aria-label="Métrica">${svc==='c'?'':`<button data-x="lider" aria-pressed="${mm==='lider'}">Líder</button>`}${ops.map(o=>o==='Todas'?`<button data-x="Todas" aria-pressed="${mm==='Todas'}">Qualquer operadora</button>`:'').join('')}${ops.filter(o=>o!=='Todas').map(o=>`<button data-x="${o}" aria-pressed="${mm===o}">${o}</button>`).join('')}</div></div>
   <div class="ctl"><label>Estado <select id="ufsel"><option value="">Brasil</option>${ufs.map(u=>`<option ${u===ufSel?'selected':''}>${u}</option>`).join('')}</select></label>
@@ -460,7 +471,7 @@ function ma(){
    <h3 style="margin-top:18px">V.tal</h3><p class="note">${esc(F.vtal)}</p></div></div>
   <h3 style="margin-top:26px" id="ma-lista">Transações relevantes desde 2020</h3>
   <div class="scroll"><table><thead><tr><th>Quando</th><th style="text-align:left">Comprador → alvo</th><th style="text-align:left">Tipo</th><th>EV (R$ bi)</th><th>EV/EBITDA</th><th style="text-align:left">Situação</th></tr></thead><tbody>
-  ${dl.slice().reverse().map(d=>`<tr><td>${fdate(d[0])}</td><td style="text-align:left;white-space:normal"><b>${esc(d[1])}</b> → ${esc(d[2])}<br><span class="note" style="margin:0">${esc(d[10])} <a href="${esc(S[d[9]].u)}" target="_blank" rel="noopener">fonte</a></span></td><td style="text-align:left">${esc(d[3])}</td><td>${d[4]?nf(d[4]/1000,1):'—'}</td><td>${d[5]?nf(d[5],1)+'x':'—'}</td><td style="text-align:left;white-space:normal">${esc(d[8])}</td></tr>`).join('')}</tbody></table></div>
+  ${dl.slice().reverse().map(d=>`<tr><td>${fdate(d[0])}</td><td style="text-align:left;white-space:normal"><b>${esc(d[1])}</b> → ${esc(d[2])}<br><span class="note" style="margin:0">${esc(d[10])} ${ref(d[9])}</span></td><td style="text-align:left">${esc(d[3])}</td><td>${d[4]?nf(d[4]/1000,1):'—'}</td><td>${d[5]?nf(d[5],1)+'x':'—'}</td><td style="text-align:left;white-space:normal">${esc(d[8])}</td></tr>`).join('')}</tbody></table></div>
   <h2 style="margin-top:40px" id="torres">Torres e redes neutras</h2>
   <p class="sub">${esc(T.note)}</p>
   <div class="g2"><div><h3 id="torres-n">Torres por empresa independente (mil)</h3>${hbars(T.rows.map(r=>[r[0],r[1]/1000,'var(--Outros)',r[2]]),{fmt:v=>nf(v,1)+' mil',lab:'13em',val:'5.5em'})}</div>
@@ -483,7 +494,7 @@ function espectro(){
    <ol style="list-style:none;padding:0;margin:8px 0 0">${F.cron5g.map(([d,t])=>{const past=['jul/2022','jul/2025','jul/2026'].includes(d);return `<li style="display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><b>${esc(d)}</b><span>${esc(t)} ${past?'<span class="note" style="margin:0">(prazo já passou)</span>':''}</span></li>`}).join('')}</ol>
    <p class="note">${esc(F.cron5gNote)}</p></div></div>
   <h3 style="margin-top:26px" id="esp-linha">Linha do tempo dos leilões</h3>
-  <div class="cards">${F.auc.map(([d,f,st,t,src])=>`<article class="card"><div class="tk" style="color:${st.startsWith('Risco')?'var(--Claro)':'var(--mut)'}">${esc(d.includes('-')?mlab(d):d)} · ${esc(st)}</div><h3>${esc(f)}</h3><p>${esc(t)}</p><div class="src" style="margin-top:8px">Fonte: <a href="${esc(S[src].u)}" target="_blank" rel="noopener">${esc(S[src].n)}</a></div></article>`).join('')}</div>
+  <div class="cards">${F.auc.map(([d,f,st,t,src])=>`<article class="card"><div class="tk" style="color:${st.startsWith('Risco')?'var(--Claro)':'var(--mut)'}">${esc(d.includes('-')?mlab(d):d)} · ${esc(st)}</div><h3>${esc(f)}</h3><p>${esc(t)}</p><p class="src">Fonte: ${ref(src)}</p></article>`).join('')}</div>
   <p class="note">A faixa de 850 MHz atende parte da voz e do 2G/3G de Vivo, Claro e TIM. No leilão de 700 MHz de 2026, Brisanet e Unifique ganharam lotes regionais.</p>
   ${srcBlock(['l5g','l5gAB','l5ged','l5gcob','l700','lcron','l850'])}</div>`;
 }
@@ -593,6 +604,12 @@ function acionista(){
   barChart($('#a2'),{cats:T.years.map(y=>y[0]),stack:true,series:[{n:'Total',c:'var(--TIM)',v:T.years.map(y=>y[4])}],yfmt:fm,tfmt:tf});
 }
 
+function fontes(){
+  const ks=Object.keys(S);
+  $('#p-fontes').innerHTML=`<div class="wrap"><h2>Fontes</h2>
+  <p class="sub">Todas as fontes usadas no site, numeradas como nas referências entre colchetes de cada seção. Só fontes gratuitas.</p>
+  <ol class="fontes">${ks.map(k=>`<li id="f-${esc(k)}"><a href="${esc(S[k].u)}" target="_blank" rel="noopener">${esc(S[k].n)}</a><span>${esc(S[k].d)}</span></li>`).join('')}</ol></div>`;
+}
 function mudancas(){
   $('#p-mudancas').innerHTML=`<div class="wrap"><h2>Como pedir mudanças</h2>
   <p class="sub">Esta página aceita comentários de quem recebeu o link. Selecione o gráfico, tabela ou número e deixe o pedido ali; o Marco e o Claude leem e respondem no próprio comentário.</p>
@@ -603,10 +620,10 @@ function mudancas(){
   </div></div>`;
 }
 
-const TABS=['empresas','kpis','acionista','riscos','valuation','sensib','ma','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas'],done={};
-const RUN={empresas,kpis,acionista,riscos,valuation,sensib,ma,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas};
+const TABS=['empresas','kpis','acionista','riscos','valuation','sensib','ma','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
+const RUN={empresas,kpis,acionista,riscos,valuation,sensib,ma,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas,fontes};
 function route(){
-  const h=location.hash.slice(1),t=TABS.includes(h)?h:'empresas';
+  const h=location.hash.slice(1),t=TABS.includes(h)?h:'empresas';scrollTo(0,0);
   TABS.forEach(x=>$('#p-'+x).classList.toggle('on',x===t));
   if(!done[t]){done[t]=1;RUN[t]()}else charts.forEach(f=>f());
   document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t));
@@ -619,9 +636,10 @@ $('#close').onclick=()=>setSide(false);$('#open').onclick=()=>setSide(true);
 Promise.all([fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('anatel.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([d,a])=>{
   D=d;A=a;S=d.sources;
   $('#main').innerHTML=TABS.map(t=>`<section class="panel band" id="p-${t}"></section>`).join('');
-  top();route();
+  top();route();$('#kick').textContent='Monitor setorial · dados de '+d.asof.split('-').reverse().join('/');
   $('#foot').innerHTML=`Dados compilados em ${esc(d.asof.split('-').reverse().join('/'))} a partir de fontes gratuitas: base aberta da Anatel, releases de RI e imprensa setorial que os reproduz. Números marcados como cálculo nosso, derivados ou aproximados não estão na fonte original. Não é recomendação de investimento.`;
   addEventListener('hashchange',route);
+  document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)return;e.preventDefault();location.hash='fontes';setTimeout(()=>{const li=document.getElementById('f-'+a.dataset.ref);if(li){li.scrollIntoView({block:'center'});li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),1800)}},60)});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
   new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }).catch(e=>{$('#status').textContent='Não foi possível carregar os dados ('+e.message+'). Recarregue a página.'});
