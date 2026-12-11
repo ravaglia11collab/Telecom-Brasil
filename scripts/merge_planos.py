@@ -25,6 +25,12 @@ for f in sorted(glob.glob(os.path.join(folder, '*.csv'))):
             continue
         nome = r['nome'].strip()
         obs = (r.get('obs') or '').lower()
+        import re
+        m = re.search(r'boleto r\$ ?(\d+,\d{2})', obs)
+        if m and num(m.group(1)) and num(m.group(1)) > p:
+            # regra comum a todas: preço de lista (o maior); o do cartão fica no nome
+            nome += f' (preço no boleto; no cartão R$ {str(p).replace(".", ",")})'
+            p = num(m.group(1))
         if bon is None and 'total' in obs and ('sem separar' in obs or 'só total' in obs):
             # a página só mostra franquia + bônus somados: fica na tabela, mas fora do R$/GB
             nome += f' (página mostra só o total de {gb:g} GB com bônus; fora do R$/GB)'
@@ -47,7 +53,10 @@ D['plansHist'] = {'city': 'São Paulo', 'rows': rows, 'gaps': gaps, 'srcs': old.
                   'notes': ['Preço de vitrine da página arquivada mais próxima do meio de cada trimestre. Promoções de fidelidade, cartão e débito automático mudam o valor efetivo; detalhes no nome do plano.',
                             'GB base = franquia do plano; bônus (portabilidade, app, promoções) em coluna separada e fora do R$/GB.',
                             'Planos família, dependentes, pacotes adicionais e ofertas com aparelho ficaram de fora.',
-                            'Pré-pago: ofertas semanais ou quinzenais foram convertidas para 30 dias (cálculo nosso).'],
+                            'Pré-pago: ofertas semanais ou quinzenais foram convertidas para 30 dias (cálculo nosso).',
+                            'TIM pré-pago 2020: a página arquivada mostra variantes regionais da oferta Pré Top sem dizer qual vale para São Paulo; todas entraram.',
+                            'Oi e NuCel: os sites eram montados por JavaScript e o arquivo não guardou os preços; os planos vêm de notícias e comunicados datados (link em cada linha). A Oi parou de vender planos móveis por volta de fev/2022.',
+                            'Trimestre sem dado fica em branco nos gráficos; a lista do que falta está abaixo.'],
                   'oi': old.get('oi', {})}
 json.dump(D, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
