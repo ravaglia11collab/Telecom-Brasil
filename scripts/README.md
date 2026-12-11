@@ -12,3 +12,13 @@ Todos em Python 3, só biblioteca padrão. Rodam em /tmp/work e escrevem os JSON
 - shot*.js: testes visuais com Playwright, servindo o site em localhost:8766.
 
 Os caminhos /tmp/ana e /tmp/work são locais e precisam ser ajustados ao rodar em outra máquina.
+
+Scripts das fases seguintes (rodam de qualquer pasta, sem caminhos fixos):
+
+- planos_hist.py: histórico de planos pelo Wayback Machine. `fetch [Operadora]` baixa um snapshot por trimestre (dá para rodar uma operadora por processo, em paralelo); `text` gera o texto limpo para a curadoria. Saída em scripts/out/, que fica fora do git.
+- merge_planos.py: junta os CSVs curados (um por operadora) em data.json → plansHist.
+- merge_kpiq.py: junta os KPIs trimestrais (ARPU, churn, bases) em data.json → kpiQ.
+- ma_bl.py: calcula alvos de M&A em banda larga (overlap e convergência com Vivo e TIM) e gera alvos.json.
+- merge_mav.py: junta transações e capacidade dos compradores em data.json → mav.
+- update_anatel.py: atualização incremental da Anatel, usada pelo GitHub Actions. Testada: reproduz exatamente os dados atuais.
+- watch.py: avisa sobre releases novos na CVM e mudanças nas páginas de planos, e escreve o relatório do PR. O estado fica em scripts/state/.

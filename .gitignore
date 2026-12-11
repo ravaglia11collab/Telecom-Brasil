@@ -1,0 +1,5 @@
+# downloads e arquivos intermediários dos scripts (grandes, refeitos a cada execução)
+scripts/out/
+# texto do PR gerado pelo watch.py
+scripts/state/relatorio.md
+__pycache__/

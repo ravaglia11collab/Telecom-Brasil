@@ -14,7 +14,12 @@ Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das
 | `mun.json` | Acessos e 5G por município. |
 | `munGeo.json` | Malha (contorno) dos municípios para o mapa. |
 | `data.json` → chave `f3` | Dados da Fase 3 (M&A, torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade), montados por `scripts/fase3.py`. |
+| `alvos.json` | Provedores regionais de fibra avaliados como alvo de M&A para Vivo e TIM: acessos, overlap, convergência e acessos por município. Feito por `scripts/ma_bl.py`. |
+| `data.json` → `plansHist` | Histórico trimestral de planos móveis desde 2020 (Wayback Machine), com link de cada página. Montado por `scripts/merge_planos.py`. |
+| `data.json` → `kpiQ` | ARPU, churn, bases e receita trimestrais de 1T24 a 3T26, com fonte por número. Montado por `scripts/merge_kpiq.py`. |
+| `data.json` → `mav` | Transações de provedores usadas no valuation dos alvos, caixa dos compradores e EBITDA dos provedores listados. Montado por `scripts/merge_mav.py`. |
 | `scripts/` | Scripts Python que baixam e montam os dados da Anatel e dos RIs (veja `scripts/README.md`). Não são necessários para ver o site. |
+| `.github/workflows/update.yml` | Atualização automática diária (veja "Atualização automática" abaixo). |
 | `.nojekyll` | Arquivo vazio que avisa o GitHub Pages para publicar os arquivos como estão. Não apague. |
 
 ## Como abrir no seu computador
@@ -38,9 +43,21 @@ Se o GitHub Pages estiver ligado (abaixo), nada disso é necessário para só ve
 --Vivo:light-dark(#660099,#b46cf0);
 ```
 
-Troque o código hexadecimal (`#660099`) pela cor desejada. As cores gerais da página são `--bg` (fundo), `--ink` (texto), `--mut` (texto secundário) e `--line` (linhas).
+Troque o código hexadecimal (`#660099`) pela cor desejada. Essas cores de operadora valem só para os gráficos.
 
-**Fonte.** A fonte serifada (Tinos, parecida com Times New Roman) vem do Google Fonts, no `<link>` do topo do `index.html`.
+As cores da interface seguem a paleta da Encore e ficam no mesmo bloco:
+
+- `--brand`: marinho `#170e34`, usado no índice lateral e no tooltip.
+- `--gold`: dourado `#e8c547`, usado nos destaques.
+- `--bg`: fundo da página.
+- `--card`: fundo dos cartões.
+- `--ink`: texto.
+- `--mut`: texto secundário.
+- `--line`: linhas.
+
+Os hex vieram do site da Encore, e só o dourado está confirmado (detalhes no `CLAUDE.md`).
+
+**Fonte.** A pilha está na variável `--font`. O site usa a Tenorite se ela estiver instalada no computador; se não estiver, usa a Source Sans 3, que vem do Google Fonts pelo `<link>` do topo do `index.html`. A Tenorite é da Microsoft e não tem licença gratuita para uso na web.
 
 **Dados.** Para atualizar um número, edite o `.json` correspondente (tabela acima). Cuidados:
 
@@ -51,7 +68,7 @@ Troque o código hexadecimal (`#660099`) pela cor desejada. As cores gerais da p
 
 **Textos e seções.** Ficam no `index.html`. Cada seção tem um `id` (`empresas`, `valuation`, `sensib`, `ma`, `macro`, `radar`, `mapa`, `regionais`, `espectro`, `riscos` etc.), que é também o link do índice lateral. O índice fica no bloco `<nav class="side">`; para mudar a ordem ou os grupos, edite ali e a lista `TABS` no fim do arquivo.
 
-**Cor de destaque.** A variável `--acc` (azul) controla botões ativos, o item selecionado no índice e a faixa do topo.
+**Cor de destaque.** A variável `--acc` controla os botões ativos: marinho no modo claro, dourado no escuro. A borda do item selecionado no índice e a faixa dos KPIs usam `--gold`.
 
 ## Como colocar o site no ar (GitHub Pages)
 
@@ -73,11 +90,27 @@ Atenção: o repositório é público, então o site e os dados ficam visíveis 
 - Para mudanças pequenas, editem direto no GitHub (ícone de lápis no arquivo).
 - Para mudanças maiores, ou se quiserem revisar antes de publicar, criem um branch e abram um *Pull Request*; o site só muda quando o PR for aceito na `main`.
 
+## Atualização automática
+
+Todo dia, às 7h de Brasília, o GitHub Actions roda `.github/workflows/update.yml`. Ele nunca publica direto: quando encontra novidade, abre (ou atualiza) um Pull Request chamado "Atualização automática de dados", com um relatório do que mudou. O site só muda quando alguém aceita o PR (botão **Merge**).
+
+| O quê | Como | Automático? |
+|---|---|---|
+| Acessos móvel e banda larga (Anatel): share, mapa, séries | `scripts/update_anatel.py` baixa o arquivo do ano e recalcula os meses | **Sim.** Mês novo ou revisão entra no PR. |
+| Resultados trimestrais (Vivo, TIM, Brisanet, Unifique) | `scripts/watch.py` lê a base aberta da CVM e avisa quando sai um press-release novo, com o link do PDF | **Só o aviso.** Os números do PDF (ARPU, churn, receita) são lançados à mão, porque as tabelas dos PDFs mudam de formato. |
+| Claro (América Móvil) | Não está na CVM | **Manual**, pelo relatório trimestral da América Móvil. |
+| Preços de planos | `scripts/watch.py` lê as páginas atuais e compara pares GB/preço com a última execução | **Só o aviso**, e nem sempre: páginas montadas por JavaScript ou que bloqueiam robôs aparecem como "não lida" no relatório. |
+| Planos antigos (histórico) e transações de M&A | Pesquisa com fonte por número | **Manual.** |
+
+Para funcionar, faça uma vez no GitHub: **Settings → Actions → General → Workflow permissions**, marque **Read and write permissions** e **Allow GitHub Actions to create and approve pull requests**. Para rodar na hora: aba **Actions → Atualização de dados → Run workflow**.
+
 ## Limites conhecidos dos dados
 
 - Claro não divulga capex, lucro líquido nem fluxo de caixa livre no Brasil.
 - Churn não está disponível de forma comparável.
 - O FCL da TIM é *operating free cash flow*, não comparável ao das outras.
 - A NuCel aparece dentro da Claro nas bases da Anatel.
-- Planos de preço são uma foto de São Paulo em 09/12/2026.
+- Planos de preço: a foto atual é de São Paulo em 09/12/2026. O histórico trimestral desde 2020 vem de páginas arquivadas no Wayback Machine; trimestres sem página legível estão listados como "a preencher" no site.
+- Claro (América Móvil) não divulga ARPU pós, pré, de fibra nem churn pós do Brasil, e arredonda o ARPU móvel para reais inteiros.
+- Alvos de M&A: overlap, convergência e EV estimado são cálculo nosso (definições na própria aba). O EV é uma ordem de grandeza: média de transações passadas, sem prêmio, sinergias ou dívida do alvo.
 - A Anatel publica dados mensais com defasagem; resultados das empresas são trimestrais.

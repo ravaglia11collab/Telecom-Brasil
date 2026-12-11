@@ -4,98 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setor de telecom no Brasil</title>
-<meta name="claude:search" content="Painel interativo do setor de telecomunicações no Brasil para analistas de ações, com gráficos desde 2021: resultados de Vivo, TIM e Claro, múltiplos com simulador de preço, market share mensal da Anatel, mapa por município de móvel, banda larga e cobertura 5G, portabilidade, preços de planos, MVNOs, reclamações, notícias e retorno ao acionista. Cada empresa aparece na sua cor de marca, com tipografia serifada estilo jornal. Parecido com um monitor setorial de research de banco.">
+<meta name="claude:search" content="Painel interativo do setor de telecomunicações no Brasil para analistas de ações, com gráficos desde 2021: resultados de Vivo, TIM e Claro, múltiplos com simulador de preço, market share mensal da Anatel, mapa por município de móvel, banda larga e cobertura 5G, portabilidade, preços de planos, MVNOs, reclamações, notícias e retorno ao acionista. Cada empresa aparece na sua cor de marca, em layout de dashboard financeiro com cartões, índice lateral marinho e destaques em dourado. Parecido com um monitor setorial de research de gestora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: caderno de dados de um jornal financeiro; sóbrio, serifado, cada número com fonte e data.
-   IDEA: as páginas de gráficos de um relatório setorial impresso, em que cada operadora tem a sua cor.
+/* VOICE: dashboard de research de uma gestora; limpo, direto, cada número com fonte e data.
+   IDEA: painel de monitoramento setorial em cartões, em que cada operadora mantém a sua cor de marca.
    PICTURE: séries desde 2021 e o mapa do Brasil por município, grandes e clicáveis.
-   COLOUR and TYPE: papel branco, tinta preta; cores de marca só nos dados; Times New Roman (Tinos) em tudo.
-   LAYOUT: números-chave no topo, abas por painel, gráfico primeiro e tabela recolhida embaixo. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111111,#eceae4);--mut:light-dark(#5d5d5d,#a3a19b);--line:light-dark(#dedcd6,#2c2e33);--soft:light-dark(#f1f4f9,#1a1d24);--acc:light-dark(#1f4e9c,#7aa2ff);--accs:light-dark(#eaf0fa,#1b2540);--side:236px;
+   COLOUR and TYPE: paleta Encore (marinho #170e34, dourado #e8c547, cinza #707070; ver CLAUDE.md) na interface;
+     cores de marca das operadoras só nos dados. Fonte Tenorite quando instalada, senão Source Sans 3.
+   LAYOUT: índice lateral marinho, KPIs em cartões no topo, gráficos em cartões, tabela recolhida embaixo. */
+:root{color-scheme:light dark;--font:Tenorite,"Source Sans 3","Segoe UI",system-ui,sans-serif;
+--brand:#170e34;--brand2:#110036;--gold:#e8c547;
+--bg:light-dark(#f6f6f9,#0c0a1a);--card:light-dark(#ffffff,#15122a);--ink:light-dark(#170e34,#ecebf3);--mut:light-dark(#6a6a72,#a7a4b8);--line:light-dark(#e3e2ea,#2a2645);--soft:light-dark(#f1f0f5,#1c1836);--acc:light-dark(#170e34,#e8c547);--onacc:light-dark(#ffffff,#170e34);--link:light-dark(#3d2a8c,#e8c547);--accs:light-dark(#fbf4d6,#2b2440);--side:240px;--r:10px;--shadow:0 1px 2px rgba(23,14,52,.06),0 4px 14px rgba(23,14,52,.05);
 --Vivo:light-dark(#660099,#b46cf0);--Claro:light-dark(#da291c,#ff6b5f);--TIM:light-dark(#004b9b,#5c9cf0);--Oi:light-dark(#c99700,#f0c419);--Brisanet:light-dark(#f26b21,#ff9358);--Desktop:light-dark(#00a3ad,#35d0d9);--Unifique:light-dark(#1e9e4a,#4fd07c);--Algar:light-dark(#7aa82e,#a6d65a);--Starlink:light-dark(#2b2b2b,#d8d8d8);--Outros:light-dark(#a9a9a9,#6d6d6d);--NuCel:light-dark(#820ad1,#c07cff);--Todas:light-dark(#111111,#eceae4);--Surf:light-dark(#e6007e,#ff5fb5);--Vero:light-dark(#5a2d82,#a77ad6);--Telecall:light-dark(#0099cc,#4cc3ee);--Datora:light-dark(#6b4f2a,#c9a46b);--Ligga:light-dark(#ff4f00,#ff8a4c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Times New Roman",Tinos,Times,serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(24px,2.8vw,32px)}h2{font-size:clamp(19px,1.9vw,23px);margin-bottom:6px}h3{font-size:16px;margin-bottom:4px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(26px,2.8vw,34px)}h2{font-size:clamp(19px,1.8vw,22px);margin-bottom:6px}h3{font-size:15px;font-weight:600;margin-bottom:6px}
 a{color:inherit}
-.band{padding:clamp(18px,2.6vw,36px) max(3.5vw,16px)}
+.band{padding:clamp(18px,2.4vw,32px) max(3vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mut);max-width:80ch;margin:8px 0 0;font-size:14.5px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px;border-top:1px solid var(--ink)}
-.kpi{padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
-.kpi b{display:block;font-size:clamp(20px,2vw,27px);line-height:1.1}
-.kpi span{display:block;font-size:13.5px;margin-top:4px}.kpi small{color:var(--mut);font-size:12px}
-nav.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);z-index:6;background:#0f2340;color:#c9d3e3;overflow-y:auto;padding:0 0 24px;transition:transform .2s}
-nav.side .grp{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7d8fab;margin:18px 18px 4px}
-nav.side a{display:block;padding:5px 18px;text-decoration:none;color:#d7deea;font-size:13.5px;border-left:3px solid transparent}
+.lede{color:var(--mut);max-width:80ch;margin:8px 0 0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:20px}
+.kpi{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:clamp(21px,2vw,28px);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi>span{display:block;font-size:13.5px;margin-top:6px}.kpi small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+nav.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);z-index:6;background:var(--brand);color:#cfcbe0;overflow-y:auto;padding:0 0 24px;transition:transform .2s}
+nav.side .grp{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;margin:20px 18px 6px}
+nav.side a{display:block;padding:6px 18px;text-decoration:none;color:#dcd9ea;font-size:14px;border-left:3px solid transparent}
 nav.side a:hover{background:rgba(255,255,255,.06);color:#fff}
-nav.side a[aria-current=true]{background:rgba(255,255,255,.09);color:#fff;border-left-color:#5b8def;font-weight:700}
-.sidehd{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 12px 14px 18px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;color:#fff;font-size:15px}
-.sidehd small{display:block;font-weight:400;color:#7d8fab;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
-nav.side .tog{background:transparent;color:#c9d3e3;border-color:rgba(255,255,255,.25)}
-.tog{font:13px "Times New Roman",Tinos,serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:4px 8px;cursor:pointer}
-#open{position:fixed;top:10px;left:10px;z-index:7;display:none;background:#0f2340;color:#fff;border-color:#0f2340}
+nav.side a[aria-current=true]{background:rgba(232,197,71,.1);color:#fff;border-left-color:var(--gold);font-weight:600}
+.sidehd{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 12px 16px 18px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700;color:#fff;font-size:16px}
+.sidehd small{display:block;font-weight:600;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+nav.side .tog{background:transparent;color:#cfcbe0;border-color:rgba(255,255,255,.25)}
+.tog{font:13px var(--font);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}
+#open{position:fixed;top:10px;left:10px;z-index:7;display:none;background:var(--brand);color:#fff;border-color:var(--brand)}
 body.closed nav.side{transform:translateX(-100%)}body.closed #open{display:block}
 #page{margin-left:var(--side);transition:margin .2s}body.closed #page{margin-left:0}
 body.closed header .wrap{padding-left:64px}
 @media(max-width:900px){#page{margin-left:0}nav.side{box-shadow:2px 0 12px rgba(0,0,0,.25)}}
-.kick{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-a.ref{text-decoration:none;color:var(--acc);font-size:.9em}
+.kick{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px;padding-left:10px;border-left:3px solid var(--gold)}
+a.ref{text-decoration:none;color:var(--link);font-size:.85em;font-weight:600}
 ol.fontes{padding-left:2.4em;margin:0;font-size:13.5px;columns:2 420px;column-gap:40px}
 ol.fontes li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line)}ol.fontes li span{display:block;color:var(--mut);font-size:12px}
 ol.fontes li.hl{background:var(--accs)}
-section.panel h2{padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+section.panel h2{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+section.panel>.wrap>h2:first-child{font-size:clamp(21px,2vw,25px);border-bottom:0;padding-bottom:0}
 @media(max-width:900px){#page{margin-left:0}nav.side{box-shadow:2px 0 12px rgba(0,0,0,.15)}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 section.panel{display:none}section.panel.on{display:block}
 .sub{color:var(--mut);max-width:86ch;margin:0 0 14px;font-size:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 14px}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.seg button{font:14px "Times New Roman",Tinos,serif;padding:6px 11px;min-height:34px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-select,input,.btn{font:14px "Times New Roman",Tinos,serif;min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
-.btn{cursor:pointer}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:999px}
+.seg button{font:600 13.5px var(--font);padding:5px 13px;min-height:32px;border:0;border-radius:999px;background:transparent;color:var(--mut);cursor:pointer}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:0 1px 3px rgba(23,14,52,.2)}
+select,input,.btn{font:14px var(--font);min-height:34px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.btn{cursor:pointer;font-weight:600}.btn:hover{border-color:var(--acc)}
 input[type=range]{accent-color:var(--acc)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
-.g3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px);align-items:start}
+.g3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(14px,1.8vw,22px);align-items:start}
+/* cada bloco de gráfico vira um cartão; dentro de "Ver os números" as tabelas ficam sem cartão */
+.g2>div,.g3>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+details .g2>div,details .g3>div{background:none;border:0;padding:0;box-shadow:none}
 @media(max-width:860px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 .fig{position:relative;height:320px;margin-top:8px}.fig.tall{height:380px}.fig.sm{height:240px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig text{font:12px "Times New Roman",Tinos,serif;fill:var(--mut)}
-.fig .grid{stroke:var(--line)}.fig .zero{stroke:var(--ink)}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:4px;display:none;z-index:9;white-space:nowrap}
+.fig text{font:12px var(--font);fill:var(--mut);font-variant-numeric:tabular-nums}
+.fig .grid{stroke:var(--line)}.fig .zero{stroke:var(--mut)}
+.tip{position:fixed;pointer-events:none;background:var(--brand);color:#fff;border:1px solid rgba(232,197,71,.35);font-size:13px;line-height:1.4;padding:8px 11px;border-radius:8px;box-shadow:0 6px 20px rgba(23,14,52,.25);display:none;z-index:9;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;margin:4px 0 6px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:4px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .card h3+p,.note{font-size:13px;color:var(--mut)}
 .note{margin:8px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:12px}
-.card{border:1px solid var(--line);border-radius:2px;padding:14px}
-.card .tk{font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card .tk{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .card dl{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 10px;font-size:13.5px}
-.card dt{color:var(--mut)}.card dd{margin:0}
+.card dt{color:var(--mut)}.card dd{margin:0;font-variant-numeric:tabular-nums}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:13.5px}
-.bar .tr{height:14px;background:var(--soft);display:flex;border-radius:2px;overflow:hidden}.bar .tr i{display:block;height:100%}
-.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
-summary{cursor:pointer;min-height:30px;font-weight:700;color:var(--acc)}
+.bar .tr{height:12px;background:var(--soft);display:flex;border-radius:999px;overflow:hidden}.bar .tr i{display:block;height:100%}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;min-height:30px;font-weight:600;color:var(--link)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
-th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
-thead th{border-bottom:2px solid var(--ink);font-weight:700}
-.src{margin-top:12px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+thead th{border-bottom:1px solid var(--ink);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+tbody tr:nth-child(even){background:var(--soft)}tbody tr:hover{background:var(--accs)}
+.src{margin-top:12px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut)}
 .src ol{margin:4px 0 0;padding-left:20px}
-.stat{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1}
-.mapbox{position:relative;aspect-ratio:674/600;width:100%;background:var(--bg)}
+.stat{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.mapbox{position:relative;aspect-ratio:674/600;width:100%;background:transparent}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .loading{color:var(--mut);font-style:italic;padding:20px 0}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
-header{border-bottom:1px solid var(--line)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:6em minmax(0,1fr) 5.6em;font-size:14px}.fig{height:260px}.fig.tall{height:300px}}
 </style>
 </head>
@@ -108,7 +117,7 @@ header{border-bottom:1px solid var(--line)}
 <nav class="side" id="tabs" aria-label="Índice">
   <div class="sidehd"><span>Telecom Brasil<small>Monitor setorial</small></span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
   <div class="grp">Empresas</div><a href="#empresas">Resultados</a><a href="#kpis">Indicadores operacionais</a><a href="#acionista">Retorno ao acionista</a><a href="#riscos">Contingências</a>
-  <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#sensib">Sensibilidade</a><a href="#ma">M&amp;A e torres</a><a href="#macro">Macro e pares globais</a>
+  <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#sensib">Sensibilidade</a><a href="#ma">M&amp;A e torres</a><a href="#alvos">Alvos de M&amp;A (banda larga)</a><a href="#macro">Macro e pares globais</a>
   <div class="grp">Mercado</div><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#mercado">Portabilidade, planos e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
   <div class="grp">Outros</div><a href="#noticias">Notícias</a><a href="#mudancas">Pedir mudanças</a><a href="#fontes">Fontes</a>
 </nav>
@@ -181,6 +190,28 @@ function barChart(el,{cats,series,yfmt=v=>nf(v),tfmt=yfmt,stack=false}){
     el.firstChild.onmouseleave=hideTip;
   });
 }
+/* dispersão: points=[{x,y,n(operadora),c?,tip(html)}]; eixo x em log opcional (franquias de GB variam muito) */
+function scatterChart(el,{points,xfmt=v=>nf(v),yfmt=v=>nf(v),xlog=false,xlab='',ylab=''}){
+  mount(el,()=>{
+    const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+    const m={l:W<520?44:58,r:14,t:12,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;
+    if(!points.length){el.innerHTML='<p class="note">Sem pontos para este filtro.</p>';return}
+    const fx=v=>xlog?Math.log10(v):v;
+    const xs=points.map(p=>fx(p.x)),ys=points.map(p=>p.y);
+    let x0=Math.min(...xs),x1=Math.max(...xs),y1=Math.max(...ys)*1.08;const px=(x1-x0)*.06||.5;x0-=px;x1+=px;
+    const ty=ticks(0,y1,H<280?3:4);y1=Math.max(y1,ty.at(-1));
+    const tx=xlog?[1,2,5,10,20,50,100,200,500].filter(v=>fx(v)>=x0&&fx(v)<=x1):ticks(x0,x1,W<520?3:6);
+    const X=v=>m.l+(fx(v)-x0)/(x1-x0)*iw,Y=v=>m.t+ih-v/y1*ih;
+    let s=ty.map(t=>`<line class="grid" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${esc(yfmt(t))}</text>`).join('');
+    s+=tx.map(t=>`<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${m.t+ih}" opacity=".5"/><text x="${X(t)}" y="${m.t+ih+16}" text-anchor="middle">${esc(xfmt(t))}</text>`).join('');
+    if(xlab)s+=`<text x="${m.l+iw}" y="${H-4}" text-anchor="end">${esc(xlab)}</text>`;
+    if(ylab)s+=`<text x="${m.l}" y="${m.t-2}" text-anchor="start" style="fill:var(--ink)">${esc(ylab)}</text>`;
+    s+=points.map((p,i)=>`<circle data-i="${i}" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${W<520?4:5.5}" fill="${p.c||col(p.n)}" fill-opacity=".78" stroke="var(--card)" stroke-width="1"/>`).join('');
+    el.innerHTML=`<svg role="img">${s}</svg>`;
+    el.firstChild.onmousemove=e=>{const t=e.target;if(t.tagName!=='circle'){hideTip();return}showTip(e,points[+t.dataset.i].tip)};
+    el.firstChild.onmouseleave=hideTip;
+  });
+}
 const mlab=m=>{const [y,mm]=m.split('-');return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm-1]+'/'+y.slice(2)};
 
 /* ---------- top ---------- */
@@ -190,6 +221,9 @@ function top(){
     [['Vivo','TIM','Claro'].map(c=>pct(q[c].ebitda[2]/q[c].rec[2]*100,0)).join(' · '),'Margem EBITDA 3T26: Vivo · TIM · Claro','RIs, 3T26'],
     [nf(A.bl.t.Claro.at(-1)/1e6,1)+' mi','Banda larga da Claro, já com Desktop','Anatel, '+mlab(A.lastb)],
     ['R$ '+nf(D.rem.Vivo.years.at(-1)[4]/1000,1)+' bi','Proventos da Vivo pagos em 2026','RI, 9M26']];
+  if(D.kpiQ){const Q=D.kpiQ,L=Q.quarters.length-1,g=(m,c)=>Q.m[m][c][L];
+    k.splice(2,0,[['Vivo','TIM','Claro'].map(c=>nf(g('arpuMov',c),c==='Claro'?0:1)).join(' · '),'ARPU móvel (R$/mês): Vivo · TIM · Claro','RIs e América Móvil, '+Q.quarters[L]],
+      [['Vivo','TIM','Claro'].map(c=>g('churnTot',c)==null?'n/d':pct(g('churnTot',c),1)).join(' · '),'Churn móvel total ao mês: Vivo · TIM · Claro','RIs e América Móvil, '+Q.quarters[L]])}
   $('#topkpis').innerHTML=k.map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('');
 }
 
@@ -231,6 +265,7 @@ function kpis(){
   <div class="g2"><div><h3 id="kpi-pos">% da base móvel em pós-pago</h3><div class="fig" id="k1"></div></div><div><h3 id="kpi-base">Base móvel, milhões de linhas</h3><div class="fig" id="k2"></div></div>
   <div><h3 id="kpi-5g">% da base em 5G</h3><div class="fig" id="k3"></div></div>
   <div><h3 id="kpi-fibra">Fibra da Vivo: casas passadas e clientes (milhões)</h3><div class="legend"><span><i style="background:var(--Outros)"></i>Casas passadas</span><span><i style="background:var(--Vivo)"></i>Clientes FTTH</span></div><div class="fig" id="k4"></div><p class="note">${esc(F.note)} Take-up no 3T26: ${pct(F.conn.at(-1)/F.hp.at(-1)*100)}.</p></div></div>
+  <div id="kq"></div>
   <h3 style="margin-top:28px" id="kpi-arpu">ARPU pós-pago ex-M2M no 3T26</h3>
   <div class="bars" style="max-width:640px">${['Vivo','TIM'].map((c,i)=>`<div class="bar"><span>${c}</span><span class="tr"><i style="width:${arpu[i]/60*100}%;background:${col(c)}"></i></span><em>R$ ${nf(arpu[i],2)}</em></div>`).join('')}</div>
   <p class="note">Claro não divulga ARPU em reais. Churn não veio nas fontes gratuitas usadas; a Vivo informou 0,97% ao mês no pós-pago em 2023.</p>
@@ -241,6 +276,38 @@ function kpis(){
   lineChart($('#k2'),{x,series:baseS,yfmt:v=>nf(v,0),tfmt:v=>nf(v,1)+' mi',marks:mk});
   lineChart($('#k3'),{x,series:g5S,yMin:0,yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v)});
   barChart($('#k4'),{cats:F.x,series:[{n:'Casas passadas',c:'var(--Outros)',v:F.hp},{n:'Clientes FTTH',c:'var(--Vivo)',v:F.conn}],yfmt:v=>nf(v,0),tfmt:v=>nf(v,1)+' mi'});
+  if(D.kpiQ)kq();
+}
+
+/* KPIs trimestrais: ARPU, churn, bases e receita, com YoY e QoQ (Fase 4) */
+const KQM={arpuMov:['ARPU móvel','R$'],arpuPos:['ARPU pós-pago','R$'],arpuPre:['ARPU pré-pago','R$'],arpuFib:['ARPU fibra','R$'],churnPos:['Churn pós-pago','% ao mês'],churnTot:['Churn total','% ao mês'],basePos:['Base pós-pago','mi'],baseMov:['Base móvel','mi'],baseFib:['Clientes fibra','mi'],rec:['Receita líquida','R$ bi']};
+let kqM='arpuMov';
+function kq(){
+  const Q=D.kpiQ,C=['Vivo','TIM','Claro'],qs=Q.quarters,L=qs.length-1;
+  const avail=Object.keys(KQM).filter(k=>Q.m[k]&&C.some(c=>(Q.m[k][c]||[]).some(v=>v!=null)));
+  if(!avail.includes(kqM))kqM=avail[0];
+  const sc=k=>k==='rec'?v=>v/1000:v=>v,[lab,un]=KQM[kqM],isP=un.startsWith('%'),isR=un==='R$';
+  const fv=(k,v,d)=>v==null?'n/d':KQM[k][1]==='R$'?'R$ '+nf(v,Number.isInteger(v)?0:2):KQM[k][1].startsWith('%')?pct(v,2):nf(sc(k)(v),d??(k==='rec'?2:1));
+  const ser=k=>C.map(c=>({n:c,v:(Q.m[k][c]||qs.map(()=>null)).map(v=>v==null?null:sc(k)(v))}));
+  const chg=(a,b,k)=>a==null||b==null?null:KQM[k][1].startsWith('%')?a-b:(a/b-1)*100;
+  const fch=(v,k)=>v==null?'—':Math.abs(v)<1e-9?'estável':KQM[k][1].startsWith('%')?(v>0?'+':'')+nf(v,2)+' p.p.':(v>0?'+':'')+nf(v,1)+'%';
+  const good=(v,k)=>v==null||Math.abs(v)<1e-9?'var(--mut)':(k.startsWith('churn')?v<0:v>0)?'var(--Unifique)':'var(--Claro)';
+  const arr=v=>v==null||Math.abs(v)<1e-9?'':v>0?'▲':'▼';
+  const lastIdx=(arr)=>{let i=arr.length-1;while(i>=0&&arr[i]==null)i--;return i};
+  const card=k=>C.map(c=>{const a=Q.m[k][c]||[],i=lastIdx(a);if(i<0)return '';const y=i>=4?chg(a[i],a[i-4],k):null,q=i>=1?chg(a[i],a[i-1],k):null;
+    return `<div class="kpi" style="border-top-color:${col(c)}"><b>${fv(k,a[i])}</b><span>${esc(KQM[k][0])} da ${c}, ${qs[i]}</span><small><span style="color:${good(y,k)}">${arr(y)} ${fch(y,k)} a/a</span> · <span style="color:${good(q,k)}">${fch(q,k)} t/t</span> ${ref(Q.src[k][c][i])}</small></div>`}).join('');
+  const srcs=[...new Set(C.flatMap(c=>(Q.src[kqM][c]||[]).filter(Boolean)))];
+  $('#kq').innerHTML=`<h2 style="margin-top:40px" id="kpi-tri">KPIs trimestrais: ARPU, churn e bases (${qs[0]} a ${qs[L]})</h2>
+  <p class="sub">Números dos releases de resultado de cada empresa (Claro: relatório trimestral da América Móvil, seção Brasil). Verde é melhora: ARPU e base subindo, churn caindo. a/a = contra o mesmo trimestre do ano anterior; t/t = contra o trimestre anterior.</p>
+  <div class="kpis" style="margin:0 0 14px">${['arpuMov','churnPos','arpuFib'].filter(k=>avail.includes(k)).map(card).join('')}</div>
+  <div class="ctl"><div class="seg" role="group" aria-label="Métrica trimestral">${avail.map(k=>`<button data-kq="${k}" aria-pressed="${k===kqM}">${esc(KQM[k][0])}</button>`).join('')}</div></div>
+  ${legend(C)}<h3 id="kpi-tri-g">${esc(lab)} (${esc(un)}), por trimestre</h3><div class="fig" id="kq1"></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>${esc(lab)}</th>${qs.map(q=>`<th>${q}</th>`).join('')}<th>a/a</th><th>t/t</th></tr></thead><tbody>
+  ${C.map(c=>{const a=Q.m[kqM][c]||[],i=lastIdx(a);return `<tr><td>${c}</td>${qs.map((_,j)=>`<td>${a[j]==null?'<span class="note">n/d</span>':fv(kqM,a[j])}</td>`).join('')}<td style="color:${good(i>=4?chg(a[i],a[i-4],kqM):null,kqM)}">${i>=4?fch(chg(a[i],a[i-4],kqM),kqM):'—'}</td><td style="color:${good(i>=1?chg(a[i],a[i-1],kqM):null,kqM)}">${i>=1?fch(chg(a[i],a[i-1],kqM),kqM):'—'}</td></tr>`}).join('')}</tbody></table></div>
+  <ul class="note">${C.map(c=>Q.defs[kqM]&&Q.defs[kqM][c]?`<li><b>${c}:</b> ${esc(Q.defs[kqM][c])}</li>`:'').join('')}${(Q.missing||[]).filter(t=>t.includes(kqM)||t.toLowerCase().includes(lab.toLowerCase())).map(t=>`<li>A preencher: ${esc(t)}</li>`).join('')}</ul>
+  ${srcBlock(srcs)}`;
+  $('#kq').querySelectorAll('[data-kq]').forEach(b=>b.onclick=()=>{kqM=b.dataset.kq;kq()});
+  lineChart($('#kq1'),{x:qs,series:ser(kqM),yfmt:v=>isR?nf(v,0):isP?nf(v,1)+'%':nf(v,kqM==='rec'?0:0),tfmt:v=>isR?'R$ '+nf(v,2):isP?pct(v,2):nf(v,kqM==='rec'?2:1)+(kqM==='rec'?' bi':' mi')});
 }
 
 /* ---------- 3. Radar ---------- */
@@ -277,15 +344,19 @@ function radar(){
 }
 
 /* ---------- 4. Mapa por município ---------- */
-let MP=null,svc='m',mm='lider',ufSel='',muSel='';
+let MP=null,svc='m',mm='lider',ufSel='',muSel='',MPp=null;
+/* malha dos municípios + acessos por município; carregada uma vez e usada pelo Mapa e pelos Alvos de M&A */
+function loadMP(){
+  if(MP)return Promise.resolve(MP);
+  return MPp??=Promise.all([fetch('mun.json').then(r=>r.json()),fetch('munGeo.json').then(r=>r.json())]).then(([d,g])=>{
+    const geo={};for(const [c,parts] of Object.entries(g)){const p=new Path2D();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const a of parts){let x=a[0],y=a[1];p.moveTo(x/10,y/10);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];p.lineTo(x/10,y/10);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}p.closePath()}geo[c]={p,b:[x0/10,y0/10,x1/10,y1/10]}}
+    const uf={};for(const [k,d0] of Object.entries(A.ufGeo))uf[k]=new Path2D(d0);
+    return MP={d:d.mun,geo,uf,MM:d.MM,BB:d.BB,COB:d.COB}}).catch(e=>{MPp=null;throw e})}
 const MAPOPS={m:['Vivo','Claro','TIM'],b:['Vivo','Claro','TIM','Oi/Nio','Brisanet','Unifique','Starlink'],c:['Todas','Vivo','Claro','TIM']};
 function mapa(){
   const P=$('#p-mapa');
   if(!MP){P.innerHTML='<div class="wrap"><p class="loading" id="mapload">Carregando mapa de 5.570 municípios…</p></div>';
-    Promise.all([fetch('mun.json').then(r=>r.json()),fetch('munGeo.json').then(r=>r.json())]).then(([d,g])=>{
-      const geo={};for(const [c,parts] of Object.entries(g)){const p=new Path2D();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const a of parts){let x=a[0],y=a[1];p.moveTo(x/10,y/10);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];p.lineTo(x/10,y/10);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}p.closePath()}geo[c]={p,b:[x0/10,y0/10,x1/10,y1/10]}}
-      const uf={};for(const [k,d0] of Object.entries(A.ufGeo))uf[k]=new Path2D(d0);
-      MP={d:d.mun,geo,uf,MM:d.MM,BB:d.BB,COB:d.COB};mapa()}).catch(e=>{$('#mapload').textContent='Não foi possível carregar o mapa ('+e.message+').'});return}
+    loadMP().then(mapa).catch(e=>{$('#mapload').textContent='Não foi possível carregar o mapa ('+e.message+').'});return}
   const ops=MAPOPS[svc];if(svc==='c'){if(!ops.includes(mm))mm='Todas'}else if(mm!=='lider'&&!ops.includes(mm))mm='lider';
   const ufs=Object.keys(A.ufGeo).sort();
   P.innerHTML=`<div class="wrap"><h2>Mapa por município: ${svc==='m'?'telefonia móvel':svc==='b'?'banda larga fixa':'cobertura 5G'}</h2>
@@ -388,6 +459,7 @@ function mercado(){
   <div class="ctl"><div class="seg" role="group" aria-label="Tipo de plano">${['Todos','Controle','Pós'].map(t=>`<button data-pf="${t}" aria-pressed="${t===planF}">${t}</button>`).join('')}</div></div>
   <div class="bars">${rows.map(r=>`<div class="bar" style="grid-template-columns:minmax(0,17em) minmax(0,1fr) 9.5em"><span><b style="color:${col(r[0])}">${r[0]}</b> ${esc(r[2])}</span><span class="tr"><i style="width:${r[3]/mxP*100}%;background:${col(r[0])}"></i></span><em>R$ ${nf(r[3],2)} · ${nf(r[3]/r[4],2)}/GB</em></div>`).join('')}</div>
   <ul class="note">${PL.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${srcBlock(PL.srcs)}
+  <div id="phist"></div>
   <h2 style="margin-top:40px" id="mvnos">MVNOs e operadoras regionais no móvel</h2>
   <p class="sub">Linhas por empresa na base da Anatel, jan/2021 a ${mlab(A.lastm)}. A NuCel (Nubank) e outras marcas que usam a licença de uma grande aparecem dentro dessa grande, por isso não estão aqui; muitas marcas virtuais (como Correios Celular) rodam sobre a Surf.</p>
   <div class="g2"><div><h3 id="mvno-ph">Telefones (mil linhas)</h3>${legend(phN)}<div class="fig" id="mv1"></div></div>
@@ -396,6 +468,7 @@ function mercado(){
   ${srcBlock(['anaDA','nucel'])}</div>`;
   const P=$('#p-mercado');
   P.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{planF=b.dataset.pf;mercado()});
+  if(D.plansHist)phist();
   barChart($('#pt1'),{cats:Pt.months,series:ops.map(o=>({n:o,v:Pt.net[o]})),yfmt:v=>nf(v),tfmt:v=>(v>0?'+':'')+nf(v)+' mil'});
   const pal=n=>({'1NCE':'var(--Desktop)','Next Level':'var(--Starlink)'}[n]);
   lineChart($('#mv1'),{x,series:phN.map(n=>({n,v:MV.ph[n].map(v=>v/1e3)})),yMin:0,yfmt:v=>nf(v),tfmt:v=>nf(v)+' mil'});
@@ -481,6 +554,142 @@ function ma(){
    <li><b>I-Systems</b>: a TIM vendeu 51% à IHS em 2021 e recomprou em 2026.</li></ul></div></div>
   ${srcBlock(['desk','vero','oimov','fib21','vtal21','isys21','fib25','isys26','fib26','vtal26','mna','torSP','torMQ','torTIM','pxDM'])}</div>`;
   barChart($('#ma1'),{cats:F.dealsN.map(r=>r[0]),series:[{n:'Transações',c:'var(--Outros)',v:F.dealsN.map(r=>r[1])}],yfmt:v=>nf(v),tfmt:v=>nf(v)+' transações'});
+}
+
+/* ---------- Histórico de preços de planos e caso Oi (Fase 2) ---------- */
+let phSeg='Controle',phY='Todos',phMet='gb',ohSeg='Controle';
+const qtxt=q=>q[5]+'T'+q.slice(2,4); // "2022T2" -> "2T22"
+function phist(){
+  const H=D.plansHist,OPS=['Vivo','TIM','Claro','Oi','NuCel'];
+  const R=H.rows.map(([op,seg,q,nome,p,gb,bon,u,src])=>({op,seg,q,nome,p,gb,bon,u,src,y:q.slice(0,4)}));
+  const segs=['Controle','Pós','Pré'].filter(s=>R.some(r=>r.seg===s));
+  if(!segs.includes(phSeg))phSeg=segs[0];
+  const yrs=[...new Set(R.map(r=>r.y))].sort();
+  const qs=[];for(let y=+yrs[0];y<=+yrs.at(-1);y++)for(let k=1;k<=4;k++)qs.push(`${y}T${k}`);
+  const rs=R.filter(r=>r.seg===phSeg&&r.gb>0);
+  const pts=rs.filter(r=>phY==='Todos'||r.y===phY).map(r=>({x:r.gb,y:r.p,n:r.op,tip:`<b>${esc(r.op)} · ${esc(r.nome)}</b><br>${qtxt(r.q)} · R$ ${nf(r.p,2)}/mês<br>${nf(r.gb)} GB${r.bon?` + ${nf(r.bon)} GB de bônus`:''} · R$ ${nf(r.p/r.gb,2)}/GB`}));
+  const opsIn=OPS.filter(o=>rs.some(r=>r.op===o));
+  const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+  const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+  const rsAll=R.filter(r=>r.seg===phSeg); // preço médio usa todos; R$/GB só os com franquia separada
+  const lineS=opsIn.map(o=>({n:o,v:qs.map(q=>{const a=(phMet==='gb'?rs:rsAll).filter(r=>r.op===o&&r.q===q);return a.length?(phMet==='gb'?avg(a.map(r=>r.p/r.gb)):avg(a.map(r=>r.p))):null})}));
+  // caso Oi
+  const ro=R.filter(r=>r.seg===ohSeg&&r.gb>0),peers=['Vivo','TIM','Claro'];
+  const oiQ=qs.filter(q=>q<='2022T2');
+  const oiS=oiQ.map(q=>{const oi=ro.filter(r=>r.op==='Oi'&&r.q===q),pe=ro.filter(r=>peers.includes(r.op)&&r.q===q);const a=med(oi.map(r=>r.p/r.gb)),b=med(pe.map(r=>r.p/r.gb));return {q,oi:a,pe:b,d:a!=null&&b!=null?(a/b-1)*100:null}});
+  const win=(from,to)=>peers.map(o=>{const a=ro.filter(r=>r.op===o&&r.q>=from&&r.q<=to);return [o,avg(a.map(r=>r.p/r.gb)),avg(a.map(r=>r.p)),a.length]});
+  const pre=win('2021T2','2022T1'),pos=win('2022T3','2023T2');
+  const gaps=H.gaps||[];
+  $('#phist').innerHTML=`<h2 style="margin-top:40px" id="planos-hist">Histórico de preços de planos, ${qtxt(qs[0])} a ${qtxt(R.map(r=>r.q).sort().at(-1))}</h2>
+  <p class="sub">Preço de vitrine em ${esc(H.city)}, um retrato por trimestre a partir de páginas arquivadas no Wayback Machine (archive.org) e, quando a página arquivada não trazia o preço, de notícias da época. Cada linha da tabela tem o link da página usada. GB = franquia base; bônus temporários à parte.</p>
+  <div class="ctl"><div class="seg" role="group" aria-label="Segmento">${segs.map(s=>`<button data-hs="${s}" aria-pressed="${s===phSeg}">${s}</button>`).join('')}</div>
+   <div class="seg" role="group" aria-label="Ano">${['Todos',...yrs].map(y=>`<button data-hy="${y}" aria-pressed="${y===phY}">${y}</button>`).join('')}</div></div>
+  ${legend(opsIn)}
+  <div class="g2"><div><h3 id="planos-scatter">Matriz GB × preço: ${esc(phSeg)}${phY==='Todos'?'':', '+phY}</h3><div class="fig tall" id="ph1"></div><p class="note">Eixo de GB em escala log. Cada ponto é um plano num trimestre; passe o mouse para ver o nome.</p></div>
+   <div><h3 id="planos-linhas">${phMet==='gb'?'R$ por GB':'Preço médio'} por operadora, por trimestre</h3>
+   <div class="seg" role="group" aria-label="Métrica" style="margin:2px 0 4px">${[['gb','R$/GB'],['p','Preço médio']].map(([k,l])=>`<button data-hm="${k}" aria-pressed="${k===phMet}">${l}</button>`).join('')}</div>
+   <div class="fig" id="ph2"></div><p class="note">Média simples dos planos de ${esc(phSeg.toLowerCase())} da vitrine em cada trimestre (cálculo nosso). Trimestre sem dado fica em branco.</p></div></div>
+  <h2 style="margin-top:40px" id="planos-oi">Caso: preços antes e depois da venda da Oi Móvel (2022)</h2>
+  <p class="sub">A Oi Móvel foi dividida entre TIM, Vivo e Claro em abril de 2022. A pergunta: a Oi cobrava muito menos por GB que as rivais (concorrência "irracional"), e os preços subiram depois que ela saiu?</p>
+  <div class="ctl"><div class="seg" role="group" aria-label="Segmento do caso">${segs.map(s=>`<button data-os="${s}" aria-pressed="${s===ohSeg}">${s}</button>`).join('')}</div></div>
+  <div class="g2"><div><h3 id="oi-desc">R$/GB: Oi × mediana de Vivo, TIM e Claro</h3>${legend(['Oi','Vivo, TIM e Claro (mediana)'])}<div class="fig" id="oh1"></div>
+    <p class="note">Desconto médio da Oi no período: ${(()=>{const d=oiS.filter(x=>x.d!=null).map(x=>x.d);return d.length?pct(avg(d),0)+' ('+d.length+' trimestres com dado)':'sem trimestres com dado das duas pontas'})()}.</p></div>
+   <div><h3 id="oi-antes-depois">R$/GB médio dos três grandes: 4 tri antes × 4 tri depois</h3>
+    <div class="scroll"><table><thead><tr><th>Operadora</th><th>R$/GB antes<br><span class="note">2T21–1T22</span></th><th>R$/GB depois<br><span class="note">3T22–2T23</span></th><th>Variação</th><th>Preço médio antes → depois</th></tr></thead><tbody>
+    ${peers.map((o,i)=>{const [_,ga,pa,na]=pre[i],[__,gb2,pb,nb]=pos[i];return `<tr><td style="color:${col(o)};font-weight:700">${o}</td><td>${ga==null?'n/d':'R$ '+nf(ga,2)}</td><td>${gb2==null?'n/d':'R$ '+nf(gb2,2)}</td><td>${ga&&gb2?(gb2>ga?'+':'')+pct((gb2/ga-1)*100,0):'—'}</td><td>${pa&&pb?'R$ '+nf(pa,2)+' → R$ '+nf(pb,2):'—'}</td></tr>`}).join('')}</tbody></table></div>
+    <div class="note" style="font-size:14px;color:var(--ink);margin-top:12px">${(H.oi&&H.oi[ohSeg]||H.oi&&H.oi.all||['Conclusão a preencher depois da revisão dos dados.']).map(t=>`<p style="margin:0 0 8px">${esc(t)}</p>`).join('')}</div></div></div>
+  <details><summary>Todos os planos do histórico (${nf(R.length)} linhas) e o que falta</summary>
+   <div class="scroll"><table><thead><tr><th>Trimestre</th><th style="text-align:left">Operadora</th><th style="text-align:left">Segmento</th><th style="text-align:left">Plano</th><th>Preço</th><th>GB</th><th>Bônus</th><th>R$/GB</th><th style="text-align:left">Fonte</th></tr></thead><tbody>
+   ${[...R].sort((a,b)=>b.q.localeCompare(a.q)||a.op.localeCompare(b.op)||a.p-b.p).map(r=>`<tr><td>${qtxt(r.q)}</td><td style="text-align:left">${esc(r.op)}</td><td style="text-align:left">${esc(r.seg)}</td><td style="text-align:left;white-space:normal">${esc(r.nome)}</td><td>R$ ${nf(r.p,2)}</td><td>${r.gb?nf(r.gb):'—'}</td><td>${r.bon?nf(r.bon):'—'}</td><td>${r.gb?nf(r.p/r.gb,2):'—'}</td><td style="text-align:left">${r.src?ref(r.src):`<a class="ref" href="${esc(r.u)}" target="_blank" rel="noopener">arquivo</a>`}</td></tr>`).join('')}</tbody></table></div>
+   ${gaps.length?`<h3 style="margin-top:14px">A preencher</h3><ul class="note">${gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+   <ul class="note">${(H.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></details>
+  ${srcBlock(['wayback',...(H.srcs||[])])}`;
+  const P=$('#phist');
+  P.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{phSeg=b.dataset.hs;phist()});
+  P.querySelectorAll('[data-hy]').forEach(b=>b.onclick=()=>{phY=b.dataset.hy;phist()});
+  P.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{phMet=b.dataset.hm;phist()});
+  P.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{ohSeg=b.dataset.os;phist()});
+  scatterChart($('#ph1'),{points:pts,xlog:true,xfmt:v=>nf(v)+' GB',yfmt:v=>'R$ '+nf(v),xlab:'franquia (GB)',ylab:'R$/mês'});
+  lineChart($('#ph2'),{x:qs.map(qtxt),series:lineS,yMin:0,yfmt:v=>'R$ '+nf(v,phMet==='gb'?0:0),tfmt:v=>'R$ '+nf(v,2)+(phMet==='gb'?'/GB':'/mês'),marks:[{x:'2T22',t:'saída da Oi'}]});
+  if(oiQ.length>1)lineChart($('#oh1'),{x:oiQ.map(qtxt),series:[{n:'Oi',v:oiS.map(x=>x.oi)},{n:'Vivo, TIM e Claro (mediana)',c:'var(--Outros)',v:oiS.map(x=>x.pe)}],yMin:0,yfmt:v=>'R$ '+nf(v,0),tfmt:v=>'R$ '+nf(v,2)+'/GB'});
+}
+
+/* ---------- Alvos de M&A em banda larga (Fase 3) ---------- */
+let AL=null,alB='Vivo',alSort='score',alSel='';
+const alName=n=>n.replace('Algar (Ctbc Telecom)','Algar').replace('Giga Mais Fibra','Giga+ Fibra').replace('Voce Telecom','Você Telecom').replace('Mhnet Telecom','MHNET Telecom').replace('Click Ip','Click IP').replace(' Ltda','');
+function alvos(){
+  const P=$('#p-alvos');
+  if(!AL){P.innerHTML='<div class="wrap"><p class="loading" id="alload">Carregando provedores e mapa…</p></div>';
+    Promise.all([fetch('alvos.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),loadMP()]).then(([a])=>{AL=a;alvos()}).catch(e=>{$('#alload').textContent='Não foi possível carregar ('+e.message+').'});return}
+  const V=D.mav,b=alB,o=D.mult.cos[b],buy=V.buyers[b];
+  const isp=n=>V.isps[alName(n).split(' ')[0]]||null;
+  const dealsAcc=V.deals.filter(d=>d.type==='ISP'&&d.evAcc&&d.use),dealsEb=V.deals.filter(d=>d.type==='ISP'&&d.evEbitda&&d.use);
+  const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+  const mAcc=avg(dealsAcc.map(d=>d.evAcc)),mEb=avg(dealsEb.map(d=>d.evEbitda));
+  const rows=AL.targets.map(t=>{const ov=t['ov'+b],cv=t['cv'+b],ie=isp(t.nome);
+    const evA=mAcc?t.acc*mAcc/1e6:null,evE=ie&&ie.ebitda&&mEb?ie.ebitda*mEb:null;
+    const ev=evE??evA,pf=ev!=null?(o.nd+ev)/(o.ebitda+(ie&&ie.ebitda||0)):null;
+    return {...t,ov,cv,score:cv==null?null:cv-ov,evA,evE,ev,pf,ie}});
+  const key={score:r=>r.score??-999,acc:r=>r.acc,ev:r=>r.ev??0,ov:r=>-r.ov}[alSort];
+  rows.sort((x,y)=>key(y)-key(x));
+  if(!alSel||!rows.some(r=>r.id===alSel))alSel=rows[0].id;
+  const fit=pf=>pf==null?['n/d','var(--mut)']:pf<=1.5?['Folgado','var(--Unifique)']:pf<=2.5?['Cabe com dívida','var(--Oi)']:['Pesado','var(--Claro)'];
+  const sel=rows.find(r=>r.id===alSel);
+  P.innerHTML=`<div class="wrap"><h2>Alvos de M&amp;A em banda larga fixa: Vivo e TIM</h2>
+  <p class="sub">Os ${rows.length} maiores provedores regionais de fibra (base aberta da Anatel, ${mlab(AL.m)}), avaliados como alvo de compra. O bom alvo tem <b>pouco overlap</b> (o comprador ainda não tem fibra ali) e <b>muita convergência</b> (o comprador já tem clientes móveis ali para vender o combo). Todos os indicadores são cálculo nosso; as definições estão embaixo.</p>
+  <div class="ctl"><div class="seg" role="group" aria-label="Comprador">${['Vivo','TIM'].map(x=>`<button data-ab="${x}" aria-pressed="${x===b}">Comprador: ${x}</button>`).join('')}</div>
+   <div class="seg" role="group" aria-label="Ordenar">${[['score','Atratividade'],['acc','Acessos'],['ev','EV estimado'],['ov','Menor overlap']].map(([k,l])=>`<button data-as="${k}" aria-pressed="${k===alSort}">${l}</button>`).join('')}</div></div>
+  <div class="kpis" style="margin:0 0 18px">
+   <div class="kpi"><b>R$ ${mAcc?nf(mAcc):'—'}</b><span>EV por acesso, média de ${dealsAcc.length} transações</span><small>usado para o EV de todos os alvos</small></div>
+   <div class="kpi"><b>${mEb?nf(mEb,1)+'x':'—'}</b><span>EV/EBITDA, média de ${dealsEb.length} transações</span><small>usado quando o EBITDA do alvo é público</small></div>
+   <div class="kpi" style="border-top-color:${col(b)}"><b>${nf(o.nd/o.ebitda,2)}x</b><span>Dívida líquida / EBITDA da ${b} hoje</span><small>com arrendamentos, ${esc(D.mult.asof)} ${ref(buy.src)}</small></div>
+   <div class="kpi" style="border-top-color:${col(b)}"><b>${buy.cash!=null?'R$ '+nf(buy.cash/1000,1)+' bi':'a preencher'}</b><span>Caixa da ${b}</span><small>${esc(buy.asof||'')} ${ref(buy.src)}</small></div></div>
+  <h3 id="alvos-rank">Ranking para a ${b}</h3>
+  <div class="scroll"><table><thead><tr><th>#</th><th style="text-align:left">Provedor</th><th>Acessos (mil)</th><th>Share BL</th><th>Fibra</th><th>Municípios</th><th>Overlap</th><th>Convergência</th><th>Atratividade</th><th>EV estimado (R$ bi)</th><th>DL/EBITDA pós-compra</th><th style="text-align:left">Cabe no bolso?</th></tr></thead><tbody>
+  ${rows.map((r,i)=>{const [fl,fc]=fit(r.pf);return `<tr data-al="${esc(r.id)}" style="cursor:pointer${r.id===alSel?';outline:2px solid var(--gold);outline-offset:-2px':''}"><td>${i+1}</td><td style="text-align:left"><b>${esc(alName(r.nome))}</b><br><span class="note" style="margin:0">${esc(r.ufs.join(', '))}</span></td><td>${nf(r.acc/1e3)}</td><td>${pct(r.share,2)}</td><td>${pct(r.fib,0)}</td><td>${nf(r.nmun)}</td><td>${pct(r.ov,0)}</td><td>${r.cv==null?'—':pct(r.cv,0)}</td><td><b>${r.score==null?'—':(r.score>0?'+':'')+nf(r.score,0)}</b></td><td>${r.ev==null?'—':nf(r.ev/1000,2)}${r.evE!=null?'<br><span class="note" style="margin:0">por EBITDA</span>':''}</td><td>${r.pf==null?'—':nf(r.pf,2)+'x'}</td><td style="text-align:left"><span style="color:${fc};font-weight:700">● ${fl}</span>${buy.cash!=null&&r.ev!=null&&r.ev<=buy.cash?'<br><span class="note" style="margin:0">paga com o caixa</span>':''}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="note">Clique numa linha para ver o alvo no mapa. Atratividade = convergência − overlap, em pontos percentuais (critério nosso, simples e transparente). "Cabe no bolso?": dívida líquida/EBITDA da ${b} depois de pagar o EV todo com dívida, até 1,5x folgado, até 2,5x cabe com dívida, acima disso pesado (faixas nossas).</p>
+  <div class="g3" style="margin-top:22px"><div><h3 id="alvos-mapa">Mapa de overlap: ${esc(alName(sel.nome))} × ${b}</h3>
+   <div class="legend"><span><i style="background:${col(b)}"></i>Overlap: ${b} já tem 5% ou mais da banda larga</span><span><i style="background:var(--gold)"></i>Convergência: ${b} tem 20% ou mais do móvel, sem overlap</span><span><i style="background:var(--Outros)"></i>Outros municípios do alvo</span></div>
+   <div class="mapbox" id="almap"><canvas id="alcv" aria-label="Mapa de overlap do alvo com o comprador"></canvas></div></div>
+   <div id="aldet"></div></div>
+  <details><summary>Transações usadas no valuation e premissas</summary>
+   <div class="scroll"><table><thead><tr><th>Quando</th><th style="text-align:left">Comprador → alvo</th><th>EV (R$ mi)</th><th>Acessos (mil)</th><th>EV/acesso (R$)</th><th>EV/EBITDA</th><th style="text-align:left">Situação</th><th style="text-align:left">Entra na média?</th></tr></thead><tbody>
+   ${V.deals.map(d=>`<tr><td>${fdate(d.date)}</td><td style="text-align:left;white-space:normal"><b>${esc(d.buyer)}</b> → ${esc(d.target)} ${ref(d.src)}${d.note?`<br><span class="note" style="margin:0">${esc(d.note)}</span>`:''}</td><td>${d.ev!=null?nf(d.ev):'—'}</td><td>${d.acc!=null?nf(d.acc):'—'}</td><td>${d.evAcc!=null?nf(d.evAcc):'—'}</td><td>${d.evEbitda!=null?nf(d.evEbitda,1)+'x':'—'}</td><td style="text-align:left">${esc(d.status)}</td><td style="text-align:left">${d.use&&d.type==='ISP'?'Sim':'Não'+(d.why?': '+esc(d.why):'')}</td></tr>`).join('')}</tbody></table></div>
+   <ul class="note">${V.notes.map(n=>`<li>${esc(n)}</li>`).join('')}<li>${esc(AL.def.ov)}.</li><li>${esc(AL.def.cv)}.</li><li>EBITDA e dívida líquida da ${b}: últimos 12 meses, com arrendamentos, iguais aos do painel Múltiplos ${ref('pxDM')}.</li></ul></details>
+  ${srcBlock(['anaDA',...V.srcs])}</div>`;
+  P.querySelectorAll('[data-ab]').forEach(x=>x.onclick=()=>{alB=x.dataset.ab;alvos()});
+  P.querySelectorAll('[data-as]').forEach(x=>x.onclick=()=>{alSort=x.dataset.as;alvos()});
+  P.querySelectorAll('[data-al]').forEach(x=>x.onclick=()=>{alSel=x.dataset.al;alvos();$('#alvos-mapa').scrollIntoView({block:'start'})});
+  // mapa
+  const tm=new Map(AL.mun[alSel].map(([c,v,f])=>[c,[v,f]])),bi=MP.BB.indexOf(b),mi=MP.MM.indexOf(b);
+  const shB=c=>{const a=MP.d[c]&&MP.d[c][3],t=a?a.reduce((s,v)=>s+v,0):0;return t?a[bi]/t:0},shM=c=>{const a=MP.d[c]&&MP.d[c][2],t=a?a.reduce((s,v)=>s+v,0):0;return t?a[mi]/t:0};
+  const cls=c=>!tm.has(c)?0:shB(c)>=.05?1:shM(c)>=.2?2:3;
+  let n1=0,n2=0,n3=0,a1=0,a2=0,a3=0;tm.forEach(([v],c)=>{const k=cls(c);if(k===1){n1++;a1+=v}else if(k===2){n2++;a2+=v}else{n3++;a3+=v}});
+  const box=$('#almap'),cv=$('#alcv'),ctx=cv.getContext('2d');let T={k:1,tx:0,ty:0};
+  const codes=[...tm.keys()].filter(c=>MP.geo[c]),ufs=new Set(codes.map(c=>c.slice(0,2)));
+  const cb=rgb(b),gold=(()=>{probe.style.color='var(--gold)';return (getComputedStyle(probe).color.match(/[\d.]+/g)||[232,197,71]).slice(0,3).map(Number)})(),gr=rgb('Outros');
+  function draw(){const dpr=devicePixelRatio||1,W=box.clientWidth,H=box.clientHeight;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;
+    let bb=[1e9,1e9,-1e9,-1e9];codes.forEach(c=>{const g=MP.geo[c].b;bb=[Math.min(bb[0],g[0]),Math.min(bb[1],g[1]),Math.max(bb[2],g[2]),Math.max(bb[3],g[3])]});
+    const pad=Math.max(8,(bb[2]-bb[0])*.08);bb=[bb[0]-pad,bb[1]-pad,bb[2]+pad,bb[3]+pad];
+    const k=Math.min(W/(bb[2]-bb[0]),H/(bb[3]-bb[1]));T={k,tx:(W-(bb[2]-bb[0])*k)/2-bb[0]*k,ty:(H-(bb[3]-bb[1])*k)/2-bb[1]*k};
+    ctx.setTransform(k*dpr,0,0,k*dpr,T.tx*dpr,T.ty*dpr);
+    const soft=getComputedStyle(document.body).getPropertyValue('--soft');ctx.fillStyle='rgba(150,150,150,.12)';
+    for(const c in MP.geo){const g=MP.geo[c].b;if(g[2]<bb[0]||g[0]>bb[2]||g[3]<bb[1]||g[1]>bb[3])continue;ctx.fill(MP.geo[c].p)}
+    for(const c of codes){const q=cls(c),v=tm.get(c)[0],a=Math.min(1,.35+.65*Math.log10(1+v)/4);const base=q===1?cb:q===2?gold:gr;ctx.fillStyle=`rgba(${base[0]},${base[1]},${base[2]},${a})`;ctx.fill(MP.geo[c].p)}
+    const ink=getComputedStyle(document.body).color;ctx.lineWidth=1/k;ctx.strokeStyle=ink;ctx.globalAlpha=.5;for(const [u,p] of Object.entries(MP.uf))ctx.stroke(p);ctx.globalAlpha=1}
+  function hit(e){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,px=e.clientX-r.left,py=e.clientY-r.top,x=(px-T.tx)/T.k,y=(py-T.ty)/T.k;for(const c of codes){const g=MP.geo[c].b;if(x<g[0]||x>g[2]||y<g[1]||y>g[3])continue;if(ctx.isPointInPath(MP.geo[c].p,px*dpr,py*dpr))return c}return null}
+  cv.onmousemove=e=>{const c=hit(e);if(!c){hideTip();return}const [v,f]=tm.get(c);showTip(e,`<b>${esc(MP.d[c][0])} (${MP.d[c][1]})</b><br>${esc(alName(sel.nome))}: ${nf(v)} acessos (${nf(f)} em fibra)<br>${b}: ${pct(shB(c)*100)} da banda larga · ${pct(shM(c)*100)} do móvel`)};
+  cv.onmouseleave=hideTip;
+  mount(box,draw);
+  const tot=a1+a2+a3;
+  $('#aldet').innerHTML=`<h3>${esc(alName(sel.nome))}</h3><p class="note" style="margin:0 0 10px">${nf(sel.acc)} acessos em ${nf(sel.nmun)} municípios; ${pct(sel.fib,0)} em fibra.</p>
+   ${hbars([['Overlap',a1/tot*100,col(b),nf(n1)+' municípios'],['Convergência sem overlap',a2/tot*100,'var(--gold)',nf(n2)+' municípios'],['Outros',a3/tot*100,'var(--Outros)',nf(n3)+' municípios']],{fmt:v=>pct(v,0),lab:'10em',val:'3.5em',max:100})}
+   <p class="note">% dos acessos do alvo em cada tipo de município, as cores do mapa. A coluna Convergência da tabela conta todos os municípios com móvel forte, com ou sem overlap, e só os acessos de fibra.</p>
+   <dl style="display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 10px;font-size:13.5px;margin-top:14px">
+   <dt class="note" style="margin:0">EV por acesso médio</dt><dd style="margin:0">${sel.evA!=null?'R$ '+nf(sel.evA/1000,2)+' bi':'—'}</dd>
+   <dt class="note" style="margin:0">EV por EBITDA</dt><dd style="margin:0">${sel.evE!=null?'R$ '+nf(sel.evE/1000,2)+' bi ('+esc(sel.ie.period)+') '+ref(sel.ie.src):'EBITDA não público: a preencher'}</dd>
+   <dt class="note" style="margin:0">Linhas móveis da ${b} nos municípios</dt><dd style="margin:0">${nf(sel['mob'+b]/1e6,2)} mi</dd>
+   <dt class="note" style="margin:0">DL/EBITDA da ${b} pós-compra</dt><dd style="margin:0">${sel.pf==null?'—':nf(sel.pf,2)+'x (hoje '+nf(o.nd/o.ebitda,2)+'x)'}</dd></dl>`;
 }
 
 /* ---------- Leilões e 5G ---------- */
@@ -615,13 +824,13 @@ function mudancas(){
   <p class="sub">Esta página aceita comentários de quem recebeu o link. Selecione o gráfico, tabela ou número e deixe o pedido ali; o Marco e o Claude leem e respondem no próprio comentário.</p>
   <div class="cards">
    <div class="card"><h3>Como pedir</h3><dl><dt>Onde</dt><dd>No gráfico ou número exato</dd><dt>O quê</dt><dd>Métrica, empresa, correção ou fonte melhor</dd><dt>Fonte</dt><dd>Se tiver, cole o link (só fontes gratuitas)</dd></dl></div>
-   <div class="card"><h3>Atualização dos dados</h3><dl><dt>Anatel</dt><dd>Mensal, 30 a 45 dias de defasagem</dd><dt>RIs</dt><dd>Trimestral (próximo: 4T26 em fev/2027)</dd><dt>Preços</dt><dd>Hoje fixo em 18/11/2026</dd></dl></div>
-   <div class="card"><h3>Versões</h3><dl><dt>Fase 2</dt><dd>No ar: múltiplos, planos, portabilidade, reclamações, cobertura 5G, notícias, MVNOs</dd><dt>Fase 3</dt><dd>No ar: M&amp;A e torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade</dd></dl></div>
+   <div class="card"><h3>Atualização dos dados</h3><dl><dt>Anatel</dt><dd>Mensal, 30 a 45 dias de defasagem</dd><dt>RIs</dt><dd>Trimestral (próximo: 4T26 em fev/2027)</dd><dt>Preços</dt><dd>Foto atual de 09/12/2026 e histórico trimestral desde 2020</dd><dt>Automático</dt><dd>Todo dia o GitHub abre um pedido de revisão (PR) se a Anatel, a CVM ou os preços mudarem</dd></dl></div>
+   <div class="card"><h3>Versões</h3><dl><dt>Fase 2</dt><dd>No ar: múltiplos, planos, portabilidade, reclamações, cobertura 5G, notícias, MVNOs</dd><dt>Fase 3</dt><dd>No ar: M&amp;A e torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade</dd><dt>Dez/2026</dt><dd>Redesign; histórico de preços e caso Oi; KPIs trimestrais (ARPU, churn); alvos de M&amp;A em banda larga; atualização automática</dd></dl></div>
   </div></div>`;
 }
 
-const TABS=['empresas','kpis','acionista','riscos','valuation','sensib','ma','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
-const RUN={empresas,kpis,acionista,riscos,valuation,sensib,ma,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas,fontes};
+const TABS=['empresas','kpis','acionista','riscos','valuation','sensib','ma','alvos','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
+const RUN={empresas,kpis,acionista,riscos,valuation,sensib,ma,alvos,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas,fontes};
 function route(){
   const h=location.hash.slice(1),t=TABS.includes(h)?h:'empresas';scrollTo(0,0);
   TABS.forEach(x=>$('#p-'+x).classList.toggle('on',x===t));

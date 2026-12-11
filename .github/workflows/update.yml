@@ -1,0 +1,62 @@
+# Atualização automática de dados (Fase 5).
+# Todo dia: atualiza as séries da Anatel, procura releases novos na CVM e mudanças
+# de preço nas páginas de planos. Se algo mudou, abre (ou atualiza) um Pull Request
+# para revisão. Nunca publica direto na main.
+#
+# Requisito único no GitHub: Settings > Actions > General > Workflow permissions >
+# marcar "Allow GitHub Actions to create and approve pull requests".
+name: Atualização de dados
+
+on:
+  schedule:
+    - cron: '0 10 * * *'   # 07:00 em Brasília
+  workflow_dispatch:        # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dependências
+        run: pip install pandas
+
+      - name: Anatel (acessos móvel e banda larga)
+        run: python scripts/update_anatel.py "$RUNNER_TEMP/anatel" | tee "$RUNNER_TEMP/anatel.txt"
+        continue-on-error: true   # se a Anatel estiver fora do ar, o resto roda
+
+      - name: Releases (CVM) e páginas de planos
+        run: python scripts/watch.py "$RUNNER_TEMP/anatel.txt"
+
+      - name: Data do relatório
+        id: d
+        run: echo "today=$(date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Abrir ou atualizar o Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/atualizacao-dados
+          delete-branch: true
+          commit-message: "Atualização automática de dados (${{ steps.d.outputs.today }})"
+          title: "Atualização automática de dados (${{ steps.d.outputs.today }})"
+          body-path: scripts/state/relatorio.md
+          labels: dados
+          add-paths: |
+            anatel.json
+            mun.json
+            scripts/state/watch_state.json
+# Só abre PR quando um desses arquivos mudou de fato (mês novo da Anatel,
+# release novo na CVM ou preço novo). O relatorio.md é só o texto do PR.
