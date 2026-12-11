@@ -1,0 +1,15 @@
+TIM S.A. (TIMS3) - itens faltantes / observacoes
+================================================
+
+Faltantes: nenhum. Todas as 7 metricas foram encontradas para 2021-2025 (anual) e 1T24-3T26 (trimestral),
+em documentos oficiais de ri.tim.com.br (Release de Resultados e Planilha de Apoio de cada trimestre).
+
+Observacoes:
+- Os PDFs dos releases 4T24 e 4T25 tem as tabelas como imagem/vetor (sem texto extraivel). Os valores de FCO
+  (4T24, 2024, 4T25, 2025) foram lidos renderizando a pagina 3 (tabela "Destaques") de cada release; todos
+  conferem com EBITDA-AL - Capex calculado a partir da Planilha de Apoio do mesmo trimestre.
+- "fcl" = FCO da TIM = EBITDA-AL Normalizado (-) Capex. NAO e o "Fluxo de Caixa Operacional Livre" (FCOL), que a TIM
+  tambem divulga (ex.: FCOL 2025 = 5.349; 2022 normalizado = 6.913; 2021 normalizado = 6.084).
+- 2021: capex e FCO usam capex normalizado sem as licencas do leilao 5G (R$ 3.585 mi). Capex com licencas = 7.966.
+- Nao foram encontradas reapresentacoes (restatements) dos numeros trimestrais 2024-2025: a Planilha de Apoio 4T25
+  traz os mesmos valores que as planilhas de cada trimestre.

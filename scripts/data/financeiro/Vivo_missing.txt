@@ -1,0 +1,3 @@
+﻿Vivo - itens nao encontrados (period/metric)
+2021/ebitdaal - EBITDA AL nao divulgado no release 4T21 (so ha o indicador Divida liquida/EBITDA AL); release 4T22 tambem nao traz EBITDA AL de 2021.
+2022/msr - Receita de servico movel anual 2022 nao encontrada em valor absoluto: releases 4T22 e 4T23 (tabela resumo) trazem so "Mobile Revenue" (33.070, inclui aparelhos) e o crescimento da RSM; tabelas internas dos PDFs sao imagens. Imprensa (Teletime 15/02/2023) da so pos-pago R$24,1 bi e pre-pago R$5,8 bi (arredondados). Nao somei trimestres.

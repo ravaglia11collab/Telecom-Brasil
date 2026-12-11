@@ -1,0 +1,61 @@
+Claro (Brasil): o que falta, o que é derivado e as divergências
+Levantamento feito em 11/12/2026. Valores em R$ milhões.
+
+FONTES USADAS (3 bases diferentes, que NÃO devem ser misturadas numa mesma série)
+ A) CVM: Claro Telecom Participações S.A. (CD_CVM 23531, CNPJ 07.043.628/0001-13), companhia aberta de categoria A que
+    consolida a operação brasileira. DFP 2021-2025 e ITR 1T24-3T26 vêm de dados.cvm.gov.br (DRE e DFC consolidadas).
+    Nenhuma reapresentação: os comparativos dos documentos seguintes repetem os valores originais.
+ B) Release da Claro Brasil (via Teletime): a receita líquida é idêntica à da CVM. A "receita móvel" é de SERVIÇOS
+    móveis (aparelhos aparecem em linha separada). O EBITDA é o da própria Claro.
+ C) América Móvil, tabela "Income Statement - Brazil, Millions of BrL" (6-K na SEC): Total Revenue (com eliminações
+    intercompanhia, inclui outras receitas), Wireless Revenue (total), Wireless Service Revenue, EBITDA (definição AMX).
+    Nenhuma reapresentação de 2021 a 2026 nos comparativos (o 4Q23 traz também um Adjusted EBITDA de 4913, e o ano de 2023, 18913).
+
+NÃO DIVULGADO / NÃO ENCONTRADO
+ - ebitdaal (EBITDA após arrendamentos), Brasil: a AMX só divulga EBITDAaL consolidado (grupo), e o release da Claro
+   não traz esse número. Ficam a preencher 2021-2025 e 1T24-3T26.
+ - fcl (fluxo de caixa livre), Brasil: nenhuma das fontes divulga. A DFC da CVM traz os componentes (caixa operacional,
+   adições ao imobilizado e intangível, pagamento de arrendamento), mas um FCL montado a partir deles seria cálculo
+   nosso, por isso não foi incluído. Ficam a preencher todos os períodos.
+ - capex no conceito "accrued"/competência: a AMX não abre o capex por país nos relatórios trimestrais. O CSV usa o
+   capex caixa da DFC da CVM ("Adições ao imobilizado e intangível").
+ - EBITDA da Claro (base B) com precisão de R$ milhão em 1T24, 2T24, 3T24, 4T24, 2024, 3T25, 4T25 e 3T26: a Teletime
+   só publicou valores arredondados (por exemplo "R$ 5,2 bilhões"). Esses valores estão no CSV marcados "ARREDONDADO na fonte".
+   O release original da Claro não foi localizado online.
+ - Receita de serviço móvel da Claro (base B) com precisão de R$ milhão em 1T24, 2T24, 3T24, 4T24, 2022, 2023, 2024, 3T25
+   e 3T26: mesmo problema de arredondamento na fonte.
+ - EBITDA ajustado (AMX) do Brasil fora do 4T23: não existe; nos demais períodos o EBITDA reportado é o único.
+
+VALORES CALCULADOS (não divulgados isoladamente; marcados "CALCULADO" na coluna note)
+ - 4T24 e 4T25: rec, ll e capex da CVM = DFP anual menos ITR de 9 meses. No 4T25 a receita confere com o release da Claro (13411).
+ - capex 2T e 3T de cada ano = diferença entre acumulados do ITR (a DFC do ITR só traz o acumulado do ano).
+
+DIVERGÊNCIAS COM OS VALORES QUE JÁ ESTÃO NO SITE
+ 1) Receita trimestral 1T26-3T26 (13326/13479/13820) contra a outra série (13304/13469/13804):
+    - 13326 e 13479 = receita líquida da CVM/release da Claro (ITR: 13325,6 e 13479,4).
+    - 13304, 13469 e 13804 = "Total Revenue" do segmento Brasil da América Móvil (eliminações intercompanhia e
+      internacionais, inclui outras receitas). A série inteira 1T24-3T26 (11728 ... 13804) bate exatamente com a AMX.
+    - 3T26: o ITR traz 13818,6, ou seja 13819. O site tem 13820, que vem do arredondamento "R$ 13,81 bi" da imprensa.
+      Usar 13819.
+ 2) EBITDA 1T26-3T26 do site (5964/6054/6320) = EBITDA do release da Claro. O da AMX é 5857/5920/6174.
+    O 6320 está arredondado na fonte ("R$ 6,32 bilhões").
+ 3) msr 2T26/3T26 do site (7449/7640) = receita de SERVIÇOS móveis do release da Claro, não a receita móvel total.
+    Receita móvel total (AMX Wireless Revenue): 8141/8460. Serviço móvel na AMX: 7466/7656. 1T26 (no site com "?"):
+    7317 pela Claro, 7312 pela AMX (serviço) e 8044 pela AMX (total).
+ 4) ll 2T26 do site = 1010. No ITR o valor é 1010,893, ou seja 1011 (o 1010 é truncamento da Teletime). 3T26 (no site com "?") = 1033.
+ 5) Receita anual do site (39730, 42673, 45759, 48900, 51812) = receita líquida da CVM, mas 2021 está errado
+    (o certo é 39718) e 2024 está arredondado (o certo é 48915). A AMX dá 39531, 42498, 45648, 48696, 51631.
+ 6) msr anual do site (17340, 20700, 23800, 26000, 28215) = receita de SERVIÇOS móveis do release da Claro, não a receita
+    móvel total. 2021: a fonte diz 17354 (não 17340). 2022, 2023 e 2024 estão arredondados na fonte. Receita móvel total
+    (AMX Wireless): 19041, 22695, 25919, 28517, 31031. Serviço móvel na AMX: 17797, 21181, 23797, 26023, 28199.
+ 7) EBITDA anual do site (16530, 17989, 19666, 21700, 23387) = EBITDA do release da Claro. 2021 tem valor publicado
+    de 16532, que substitui o valor derivado de taxas de crescimento. 2024 (21700) está arredondado na fonte.
+    EBITDA da AMX: 15991, 17235, 19075 (ajustado 18913), 21199, 22794.
+ 8) ll: a Claro "não divulga lucro" no release, mas a CVM tem o lucro consolidado: 2021 3452, 2022 2586, 2023 2978,
+    2024 -1307, 2025 4707. O atribuível aos controladores (Claro Telecom Part.) está na coluna note.
+
+RECOMENDAÇÃO DE DEFINIÇÃO PARA O SITE
+ - Para comparar com Vivo e TIM (receita líquida IFRS publicada na CVM): rec e ll da CVM. EBITDA e msr do release da
+   Claro são a mesma base usada hoje, mas parte dos valores só existe arredondada. A série da AMX é a única completa e
+   exata para EBITDA e receita móvel, porém não tem a mesma base de receita da CVM. Escolher uma base por métrica e
+   indicar no ref().
