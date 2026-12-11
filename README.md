@@ -16,6 +16,8 @@ Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das
 | `data.json` → chave `f3` | Dados da Fase 3 (M&A, torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade), montados por `scripts/fase3.py`. |
 | `alvos.json` | Provedores regionais de fibra avaliados como alvo de M&A para Vivo e TIM: acessos, overlap, convergência e acessos por município. Feito por `scripts/ma_bl.py`. |
 | `data.json` → `plansHist` | Histórico trimestral de planos móveis desde 2020 (Wayback Machine), com link de cada página. Montado por `scripts/merge_planos.py`. Alimenta a aba **Pricing tracker** (`#precos`). Link direto para um segmento e trimestre: `?seg=Pós&q=2021T4#precos`. |
+| `data.json` → `precos` | Foto atual dos planos (pós, família, controle, digitais, pré e fibra), coletada por `scripts/precos.py`. Aba **Preços e planos hoje** (`#planos`). |
+| `data.json` → `cadeia` | Cadeia de valor, quem paga o quê a quem, regulação de preço e linha do tempo (`scripts/cadeia.py`). Abas **Cadeia de valor** (`#cadeia`) e **Preços e planos hoje**. |
 | `data.json` → `kpiQ` | ARPU, churn, bases e receita trimestrais de 1T24 a 3T26, com fonte por número. Montado por `scripts/merge_kpiq.py`. |
 | `data.json` → `mav` | Transações de provedores usadas no valuation dos alvos, caixa dos compradores e EBITDA dos provedores listados. Montado por `scripts/merge_mav.py`. |
 | `scripts/` | Scripts Python que baixam e montam os dados da Anatel e dos RIs (veja `scripts/README.md`). Não são necessários para ver o site. |
