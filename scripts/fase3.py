@@ -5,6 +5,7 @@ import json,sys
 p,rp=sys.argv[1],sys.argv[2]
 D=json.load(open(p,encoding='utf-8'));R=json.load(open(rp,encoding='utf-8'))
 S=D['sources']
+for k in ['focus']:S.pop(k,None)
 S.update({
  'desk':{'n':'Claro compra a Desktop (InvestNews)','u':'https://investnews.com.br/negocios/claro-paga-r-4-bilhoes-pela-desktop-e-acelera-consolidacao-da-fibra-optica-no-interior/','d':'anúncio 22/03/2026'},
  'vero':{'n':'BTG: R$ 6,3 bi pela Vero faria sentido para a Vivo (Teletime)','u':'https://teletime.com.br/17/11/2026/btg-pactual-r-63-bi-pela-vero-faria-sentido-para-vivo-apesar-de-premio/','d':'17/11/2026'},
@@ -28,7 +29,6 @@ S.update({
  'l5gcob':{'n':'Cobertura 5G chega a 2 mil cidades, acima do previsto (Agência Gov)','u':'https://agenciagov.ebc.com.br/noticias/202512/cobertura-5g-chega-a-mais-de-2-mil-cidades-e-avanca-em-ritmo-acima-do-previsto','d':'02/12/2025'},
  'l5ged':{'n':'Leilão do 5G: o que Claro, Vivo e TIM terão de cumprir (Tecnoblog)','u':'https://tecnoblog.net/especiais/leilao-do-5g-no-brasil-a-saga-ate-agora-e-o-que-falta-acontecer/','d':'edital de 2021'},
  'fr26':{'n':'Telefônica Brasil, Formulário de Referência 2026 (itens 4.4 a 4.7)','u':'https://ri.telefonica.com.br/','d':'posição de 31/12/2025'},
- 'focus':{'n':'Boletim Focus de 07/12/2026 (IstoÉ Dinheiro)','u':'https://istoedinheiro.com.br/boletim-focus-07-dezembro-2026-selic-inflacao-pib','d':'07/12/2026'},
  'copom':{'n':'Copom mantém Selic em 13,75% na última reunião de 2026 (Forbes)','u':'https://forbes.com.br/forbes-money/2026/12/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/','d':'dez/2026'},
  'pib25':{'n':'IBGE: PIB cresce 2,3% em 2025','u':'https://agenciadenoticias.ibge.gov.br/agencia-noticias/45969-pib-cresce-2-3-em-2025.html','d':'03/03/2026'},
  'ipca25':{'n':'IBGE: IPCA acumula 4,26% em 2025','u':'https://agenciadenoticias.ibge.gov.br/agencia-noticias/45613-ipca-em-dezembro-vai-a-0-33-e-acumula-4-26-em-2025.html','d':'09/01/2026'},
@@ -83,18 +83,14 @@ F['cont']=[
 F['contProv']=[['Regulatório (itens 4.4)',748.6],['Tributário (itens 4.4)',657.4],['Consumidor (cíveis em massa)',250.0],['Planos de expansão (PEX/PCT)',133.3]]
 F['contNote']='Valores envolvidos informados pela própria Vivo no Formulário de Referência 2026, posição de 31/12/2025. "Possível" não é provisionado no balanço. O maior valor é a disputa sobre a amortização fiscal do ágio da GVT: somando os autos, R$ 37 bi, cerca de um terço do valor de mercado. Um dos autos aparece no FR como "R$ 2,237 milhões"; tratamos como R$ 2.237 milhões, coerente com os demais. TIM e Claro ficam para a próxima versão.'
 # macro
-F['macro']={'years':['2021','2022','2023','2024','2025','2026e','2027e','2028e'],
- 'selic':[9.25,13.75,11.75,12.25,15.0,13.75,13.0,11.0],
- 'ipca':[10.06,5.79,4.62,4.83,4.26,5.18,5.32,4.02],
- 'pib':[4.8,3.0,3.2,3.4,2.3,1.7,0.71,None],
- 'note':'Selic no fim de cada ano; 2026 já é a decisão de 09/12/2026. 2026e a 2028e = mediana do Focus de 07/12/2026 (IPCA e PIB de 2026 ainda são projeção). PIB de 2021 a 2024 com as revisões do IBGE.',
- 'why':['Selic alta encarece a dívida e eleva a taxa de desconto: pesa mais em quem tem dívida (TIM, Brisanet, Unifique) e no múltiplo de todas.','IPCA alto ajuda o reajuste de planos (as operadoras reajustam perto da inflação), mas também corrige aluguel de torres, energia e salários.','PIB fraco em 2027 pressiona o pré-pago e a inadimplência; o pós-pago e a fibra costumam ser mais resilientes.'],
- 'srcs':['bcbSel','copom','focus','pib25','ipca25']}
+F['macro']={'years':['2021','2022','2023','2024','2025','2026'],
+ 'selic':[9.25,13.75,11.75,12.25,15.0,13.75],
+ 'ipca':[10.06,5.79,4.62,4.83,4.26,None],
+ 'pib':[4.8,3.0,3.2,3.4,2.3,None],
+ 'note':'Dados realizados. Selic no fim de cada ano (2026: decisão do Copom de 09/12/2026). IPCA e PIB de 2026 entram quando o IBGE fechar o ano. PIB de 2021 a 2024 com as revisões do IBGE.',
+ 'srcs':['bcbSel','copom','pib25','ipca25']}
 F['peers']={'rows':[['Ásia emergente',10.9,19.6],['Japão',9.5,21.3],['Mundo (mediana)',7.7,17.4],['Europa',6.8,17.7],['EUA',6.3,12.0]],'asof':'30/09/2026',
  'note':'Medianas de operadoras listadas com valor de mercado acima de US$ 100 mi (Siblis Research). Vivo e TIM vêm do painel Múltiplos, com preço de 10/12/2026 e EBITDA dos últimos 12 meses com arrendamentos; podem diferir um pouco da metodologia da Siblis.'}
-# sensibilidade (Vivo) base
-F['sens']={'ll':7167,'fcl':9572,'rec':59595,'capex':9270,'arpu':53.8,'churn':1.0,'tax':34,'px':34.7,'sh':3226.5,
- 'note':'Modelo simplificado, em regime de 12 meses, sobre a Vivo. Base: FCL dos últimos 12 meses (R$ 9,6 bi), receita de 2025, capex de 2025 (15,6% da receita) e base pós-paga de telefones da Anatel. Churn base de 1,0% ao mês é hipótese nossa (a Vivo informou 0,97% em 2023). Receita extra vira EBITDA pela margem incremental e paga 34% de IR/CSLL.'}
 D['f3']=F
 json.dump(D,open(p,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('ok',len(json.dumps(F)))

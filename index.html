@@ -107,7 +107,7 @@ header{border-bottom:1px solid var(--line)}
 <nav class="side" id="tabs" aria-label="Índice">
   <div class="sidehd"><span>Telecom Brasil<small>Monitor setorial</small></span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
   <div class="grp">Empresas</div><a href="#empresas">Resultados</a><a href="#kpis">Indicadores operacionais</a><a href="#acionista">Retorno ao acionista</a><a href="#riscos">Contingências</a>
-  <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#sensib">Sensibilidade</a><a href="#ma">M&amp;A e torres</a><a href="#macro">Macro e pares globais</a>
+  <div class="grp">Valuation</div><a href="#valuation">Múltiplos</a><a href="#ma">M&amp;A e torres</a><a href="#macro">Macro e pares globais</a>
   <div class="grp">Mercado</div><a href="#radar">Market share (Anatel)</a><a href="#mapa">Mapa por município</a><a href="#regionais">Provedores regionais</a><a href="#mercado">Portabilidade, planos e MVNOs</a><a href="#qualidade">Qualidade e cobertura</a><a href="#espectro">Leilões e espectro</a>
   <div class="grp">Outros</div><a href="#noticias">Notícias</a><a href="#mudancas">Pedir mudanças</a><a href="#fontes">Fontes</a>
 </nav>
@@ -347,8 +347,7 @@ function valuation(){
   const R=Object.fromEntries(C.map(c=>[c,calc(c)]));
   const P=$('#p-valuation');
   P.innerHTML=`<div class="wrap"><h2>Múltiplos: Vivo e TIM</h2>
-  <p class="sub">Múltiplos sobre os últimos 12 meses (4T25 a 3T26) com preço de fechamento de ${esc(V.asof)}. Mude o preço para simular: tudo recalcula.</p>
-  <div class="ctl">${C.map(c=>`<label style="color:${col(c)};font-weight:700">${c} R$ <input type="number" step="0.01" min="0" data-px="${c}" value="${(pxEdit[c]??V.cos[c].px).toFixed(2)}" style="width:7em"></label>`).join('')}<button class="btn" id="pxreset">Voltar ao preço de ${esc(V.asof)}</button></div>
+  <p class="sub">Múltiplos sobre os últimos 12 meses (4T25 a 3T26) com preço de fechamento de ${esc(V.asof)}.</p>
   ${legend(C)}
   <div class="g2">${M.map(([k,l,u])=>`<div><h3 id="mult-${k}">${esc(l)}</h3><div class="fig sm" id="mf-${k}"></div></div>`).join('')}
    <div><h3>Valor de mercado e dívida (R$ bi)</h3><div class="scroll"><table><thead><tr><th></th>${C.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>
@@ -359,11 +358,9 @@ function valuation(){
    <tr><td>EBITDA 12m</td>${C.map(c=>`<td>${nf(V.cos[c].ebitda/1000,1)}</td>`).join('')}</tr>
    <tr><td>EBITDA-AL 12m (aprox.)</td>${C.map(c=>`<td>${nf(V.cos[c].ebitdaal/1000,1)}</td>`).join('')}</tr>
    <tr><td>Lucro 12m</td>${C.map(c=>`<td>${nf(V.cos[c].ll/1000,1)}</td>`).join('')}</tr></tbody></table></div></div></div>
-  <details open><summary>Como cada número foi calculado</summary>${C.map(c=>`<h3 style="font-size:17px;margin-top:10px">${c}</h3><ul class="note">${V.cos[c].n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<p class="note">${esc(V.fwd)}</p></details>
+  <details open><summary>Como cada número foi calculado</summary>${C.map(c=>`<h3 style="font-size:17px;margin-top:10px">${c}</h3><ul class="note">${V.cos[c].n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>
   ${srcBlock(V.srcs)}</div>`;
   M.forEach(([k,l,u])=>barChart($('#mf-'+k),{cats:C,series:[{n:l,c:'var(--Outros)',cs:C.map(c=>col(c)),v:C.map(c=>R[c][k])}],yfmt:v=>u==='x'?nf(v,0)+'x':nf(v,0)+'%',tfmt:v=>u==='x'?nf(v,1)+'x':pct(v)}));
-  P.querySelectorAll('[data-px]').forEach(inp=>inp.onchange=()=>{const v=parseFloat(inp.value);if(v>0){pxEdit[inp.dataset.px]=v;valuation()}});
-  $('#pxreset').onclick=()=>{for(const k in pxEdit)delete pxEdit[k];valuation()};
 }
 
 /* ---------- Mercado: portabilidade, planos, MVNOs ---------- */
@@ -527,8 +524,7 @@ function riscos(){
    <div class="legend">${[['Possível','var(--Claro)'],['Provável','var(--Vivo)'],['Misto','var(--Oi)'],['Remoto','var(--Outros)']].map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
    ${hbars(C.map(([g,d,v,ch])=>[d,v==null?null:v/1000,cc(ch),g+' · '+ch]),{fmt:v=>'R$ '+nf(v,1)+' bi',lab:'20em',val:'6.5em'})}</div>
   <div><p style="margin-top:8px"><span class="stat" style="color:var(--Claro)">R$ ${nf(poss/1000,0)} bi</span><br><span class="note">em processos de perda possível listados, ${pct(poss/mc*100,0)} do valor de mercado da Vivo (preço de ${esc(D.mult.asof)})</span></p>
-   <h3 style="margin-top:20px">Já provisionado (R$ mi, dez/2025)</h3>${hbars(F.contProv.map(([n,v])=>[n,v,'var(--Vivo)']),{fmt:v=>nf(v,0),lab:'12em',val:'4em'})}
-   <p class="note">O desconto de contingências pode ser testado no painel Sensibilidade.</p></div></div>
+   <h3 style="margin-top:20px">Já provisionado (R$ mi, dez/2025)</h3>${hbars(F.contProv.map(([n,v])=>[n,v,'var(--Vivo)']),{fmt:v=>nf(v,0),lab:'12em',val:'4em'})}</div></div>
   <p class="note">${esc(F.contNote)}</p>
   ${srcBlock(['fr26'])}</div>`;
 }
@@ -539,50 +535,18 @@ function macro(){
   const pr=[...P.rows.map(r=>[r[0],r[1],r[2],'var(--Outros)']),['Vivo',evEb('Vivo'),peOf('Vivo'),'var(--Vivo)'],['TIM',evEb('TIM'),peOf('TIM'),'var(--TIM)']].sort((a,b)=>b[1]-a[1]);
   $('#p-macro').innerHTML=`<div class="wrap"><h2>Juros, inflação e PIB</h2>
   <p class="sub">${esc(M.note)}</p>
-  <div class="legend"><span><i style="background:var(--Vivo)"></i>Selic, fim do ano</span><span><i style="background:var(--Claro)"></i>IPCA no ano</span><span><i style="background:var(--Outros)"></i>Projeção (Focus)</span></div>
+  <div class="legend"><span><i style="background:var(--Vivo)"></i>Selic, fim do ano</span><span><i style="background:var(--Claro)"></i>IPCA no ano</span></div>
   <div class="g2"><div><h3 id="macro-juros">Juros e inflação, % ao ano</h3><div class="fig" id="mc1"></div></div>
   <div><h3 id="macro-pib">PIB, crescimento real %</h3><div class="fig" id="mc2"></div></div></div>
-  <h3 style="margin-top:18px">Por que importa para as teles</h3><ul class="note" style="font-size:15px">${M.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
   ${srcBlock(M.srcs)}
   <h2 style="margin-top:40px" id="pares">Múltiplos de operadoras no mundo</h2>
   <p class="sub">${esc(P.note)}</p>
   <div class="g2"><div><h3 id="pares-ev">EV/EBITDA (mediana por região, ${esc(P.asof)})</h3>${hbars(pr.map(r=>[r[0],r[1],r[3]]),{fmt:v=>nf(v,1)+'x',lab:'10em',val:'4.5em'})}</div>
   <div><h3 id="pares-pl">P/L</h3>${hbars(pr.slice().sort((a,b)=>b[2]-a[2]).map(r=>[r[0],r[2],r[3]]),{fmt:v=>nf(v,1)+'x',lab:'10em',val:'4.5em'})}</div></div>
   ${srcBlock(['siblis','pxDM'])}</div>`;
-  const x=M.years,isP=i=>i>=5;
-  lineChart($('#mc1'),{x,series:[{n:'Selic',c:'var(--Vivo)',v:M.selic},{n:'IPCA',c:'var(--Claro)',v:M.ipca},{n:'Selic (Focus)',c:'var(--Vivo)',d:'5 4',w:2,v:M.selic.map((v,i)=>i>=4?v:null)},{n:'IPCA (Focus)',c:'var(--Claro)',d:'5 4',w:2,v:M.ipca.map((v,i)=>i>=4?v:null)}].map((s,j)=>j<2?{...s,v:s.v.map((v,i)=>i<=4?v:null)}:s),yMin:0,yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v,2)});
-  barChart($('#mc2'),{cats:x,series:[{n:'PIB',c:'var(--Outros)',cs:x.map((_,i)=>isP(i)?'color-mix(in srgb, var(--Outros) 45%, var(--bg))':'var(--Vivo)'),v:M.pib}],yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v)});
-}
-
-/* ---------- Sensibilidade ---------- */
-const SV={a:0,c:1.0,k:15.6,m:70,y:8,cont:0};
-function sensib(){
-  const B=F3().sens,pos=A.mov.pos.Vivo.at(-1),mc=B.px*B.sh;
-  const run=(a,c,k,m,y,cont)=>{const revPos=pos*B.arpu*12/1e6,dA=revPos*a/100,dBase=-(c-B.churn)/100*12*pos,dC=dBase*B.arpu*(1+a/100)*12/1e6,dR=dA+dC,dE=dR*m/100,capex=k/100*(B.rec+dR),fcl=B.fcl+dE*(1-B.tax/100)-(capex-.156*B.rec);const eq=fcl/(y/100)-cont*1000;return {dR,fcl,yld:fcl/mc*100,ps:eq/B.sh,dBase}};
-  const r=run(SV.a,SV.c,SV.k,SV.m,SV.y,SV.cont);
-  const sl=(k,l,min,max,st,u)=>`<label style="display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0">${l}<input type="range" data-sv="${k}" min="${min}" max="${max}" step="${st}" value="${SV[k]}" style="min-height:30px;padding:0;border:0"><b>${(SV[k]>0&&k==='a'?'+':'')+nf(SV[k],st<1?1:0)}${u}</b></label>`;
-  const base=run(0,B.churn,15.6,SV.m,SV.y,SV.cont);
-  const tor=[['ARPU pós ±5%',run(5,B.churn,15.6,SV.m,8,0).fcl-base.fcl],['Churn ±0,2 p.p.',base.fcl-run(0,B.churn+.2,15.6,SV.m,8,0).fcl],['Capex/receita ±1 p.p.',base.fcl-run(0,B.churn,16.6,SV.m,8,0).fcl]];
-  const up=(r.ps/B.px-1)*100;
-  $('#p-sensib').innerHTML=`<div class="wrap"><h2>Sensibilidade: Vivo</h2>
-  <p class="sub">Mexa nas alavancas: o fluxo de caixa livre e o valor por ação recalculam na hora. ${esc(B.note)}</p>
-  <div class="g3"><div>
-   ${sl('a','Variação do ARPU pós-pago',-10,10,1,'%')}${sl('c','Churn pós-pago, % ao mês',0.6,1.6,0.1,'%')}${sl('k','Capex / receita',12,20,0.2,'%')}${sl('m','Margem da receita extra',40,90,5,'%')}${sl('y','FCL yield exigido',6,12,0.5,'%')}${sl('cont','Desconto de contingências',0,15,1,' bi')}
-   <button class="btn" id="svreset" style="margin-top:8px">Voltar ao caso base</button>
-   <h3 style="margin-top:22px" id="sens-curva">Valor por ação conforme o ARPU, para três níveis de churn</h3><div class="legend"><span><i style="background:var(--TIM)"></i>Churn 0,8%</span><span><i style="background:var(--Vivo)"></i>Churn 1,0%</span><span><i style="background:var(--Claro)"></i>Churn 1,2%</span><span><i style="background:var(--Todas)"></i>Preço de ${esc(D.mult.asof)}</span></div><div class="fig" id="sv1"></div></div>
-  <div><div class="kpis" style="margin-top:0">
-   <div class="kpi"><b>R$ ${nf(r.fcl/1000,1)} bi</b><span>FCL em regime</span><small>base R$ ${nf(B.fcl/1000,1)} bi</small></div>
-   <div class="kpi"><b>${pct(r.yld)}</b><span>FCL yield ao preço de R$ ${nf(B.px,2)}</span><small>${esc(D.mult.asof)}</small></div>
-   <div class="kpi"><b style="color:var(--Vivo)">R$ ${nf(r.ps,2)}</b><span>Valor por ação (FCL ÷ yield exigido${SV.cont?' − contingências':''})</span><small>${up>=0?'+':''}${pct(up,0)} vs. o preço</small></div>
-   <div class="kpi"><b>${r.dR>=0?'+':''}R$ ${nf(r.dR/1000,2)} bi</b><span>Receita extra por ano</span><small>base pós: ${nf(pos/1e6,1)} mi de linhas; ${Math.abs(r.dBase)<5e3?'sem efeito do churn':(r.dBase>0?'+':'')+nf(r.dBase/1e6,2)+' mi de linhas pelo churn'}</small></div></div>
-   <h3 style="margin-top:20px" id="sens-tornado">O que mais mexe no caixa (R$ mi de FCL)</h3>${hbars(tor.map(([n,v])=>[n,v,'var(--Vivo)']),{fmt:v=>'±'+nf(v),lab:'11em',val:'5em'})}
-   <p class="note">O modelo ignora o benefício fiscal da depreciação do capex extra e efeitos de segunda ordem (inadimplência, mix pré/pós).</p></div></div>
-  ${srcBlock(['vivo25','vivo9m','vivo3t','anaDA','pxDM'])}</div>`;
-  const P=$('#p-sensib');
-  P.querySelectorAll('[data-sv]').forEach(i=>i.oninput=()=>{SV[i.dataset.sv]=+i.value;const f=document.activeElement===i;sensib();if(f)P.querySelector(`[data-sv="${i.dataset.sv}"]`).focus()});
-  $('#svreset').onclick=()=>{Object.assign(SV,{a:0,c:1.0,k:15.6,m:70,y:8,cont:0});sensib()};
-  const xs=[-10,-8,-6,-4,-2,0,2,4,6,8,10];
-  lineChart($('#sv1'),{x:xs.map(v=>(v>0?'+':'')+v+'%'),series:[[0.8,'var(--TIM)'],[1.0,'var(--Vivo)'],[1.2,'var(--Claro)']].map(([c,cl])=>({n:'Churn '+nf(c,1)+'%',c:cl,v:xs.map(a=>run(a,c,SV.k,SV.m,SV.y,SV.cont).ps)})).concat([{n:'Preço atual',c:'var(--Todas)',d:'3 3',w:1.4,v:xs.map(()=>B.px)}]),yfmt:v=>'R$ '+nf(v,0),tfmt:v=>'R$ '+nf(v,2)});
+  const x=M.years;
+  lineChart($('#mc1'),{x,series:[{n:'Selic',c:'var(--Vivo)',v:M.selic},{n:'IPCA',c:'var(--Claro)',v:M.ipca}],yMin:0,yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v,2)});
+  barChart($('#mc2'),{cats:x,series:[{n:'PIB',c:'var(--Vivo)',v:M.pib}],yfmt:v=>nf(v,0)+'%',tfmt:v=>pct(v)});
 }
 
 /* ---------- 5. Acionista ---------- */
@@ -615,12 +579,12 @@ function mudancas(){
   <div class="cards">
    <div class="card"><h3>Como pedir</h3><dl><dt>Onde</dt><dd>No gráfico ou número exato</dd><dt>O quê</dt><dd>Métrica, empresa, correção ou fonte melhor</dd><dt>Fonte</dt><dd>Se tiver, cole o link (só fontes gratuitas)</dd></dl></div>
    <div class="card"><h3>Atualização dos dados</h3><dl><dt>Anatel</dt><dd>Mensal, 30 a 45 dias de defasagem</dd><dt>RIs</dt><dd>Trimestral (próximo: 4T26 em fev/2027)</dd><dt>Preços</dt><dd>Hoje fixo em 18/11/2026</dd></dl></div>
-   <div class="card"><h3>Versões</h3><dl><dt>Fase 2</dt><dd>No ar: múltiplos, planos, portabilidade, reclamações, cobertura 5G, notícias, MVNOs</dd><dt>Fase 3</dt><dd>No ar: M&amp;A e torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade</dd></dl></div>
+   <div class="card"><h3>Versões</h3><dl><dt>Fase 2</dt><dd>No ar: múltiplos, planos, portabilidade, reclamações, cobertura 5G, notícias, MVNOs</dd><dt>Fase 3</dt><dd>No ar: M&amp;A e torres, leilões, provedores regionais, contingências, macro, pares globais</dd></dl></div>
   </div></div>`;
 }
 
-const TABS=['empresas','kpis','acionista','riscos','valuation','sensib','ma','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
-const RUN={empresas,kpis,acionista,riscos,valuation,sensib,ma,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas,fontes};
+const TABS=['empresas','kpis','acionista','riscos','valuation','ma','macro','radar','mapa','regionais','mercado','qualidade','espectro','noticias','mudancas','fontes'],done={};
+const RUN={empresas,kpis,acionista,riscos,valuation,ma,macro,radar,mapa,regionais,mercado,qualidade,espectro,noticias,mudancas,fontes};
 function route(){
   const h=location.hash.slice(1),t=TABS.includes(h)?h:'empresas';scrollTo(0,0);
   TABS.forEach(x=>$('#p-'+x).classList.toggle('on',x===t));
