@@ -45,7 +45,7 @@ F['deals']=[
  ['2025-07','Vivo','FiBrasil (50%)','Rede neutra',None,None,4600,None,'Fechado (nov/2025)','fib25','R$ 858 mi pela fatia do CDPQ: a Vivo volta a 75%.'],
  ['2026-02','TIM','I-Systems (51%)','Rede neutra',None,None,None,None,'Anunciado','isys26','R$ 950 mi pela fatia da IHS; TIM quer reintegrar até o fim de 2026.'],
  ['2026-02','Macquarie','IHS Brasil (Vertis Torres)','Torres',5000,None,None,None,'Fechado (ago/2026)','torMQ','US$ 952 mi (~R$ 5 bi) incluindo Colômbia; 8,7 mil torres no Brasil, ~R$ 575 mil por torre (cálculo nosso, aproximado).'],
- ['2026-03','Claro','Desktop','Fibra regional',4000,6.1,1200,3333,'Aguardando Cade/Anatel','desk','EV R$ 4 bi (R$ 2,4 bi de equity + R$ 1,6 bi de dívida); prêmio de 45%. Múltiplo 6,1x segundo o BTG.'],
+ ['2026-03','Claro','Desktop','Fibra regional',4000,6.1,1200,3333,'Fechado em 01/10/2026 (OPA)','desk','EV R$ 4 bi (R$ 2,4 bi de equity + R$ 1,6 bi de dívida); prêmio de 45%. Múltiplo 6,1x segundo o BTG.'],
  ['2026-05','Vivo','FiBrasil (24,99%)','Rede neutra',None,None,4600,None,'Fechado','fib26','R$ 458,7 mi: Vivo chega a 100%. Implica ~R$ 1,8 bi pelo equity total (cálculo nosso).'],
  ['2026-11','Vivo (em negociação)','Vero','Fibra regional',6300,6.9,1300,4846,'Rumor, não vinculante','vero','€ 1 bi segundo o jornal Expansión; 6,9x EBITDA 12m segundo o BTG; dívida líquida da Vero R$ 3 bi.'],
 ]

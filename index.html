@@ -161,7 +161,7 @@ function lineChart(el,{x,series,yfmt=v=>nf(v),tfmt=yfmt,yMin,yMax,marks=[]}){
     r.onmouseleave=()=>{hv.setAttribute('opacity',0);hideTip()};
   });
 }
-function barChart(el,{cats,series,yfmt=v=>nf(v),tfmt=yfmt,stack=false}){
+function barChart(el,{cats,series,yfmt=v=>nf(v),tfmt=yfmt,stack=false,nd=true}){
   mount(el,()=>{
     const W=el.clientWidth,H=el.clientHeight;if(!W)return;
     const m={l:W<520?40:56,r:8,t:10,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
@@ -174,7 +174,7 @@ function barChart(el,{cats,series,yfmt=v=>nf(v),tfmt=yfmt,stack=false}){
     let s=tk.map(t=>`<line class="${Math.abs(t)>1e-9?'grid':'zero'}" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${esc(yfmt(t))}</text>`).join('');
     cats.forEach((c,i)=>{const cx=m.l+gw*i+gw/2;s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(c)}</text>`;
       if(stack){let acc=0;series.forEach(se=>{const v=se.v[i];if(!v)return;s+=`<rect data-i="${i}" x="${cx-bw/2}" y="${Y(acc+v)}" width="${bw}" height="${Y(acc)-Y(acc+v)}" fill="${se.c||col(se.n)}"/>`;acc+=v})}
-      else series.forEach((se,j)=>{const v=se.v[i],x0=cx-bw*series.length/2+j*bw;if(v==null){s+=`<text x="${x0+bw/2}" y="${Y(0)-4}" text-anchor="middle" style="font-size:10px">n/d</text>`;return}s+=`<rect data-i="${i}" x="${x0+1}" y="${Y(Math.max(v,0))}" width="${Math.max(1,bw-2)}" height="${Math.abs(Y(0)-Y(v))}" fill="${(se.cs&&se.cs[i])||se.c||col(se.n)}"/>`})});
+      else series.forEach((se,j)=>{const v=se.v[i],x0=cx-bw*series.length/2+j*bw;if(v==null){if(nd)s+=`<text x="${x0+bw/2}" y="${Y(0)-4}" text-anchor="middle" style="font-size:10px">n/d</text>`;return}s+=`<rect data-i="${i}" x="${x0+1}" y="${Y(Math.max(v,0))}" width="${Math.max(1,bw-2)}" height="${Math.abs(Y(0)-Y(v))}" fill="${(se.cs&&se.cs[i])||se.c||col(se.n)}"/>`})});
     el.innerHTML=`<svg role="img">${s}</svg>`;
     el.firstChild.onmousemove=e=>{const t=e.target;if(t.tagName!=='rect'){hideTip();return}const i=+t.dataset.i;showTip(e,`<b>${esc(cats[i])}</b><br>`+series.filter(se=>se.v[i]!=null).map(se=>`<i style="background:${se.c||col(se.n)}"></i>${esc(se.n)}: ${esc(tfmt(se.v[i]))}`).join('<br>')+(stack&&series.length>1?`<br><b>Total: ${esc(tfmt(tot[i]))}</b>`:''))};
     el.firstChild.onmouseleave=hideTip;
@@ -193,28 +193,28 @@ function top(){
 }
 
 /* ---------- 1. Resultados ---------- */
-let met='rec';
+let met='rec',grp='todas';
+const GRP={todas:['Vivo','TIM','Claro','Brisanet','Unifique','Desktop'],grandes:['Vivo','TIM','Claro'],menores:['Brisanet','Unifique','Desktop']};
 function val(o,k,i){if(k==='mg')return o.ebitda[i]!=null&&o.rec[i]?o.ebitda[i]/o.rec[i]*100:null;if(k==='capexr')return o.capex[i]!=null&&o.rec[i]?o.capex[i]/o.rec[i]*100:null;const v=o[k][i];return v==null?null:v/1000}
 function empresas(){
-  const F=D.fin,C=['Vivo','TIM','Claro'],md=F.metrics.find(x=>x[0]===met),isP=md[2]==='%';
-  const fm=v=>isP?pct(v,0):nf(v,0),tf=v=>isP?pct(v,1):'R$ '+nf(v,2)+' bi';
-  const serA=C.map(c=>({n:c,v:F.years.map((_,i)=>val(F.a[c],met,i))})),serQ=C.map(c=>({n:c,v:F.quarters.map((_,i)=>val(F.q[c],met,i))}));
+  const F=D.fin,C=GRP[grp],md=F.metrics.find(x=>x[0]===met),isP=md[2]==='%';
+  const fm=v=>isP?pct(v,0):nf(v,v<10?1:0),tf=v=>isP?pct(v,1):(Math.abs(v)<1?'R$ '+nf(v*1000,0)+' mi':'R$ '+nf(v,2)+' bi');
+  const yi=F.years.map((_,i)=>i).filter(i=>grp!=='menores'||+F.years[i]>=2021),yrs=yi.map(i=>F.years[i]);
+  const serA=C.map(c=>({n:c,v:yi.map(i=>val(F.a[c],met,i))})),serQ=C.map(c=>({n:c,v:F.quarters.map((_,i)=>val(F.q[c],met,i))}));
   const tbl=(per,src)=>`<table><thead><tr><th>${esc(md[1])} (${esc(md[2])})</th>${per.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><td>${c}</td>${per.map((_,i)=>`<td>${isP?pct(val(src[c],met,i)):nf(val(src[c],met,i),2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const P=$('#p-empresas');
-  P.innerHTML=`<div class="wrap"><h2>Resultados financeiros: Vivo, TIM e Claro</h2>
-  <p class="sub">Escolha a métrica. À esquerda, os anos de 2021 a 2025; à direita, os trimestres de 2026. Claro é a operação brasileira da América Móvil e divulga menos linhas.</p>
-  <div class="ctl"><div class="seg" role="group" aria-label="Métrica">${F.metrics.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===met}">${l}</button>`).join('')}</div></div>
+  P.innerHTML=`<div class="wrap"><h2>Resultados financeiros das operadoras</h2>
+  <p class="sub">Anos de 2019 a 2025 e trimestres de 2026. Claro é a operação brasileira da América Móvil e divulga menos linhas. Brisanet, Unifique e Desktop a partir de 2021 (abertura de capital); em R$, use "Menores" para vê-las na própria escala.</p>
+  <div class="ctl"><div class="seg" role="group" aria-label="Empresas">${[['todas','Todas'],['grandes','Grandes'],['menores','Menores']].map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===grp}">${l}</button>`).join('')}</div><div class="seg" role="group" aria-label="Métrica">${F.metrics.filter(([k])=>!(grp==='menores'&&['msr','ebitdaal'].includes(k))).map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===met}">${l}</button>`).join('')}</div></div>
   ${legend(C)}
-  <div class="g3"><div><h3 id="res-anual">${esc(md[1])}, por ano</h3><div class="fig tall" id="fa"></div></div><div><h3 id="res-tri">${esc(md[1])}, 2026 por trimestre</h3><div class="fig tall" id="fq"></div></div></div>
+  <div class="g3"><div><h3 id="res-anual">${esc(md[1])}, por ano (${esc(md[2])})</h3><div class="fig tall" id="fa"></div></div><div><h3 id="res-tri">${esc(md[1])}, 2026 por trimestre</h3><div class="fig tall" id="fq"></div></div></div>
   <details><summary>Ver os números e as notas</summary><div class="g3"><div class="scroll">${tbl(F.years,F.a)}</div><div class="scroll">${tbl(F.quarters,F.q)}</div></div><ol class="note">${F.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></details>
   ${srcBlock(F.srcs)}
-  <h2 style="margin-top:44px" id="menores">Empresas menores e históricas</h2>
-  <p class="sub">Fichas simples. Desktop e Oi ficam como histórico; NuCel representa as MVNOs de marca forte. A evolução de clientes de cada uma pela Anatel está no Radar.</p>
-  <div class="cards">${D.small.map(s=>{const c=s.nome.startsWith('NuCel')?'NuCel':s.nome;return `<article class="card" id="ficha-${esc(s.id)}"><div class="tk" style="color:${col(c)}">${esc(s.tk)} · ${esc(s.per)}</div><h3>${esc(s.nome)}</h3><p>${esc(s.tag)}</p><dl>${s.kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="src">Fonte: ${ref(s.src)} ${esc(S[s.src].d)}</p></article>`}).join('')}</div>
-  <p class="note">Ticker da Brisanet na B3 é BRST3. Claro (via América Móvil, ticker AMX) não tem ação no Brasil.</p></div>`;
+  <p class="note">Oi: em falência desde 25/08/2026; a fibra virou Nio (V.tal), que aparece no Market share. NuCel (Nubank): MVNO na rede da Claro, com mais de 1 milhão de clientes em jun/2026 ${ref('nucel')}.</p></div>`;
   P.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{met=b.dataset.k;empresas()});
-  barChart($('#fa'),{cats:F.years,series:serA,yfmt:fm,tfmt:tf});
-  barChart($('#fq'),{cats:F.quarters,series:serQ,yfmt:fm,tfmt:tf});
+  P.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{grp=b.dataset.g;if(grp==='menores'&&['msr','ebitdaal'].includes(met))met='rec';empresas()});
+  barChart($('#fa'),{cats:yrs,series:serA,yfmt:fm,tfmt:tf,nd:false});
+  barChart($('#fq'),{cats:F.quarters,series:serQ,yfmt:fm,tfmt:tf,nd:false});
 }
 
 /* ---------- 2. KPIs ---------- */
