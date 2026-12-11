@@ -22,6 +22,7 @@ h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(24px,2.8vw,32px)}h2{font-size:clamp(19px,1.9vw,23px);margin-bottom:6px}h3{font-size:16px;margin-bottom:4px}
 a{color:inherit}
 .band{padding:clamp(18px,2.6vw,36px) max(3.5vw,16px)}
+header.band{padding-block:clamp(14px,1.8vw,22px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mut);max-width:80ch;margin:8px 0 0;font-size:14.5px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:16px;border-top:1px solid var(--ink)}
@@ -102,8 +103,6 @@ header{border-bottom:1px solid var(--line)}
 <body>
 <div id="page"><header class="band"><div class="wrap">
   <div class="kick" id="kick">Monitor setorial</div><h1>Setor de telecom no Brasil</h1>
-  <p class="lede">Operadoras móveis e de banda larga, séries desde 2021. Fontes públicas e gratuitas, numeradas em cada seção e listadas em Fontes.</p>
-  <div class="kpis" id="topkpis"></div>
 </div></header>
 <nav class="side" id="tabs" aria-label="Índice">
   <div class="sidehd"><span>Telecom Brasil<small>Monitor setorial</small></span><button class="tog" id="close" aria-label="Esconder índice" title="Esconder índice">«</button></div>
@@ -636,7 +635,7 @@ $('#close').onclick=()=>setSide(false);$('#open').onclick=()=>setSide(true);
 Promise.all([fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch('anatel.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]).then(([d,a])=>{
   D=d;A=a;S=d.sources;
   $('#main').innerHTML=TABS.map(t=>`<section class="panel band" id="p-${t}"></section>`).join('');
-  top();route();$('#kick').textContent='Monitor setorial · dados de '+d.asof.split('-').reverse().join('/');
+  route();$('#kick').textContent='Monitor setorial · dados de '+d.asof.split('-').reverse().join('/');
   $('#foot').innerHTML=`Dados compilados em ${esc(d.asof.split('-').reverse().join('/'))} a partir de fontes gratuitas: base aberta da Anatel, releases de RI e imprensa setorial que os reproduz. Números marcados como cálculo nosso, derivados ou aproximados não estão na fonte original. Não é recomendação de investimento.`;
   addEventListener('hashchange',route);
   document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)return;e.preventDefault();location.hash='fontes';setTimeout(()=>{const li=document.getElementById('f-'+a.dataset.ref);if(li){li.scrollIntoView({block:'center'});li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),1800)}},60)});
