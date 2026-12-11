@@ -13,6 +13,7 @@ Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das
 | `anatel.json` | Séries mensais da Anatel: acessos móvel e banda larga, por UF, MVNOs, cobertura, reclamações e o contorno dos estados. |
 | `mun.json` | Acessos e 5G por município. |
 | `munGeo.json` | Malha (contorno) dos municípios para o mapa. |
+| `data.json` → chave `f3` | Dados da Fase 3 (M&A, torres, leilões, provedores regionais, contingências, macro, pares globais, sensibilidade), montados por `scripts/fase3.py`. |
 | `scripts/` | Scripts Python que baixam e montam os dados da Anatel e dos RIs (veja `scripts/README.md`). Não são necessários para ver o site. |
 | `.nojekyll` | Arquivo vazio que avisa o GitHub Pages para publicar os arquivos como estão. Não apague. |
 
@@ -48,7 +49,9 @@ Troque o código hexadecimal (`#660099`) pela cor desejada. As cores gerais da p
 - Ao mudar um dado, atualize também o campo de data (`asof`) e a fonte (`src`/`u`) para o site continuar mostrando de onde veio.
 - Se o site ficar em branco depois de uma edição, quase sempre é um erro de vírgula ou aspas no JSON. Cole o arquivo em um validador (por exemplo, jsonlint.com) para achar a linha.
 
-**Textos e seções.** Ficam no `index.html`. Cada seção tem um `id` (`mercado`, `empresas`, `valuation`, `mapa`, `qualidade`, `noticias` etc.), que é também o link do menu.
+**Textos e seções.** Ficam no `index.html`. Cada seção tem um `id` (`empresas`, `valuation`, `sensib`, `ma`, `macro`, `radar`, `mapa`, `regionais`, `espectro`, `riscos` etc.), que é também o link do índice lateral. O índice fica no bloco `<nav class="side">`; para mudar a ordem ou os grupos, edite ali e a lista `TABS` no fim do arquivo.
+
+**Cor de destaque.** A variável `--acc` (azul) controla botões ativos, o item selecionado no índice e a faixa do topo.
 
 ## Como colocar o site no ar (GitHub Pages)
 
