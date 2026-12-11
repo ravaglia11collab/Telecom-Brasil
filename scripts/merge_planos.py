@@ -56,7 +56,8 @@ D['plansHist'] = {'city': 'São Paulo', 'rows': rows, 'gaps': gaps, 'srcs': old.
                             'Pré-pago: ofertas semanais ou quinzenais foram convertidas para 30 dias (cálculo nosso).',
                             'TIM pré-pago 2020: a página arquivada mostra variantes regionais da oferta Pré Top sem dizer qual vale para São Paulo; todas entraram.',
                             'Oi e NuCel: os sites eram montados por JavaScript e o arquivo não guardou os preços; os planos vêm de notícias e comunicados datados (link em cada linha). A Oi parou de vender planos móveis por volta de fev/2022.',
-                            'Trimestre sem dado fica em branco nos gráficos; a lista do que falta está abaixo.'],
+                            'TIM de 2024 em diante: as páginas arquivadas sem UF mostram a região do Rio; só entraram as ofertas marcadas para SP no código da página (dito em cada linha).',
+                            'Trimestre sem dado repete o último dado visto nos gráficos (tracejado, não é estimativa); a lista do que falta está abaixo.'],
                   'oi': old.get('oi', {})}
 json.dump(D, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter

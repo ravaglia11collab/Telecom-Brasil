@@ -626,7 +626,7 @@ function ptNews(){
     const byP=s=>{const o={};s.ladder.forEach(r=>{if(!o[r.p]||r.gb>o[r.p].gb)o[r.p]=r});return o},pA=byP(A),pB=byP(B);
     for(const k in pB)if(pA[k]&&pA[k].gb!==pB[k].gb){const d=(pB[k].gb/pA[k].gb-1)*100;ev.push({m:Math.abs(d),d:-d,gbd:d,t:`plano de ${brl(+k)} passa de ${nf(pA[k].gb)} GB para ${nf(pB[k].gb)} GB`,r:pB[k]})}
     const seq=qs.indexOf(B.q)-qs.indexOf(A.q)===1; // plano de entrada só se compara entre trimestres seguidos
-    if(!ev.length&&seq&&Math.abs(B.entry.p-A.entry.p)>.005){const d=(B.entry.p/A.entry.p-1)*100;ev.push({m:Math.abs(d),d,t:`plano de entrada vai de ${brl(A.entry.p)} para ${brl(B.entry.p)}`,r:B.entry})}
+    if(!ev.length&&seq&&B.entry.gb&&B.entry.gb===A.entry.gb&&(B.entry.mbps||0)===(A.entry.mbps||0)&&Math.abs(B.entry.p-A.entry.p)>.005){const d=(B.entry.p/A.entry.p-1)*100;ev.push({m:Math.abs(d),d,t:`plano de entrada vai de ${brl(A.entry.p)} para ${brl(B.entry.p)}`,r:B.entry})}
     if(!ev.length){const nw=Object.keys(gB).filter(k=>!gA[k]),gone=Object.keys(gA).filter(k=>!gB[k]);
       if(nw.length||gone.length)ev.push({m:0,d:0,t:`vitrine muda: ${nw.length?'entra '+nw.map(k=>nf(+k)+' GB').join(', '):''}${nw.length&&gone.length?'; ':''}${gone.length?'sai '+gone.map(k=>nf(+k)+' GB').join(', '):''}`,r:B.entry})}
     if(!ev.length){same.push({op,seg,A:A.q,B:B.q});return}
@@ -723,8 +723,8 @@ function precos(){
   const {qs,S}=ptBuild(),N=ptNews(),T=[];
   {const u=new URLSearchParams(location.search);if(PT_SEGS.includes(u.get('seg')))ptSeg=u.get('seg');if(qs.includes(u.get('q')))ptQi=qs.indexOf(u.get('q'))} // link direto: ?seg=Pós&q=2021T4#precos
   PT_SEGS.forEach(seg=>['Vivo','TIM','Claro','NuCel'].forEach(op=>{const ser=S[seg][op];if(!ser)return;const ob=ser.filter(x=>x&&!x.car),B=ob.at(-1),A=ob.at(-2);if(!B)return;
-    const seq=A&&qs.indexOf(B.q)-qs.indexOf(A.q)===1,d=seq?(B.entry.p/A.entry.p-1)*100:null,cl=d==null||Math.abs(d)<.05?'eq':d>0?'up':'dn';
-    T.push(`<span class="ti"><i style="background:${col(op)}"></i><b>${op}</b> ${seg}<em>${brl(B.entry.p)}</em>${B.entry.gb||B.entry.mbps?pdesc(B.entry)+' ':''}<span class="${cl}">${!A?'estreia':!seq?'':cl==='eq'?'= estável':(d>0?'▲ ':'▼ ')+pct(Math.abs(d),1)}</span> <small>${qtxt(B.q)}${A&&!seq?' (leitura anterior: '+qtxt(A.q)+')':''}</small></span>`)}));
+    const seq=A&&qs.indexOf(B.q)-qs.indexOf(A.q)===1,same=seq&&B.entry.gb===A.entry.gb&&(B.entry.mbps||0)===(A.entry.mbps||0),d=same?(B.entry.p/A.entry.p-1)*100:null,cl=d==null||Math.abs(d)<.05?'eq':d>0?'up':'dn';
+    T.push(`<span class="ti"><i style="background:${col(op)}"></i><b>${op}</b> ${seg}<em>${brl(B.entry.p)}</em>${B.entry.gb||B.entry.mbps?pdesc(B.entry)+' ':''}<span class="${cl}">${!A?'estreia':!seq?'':!same?'nova entrada':cl==='eq'?'= estável':(d>0?'▲ ':'▼ ')+pct(Math.abs(d),1)}</span> <small>${qtxt(B.q)}${A&&!seq?' (leitura anterior: '+qtxt(A.q)+')':''}</small></span>`)}));
   const hl=N.out.slice(0,6);
   P.innerHTML=`<div class="wrap"><h2>Pricing tracker: planos móveis</h2>
   <p class="sub">Preço de vitrine em São Paulo, uma leitura por trimestre de ${qtxt(qs[0])} a ${qtxt(qs.at(-1))}, de páginas arquivadas no Wayback Machine e de notícias da época. Vivo, TIM, Claro e NuCel sempre lado a lado; a Oi até sair do móvel em 2022.</p>

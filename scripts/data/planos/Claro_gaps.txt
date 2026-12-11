@@ -1,5 +1,4 @@
 Claro Controle 2025T1: página sem preços de planos em texto (cards sem valor; só título "Controle por R$ 54,90" e oferta cartão/sem fidelidade tipo Flex)
-Claro Controle 2026T4: página sem preços de planos em texto (só título "Plano Controle por R$ 59,90 + 10GB de Bônus", sem cards/tabela)
 Claro Pós 2025T1: página sem preços de planos individuais em texto (só combo Claro Multi 500 Mega + Pós 50GB)
 Claro Pós 2026T1: página sem preços de planos individuais em texto (só combo multi "a partir de R$ 159,90")
 Claro Pós 2026T4: página sem preços em texto

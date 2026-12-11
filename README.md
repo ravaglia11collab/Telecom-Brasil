@@ -111,7 +111,8 @@ Para funcionar, faça uma vez no GitHub: **Settings → Actions → General → 
 - O FCL da TIM é *operating free cash flow*, não comparável ao das outras.
 - A NuCel aparece dentro da Claro nas bases da Anatel.
 - Planos de preço: São Paulo, uma leitura por trimestre desde 2020, de páginas arquivadas no Wayback Machine e de notícias; trimestres sem página legível estão listados como "a preencher" no site.
-- Pricing tracker: trimestre sem leitura (ou com leitura parcial, menos de 1/3 dos planos normais da operadora) repete o último dado visto, em linha tracejada e com aviso no tooltip; não é estimativa. As manchetes comparam o mesmo plano (mesma franquia ou mesmo preço) entre as duas últimas leituras; mudança do plano de entrada só entra se as leituras forem de trimestres seguidos.
+- Pricing tracker: trimestre sem leitura (ou com leitura parcial, menos de 1/3 dos planos normais da operadora) repete o último dado visto, em linha tracejada e com aviso no tooltip; não é estimativa. As manchetes comparam o mesmo plano (mesma franquia ou mesmo preço) entre as duas últimas leituras; mudança do plano de entrada só entra se as leituras forem de trimestres seguidos e o plano de entrada tiver a mesma franquia nas duas (senão o ticker mostra "nova entrada").
+- Curadoria: os CSVs de planos, convergência e resultados ficam em `scripts/data/` e são juntados ao `data.json` por `merge_planos.py`, `merge_conv.py` e `merge_fin.py`. A conclusão do caso Oi está em `scripts/oi_conclusao.py` e deve ser revista quando o histórico mudar.
 - Claro (América Móvil) não divulga ARPU pós, pré, de fibra nem churn pós do Brasil, e arredonda o ARPU móvel para reais inteiros.
 - Alvos de M&A: overlap, convergência e EV estimado são cálculo nosso (definições na própria aba). O EV é uma ordem de grandeza: média de transações passadas, sem prêmio, sinergias ou dívida do alvo.
 - A Anatel publica dados mensais com defasagem; resultados das empresas são trimestrais.
