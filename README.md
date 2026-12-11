@@ -13,6 +13,7 @@ Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das
 | `anatel.json` | Séries mensais da Anatel: acessos móvel e banda larga, por UF, MVNOs, cobertura, reclamações e o contorno dos estados. |
 | `mun.json` | Acessos e 5G por município. |
 | `munGeo.json` | Malha (contorno) dos municípios para o mapa. |
+| `scripts/` | Scripts Python que baixam e montam os dados da Anatel e dos RIs (veja `scripts/README.md`). Não são necessários para ver o site. |
 | `.nojekyll` | Arquivo vazio que avisa o GitHub Pages para publicar os arquivos como estão. Não apague. |
 
 ## Como abrir no seu computador
