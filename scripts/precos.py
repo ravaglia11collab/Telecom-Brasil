@@ -7,7 +7,7 @@ Para atualizar: editar ROWS (e ASOF) com a nova coleta e rodar de novo.
 """
 import json, sys
 
-ASOF = '11/12/2026'
+ASOF = '12/12/2026'
 V5 = '5G e Vivo Satélite (Starlink)'
 ROWS = [
  # Vivo Pós (site oficial, SP)
@@ -23,13 +23,14 @@ ROWS = [
  ['Vivo','Família','Vivo Família 4 (4 linhas)',430,240,'Roaming Américas e Europa, Gemini 12 meses','pVivoPos'],
  ['Vivo','Família','Vivo Família 5 (5 linhas)',530,300,'Roaming Américas e Europa, Gemini 12 meses','pVivoPos'],
  # Vivo Controle
- ['Vivo','Controle','Vivo Controle 45 GB (oferta de Natal)',59,45,'15 GB + 30 GB de bônus; '+V5,'pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle 45 GB',59,45,'15 GB + 30 GB de bônus; Waze e Moovit sem descontar; '+V5,'pVivoCtl'],
  ['Vivo','Controle','Vivo Controle YouTube Premium',65,50,'YouTube Premium Lite; 20 GB + 30 GB de bônus','pVivoCtl'],
- ['Vivo','Controle','Vivo Controle Amazon',75,58,'Amazon Prime; 18 + 30 bônus + 10 redes sociais','pVivoCtl'],
- ['Vivo','Controle','Vivo Controle 60 GB',80,60,'20 + 30 bônus + 10 redes sociais; Gemini 6 meses','pVivoCtl'],
- ['Vivo','Controle','Vivo Controle Música',90,60,'Apple Music Individual','pVivoCtl'],
- ['Vivo','Controle','Vivo Controle Netflix',95,60,'Netflix Padrão com anúncios','pVivoCtl'],
- ['Vivo','Controle','Vivo Controle Entretenimento',110,60,'Vivo TV Inicial','pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle Amazon',70,48,'Amazon Prime; 18 GB + 30 GB de bônus','pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle Saúde',85,50,'Vale Saúde Sempre (descontos em clínicas e exames); 20 GB + 30 GB de bônus','pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle Educação',85,50,'Vivae (cursos online); 20 GB + 30 GB de bônus','pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle Música',85,55,'Apple Music Individual; 25 GB + 30 GB de bônus','pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle Netflix',90,55,'Netflix Padrão com anúncios; 25 GB + 30 GB de bônus','pVivoCtl'],
+ ['Vivo','Controle','Vivo Controle Entretenimento',105,50,'Vivo TV Inicial; 20 GB + 30 GB de bônus','pVivoCtl'],
  # Vivo Pré
  ['Vivo','Pré','Vivo Pré R$ 35 (30 dias)',35,25,'Google One Lite, Vivo Satélite, descontos em farmácia','pVivoPre'],
  ['Vivo','Pré','Vivo Pré R$ 30 (30 dias)',30,20,'Vivo Satélite, descontos em farmácia','pVivoPre'],
@@ -86,8 +87,8 @@ SRC = {
  'pTimCtl': ('TIM, planos Controle', 'https://www.tim.com.br/para-voce/planos/controle', 'Site oficial (região padrão RJ), coletado em '+ASOF),
  'pTimPre': ('TIM, TIM Pré', 'https://www.tim.com.br/para-voce/planos/pre-pago', 'Site oficial, coletado em '+ASOF),
  'pTimFib': ('MelhorPlano, TIM Ultrafibra em São Paulo', 'https://melhorplano.net/tim/tim-ultrafibra', 'Comparador; preços de 10/12/2026 (site da TIM não abriu)'),
- 'pClaroPos': ('MelhorPlano, Claro Pós', 'https://melhorplano.net/claro/planos-claro/claro-pos', 'Comparador; preços de 10/12/2026; "a partir de R$ 124,90" confere com claro.com.br/celular'),
- 'pClaroCtl': ('MelhorPlano, Claro Controle em São Paulo', 'https://melhorplano.net/planos-de-celular/plano-pos-pago', 'Comparador; preços de 09/12/2026; R$ 59,90 confere com claro.com.br/celular'),
+ 'pClaroPos': ('MelhorPlano, Claro Pós', 'https://melhorplano.net/claro/planos-claro/claro-pos', 'Comparador; preços de 11/12/2026; "a partir de R$ 124,90" confere com claro.com.br/celular'),
+ 'pClaroCtl': ('MelhorPlano, Claro Controle em São Paulo', 'https://melhorplano.net/planos-de-celular/plano-pos-pago', 'Comparador; preços de 11/12/2026; R$ 59,90 confere com claro.com.br/celular'),
  'pClaroPre': ('Claro, Prezão', 'https://www.claro.com.br/celular/planos-pre/prezao', 'Site oficial, coletado em '+ASOF),
  'pClaroFib': ('MelhorPlano, internet banda larga em São Paulo', 'https://melhorplano.net/internet-banda-larga/sp/sao-paulo', 'Comparador; preços de 01/12/2026'),
  'pNuCel': ('Nubank, NuCel: planos e benefícios', 'https://blog.nubank.com.br/nucel-vale-a-pena/', 'Blog oficial do Nubank, atualizado em 06/10/2026'),
