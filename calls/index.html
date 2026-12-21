@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentimento das calls: Vivo e TIM</title>
+<meta name="claude:search" content="Painel que compara o tom das perguntas dos analistas nas teleconferências de resultado da Vivo e da TIM desde 2016: parcela de perguntas céticas e de respostas vagas por ano, temas por ano ou por trimestre do ano (sazonalidade), ceticismo por banco e busca nas perguntas. Visual limpo, fundo branco, marinho e dourado, Vivo em roxo e TIM em azul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#100c1e);--ink:light-dark(#170e34,#ece9f5);--mut:light-dark(#5f5b74,#a9a4bd);--line:light-dark(#e7e5ee,#2a2443);--brand:light-dark(#170e34,#d6d0f3);--gold:#e8c547;--Vivo:light-dark(#660099,#b46cf0);--TIM:light-dark(#004b9b,#5c9cf0);--panel:light-dark(#f6f5fa,#1a1430);--font:Tenorite,"Source Sans 3","Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;font-variant-numeric:tabular-nums}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 8px}
+.back{font-size:13px;color:var(--mut);text-decoration:none;display:inline-block;margin-bottom:12px}.back:hover{color:var(--brand)}
+.tag{display:inline-block;border-left:3px solid var(--gold);padding-left:8px;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0 8px;font-weight:700;max-width:28ch;color:var(--brand)}
+.lede{margin:0;color:var(--mut);max-width:68ch}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,8em));margin:22px 0 4px;max-width:560px;font-size:15px}
+.cmp div{padding:7px 0;border-bottom:1px solid var(--line)}
+.cmp .hd{font-weight:700;font-size:14px;text-align:right}
+.cmp .n{text-align:right;font-size:20px;font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.sq{border-radius:2px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:18px}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px var(--font);min-height:40px;padding:6px 14px;border:0;background:transparent;color:var(--mut);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--bg)}
+.seg button:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fl{font-size:13px;color:var(--mut);margin-right:6px}
+select,input{font:15px var(--font);padding:8px 10px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+section{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:14px}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px;color:var(--brand)}
+.sub{color:var(--mut);margin:0;max-width:70ch;font-size:15px}
+svg{display:block;width:100%;overflow:visible}
+.ax{font-size:12px;fill:var(--mut)}
+.lbl{font-size:13px;font-weight:700}
+.heat{display:grid;gap:2px;font-size:13px}
+.heat div{padding:5px 6px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .h{color:var(--mut);font-weight:600;text-align:center}
+.heat .l{text-align:right}
+.heat .c{text-align:center}
+.banks .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.banks .bb{display:grid;gap:3px}
+.banks .ln{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:8px;align-items:center}
+.banks .trk{height:10px}
+.banks .fill{height:100%;border-radius:0 4px 4px 0}
+.banks .v{color:var(--mut);font-size:13px}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 22px}
+.top .card{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:12px 14px;font-size:14px}
+.top .card.first{background:var(--panel)}
+.top h3{margin:0 0 2px;font-size:16px;color:var(--brand)}
+.top .big{font-size:24px;font-weight:700}
+.top ul{margin:6px 0 0;padding-left:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filters input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--panel);white-space:nowrap}
+.neg{color:light-dark(#b3261e,#ff8a80)}.pos{color:light-dark(#1b6e3a,#7ad39a)}
+.note{font-size:13px;color:var(--mut)}
+.more{font:600 15px var(--font);min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--brand);cursor:pointer}
+#tip{position:fixed;pointer-events:none;background:#170e34;color:#fff;font-size:13px;padding:6px 9px;border-radius:5px;max-width:280px;opacity:0;transition:opacity .1s;z-index:9}
+.scroll{overflow-x:auto}
+footer{padding:22px 0 44px;font-size:13px;color:var(--mut);max-width:90ch}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}.banks .row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="w">
+<a class="back" href="../">← Telecom Brasil: monitor setorial</a><br>
+<span class="tag">Calls de resultado · 2016 a 2026</span>
+<h1>Como os analistas questionam a Vivo e a TIM</h1>
+<p class="lede" id="lede">Cada pergunta do Q&amp;A classificada por tema, tom do analista e tom da resposta da gestão. Só perguntas de analistas; imprensa fica de fora.</p>
+<div class="cmp" id="cmp"></div>
+</header>
+
+<div class="bar"><div class="w">
+<span><span class="fl">Empresa</span><span class="seg" id="sE"><button data-v="">As duas</button><button data-v="Vivo">Vivo</button><button data-v="TIM">TIM</button></span></span>
+<span><span class="fl">Trimestre</span><span class="seg" id="sQ"><button data-v="">Todos</button><button data-v="1">1T</button><button data-v="2">2T</button><button data-v="3">3T</button><button data-v="4">4T</button></span></span>
+<span><span class="fl">Ano</span><select id="sY" aria-label="Ano"></select></span>
+</div></div>
+
+<main class="w">
+<section>
+<div class="sh"><div><h2>Tom por ano</h2><p class="sub" id="s1sub"></p></div>
+<span class="seg" id="sM"><button data-v="cet">Perguntas céticas</button><button data-v="vag">Respostas vagas</button></span></div>
+<svg id="c1" height="260" role="img" aria-label="Gráfico de linhas por ano"></svg>
+</section>
+
+<section>
+<div class="sh"><div><h2>O que os analistas perguntam</h2><p class="sub" id="s2sub"></p></div>
+<span class="seg" id="sH"><button data-v="ano">Por ano</button><button data-v="tri">Por trimestre do ano</button></span></div>
+<div class="scroll"><div class="heat" id="heat"></div></div>
+<p><button class="more" id="hAll" type="button">Ver todos os temas</button></p>
+</section>
+
+<section>
+<div class="sh"><div><h2>Ceticismo por banco</h2><p class="sub">Parcela de perguntas céticas de cada banco, com o número de perguntas ao lado. Só bancos com pelo menos 6 perguntas no recorte.</p></div>
+<div class="leg"><span><span class="dot" style="background:var(--Vivo)"></span>Vivo</span><span><span class="dot sq" style="background:var(--TIM)"></span>TIM</span></div></div>
+<div class="banks" id="banks"></div>
+</section>
+
+<section>
+<div class="sh"><div><h2>Perguntas</h2><p class="sub" id="topsub">Os temas mais frequentes no recorte escolhido no topo e, abaixo, o resumo de cada pergunta e da resposta.</p></div></div>
+<div class="top" id="top"></div>
+<div class="filters">
+<input id="q" type="search" placeholder="Buscar na pergunta ou na resposta" aria-label="Buscar">
+<select id="fT" aria-label="Tema"></select>
+<select id="fB" aria-label="Banco"></select>
+<select id="fA" aria-label="Tom do analista"><option value="">Tom do analista: todos</option><option value="-1">Cético</option><option value="0">Neutro</option><option value="1">Positivo</option></select>
+</div>
+<p class="note" id="count"></p>
+<table class="stack" id="list"><thead><tr><th>Call</th><th>Banco</th><th>Tema</th><th>Pergunta</th><th>Resposta da gestão</th><th>Tom</th></tr></thead><tbody></tbody></table>
+<p><button class="more" id="more" type="button">Mostrar mais</button></p>
+</section>
+</main>
+<footer class="w" id="foot"></footer>
+<div id="tip"></div>
+
+<script>
+{
+const TEMA={preco_arpu:"Preço e ARPU",competicao:"Competição",pre_pos:"Pré e pós-pago",dados_moveis:"Dados móveis e 4G/5G",fibra_banda_larga:"Fibra e banda larga",tv_paga:"TV paga",convergencia:"Convergência",fixo_legado:"Fixo legado",b2b:"B2B",novos_negocios:"Novos negócios e digital",capex:"Capex",torres_leases:"Torres e leases",espectro:"Espectro e leilões",mna_consolidacao:"M&A e consolidação",regulacao:"Regulação",tributos:"Tributos",remuneracao_acionista:"Dividendos e recompra",custos_margem:"Custos e margem",aparelhos:"Aparelhos",macro:"Macro"};
+const TG={confiante_numero:"confiante com número",confiante:"confiante",vago:"vaga",defensivo:"defensiva"};
+const TA={"-1":"cética","0":"neutra","1":"positiva"};
+const EMP=["Vivo","TIM"], COL={Vivo:"var(--Vivo)",TIM:"var(--TIM)"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id), tip=$("tip");
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-290)+"px";tip.style.top=(e.clientY+12)+"px"};
+const hideTip=()=>tip.style.opacity=0;
+const yr=c=>"20"+c.slice(2), qt=c=>c[0], pct=x=>Math.round(x*100)+"%";
+const sc=a=>a.length?a.filter(q=>q.ta<0).length/a.length:0;
+const vg=a=>a.length?a.filter(q=>q.tg==="vago"||q.tg==="defensivo").length/a.length:0;
+const S={e:"",q:"",y:"",m:"cet",h:"ano",all:false,lim:25};
+const seg=(id,k,cb)=>{const el=$(id),set=()=>el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S[k]));el.querySelectorAll("button").forEach(b=>b.onclick=()=>{S[k]=b.dataset.v;S.lim=25;set();cb()});set()};
+
+fetch("data.json").then(r=>r.json()).then(D=>{
+ const Q=D.perguntas, YRS=[...new Set(Q.map(q=>yr(q.c)))].sort();
+ const qe=q=>!S.e||q.e===S.e, qq=q=>!S.q||qt(q.c)===S.q, qy=q=>!S.y||yr(q.c)===S.y;
+ $("sY").innerHTML=`<option value="">Todos</option>`+YRS.map(y=>`<option>${y}</option>`).join("");
+ $("sY").onchange=()=>{S.y=$("sY").value;S.lim=25;all()};
+
+ // comparison strip
+ const cmp=()=>{const rows=[["Calls",a=>new Set(a.map(q=>q.c)).size],["Perguntas",a=>a.length],["Perguntas céticas",a=>pct(sc(a))],["Respostas vagas ou defensivas",a=>pct(vg(a))]];
+  const f=Q.filter(q=>qq(q)&&qy(q));
+  $("cmp").innerHTML=`<div></div>`+EMP.map(e=>`<div class="hd"><span class="dot${e==="TIM"?" sq":""}" style="background:${COL[e]}"></span>${e}</div>`).join("")+rows.map(([l,fn])=>`<div>${l}</div>`+EMP.map(e=>`<div class="n">${esc(fn(f.filter(q=>q.e===e)))}</div>`).join("")).join("");};
+
+ // line chart by year
+ const svg=$("c1");
+ const chart=()=>{const W=svg.clientWidth,H=260,m={l:40,r:56,t:16,b:30},w=W-m.l-m.r,h=H-m.t-m.b,n=YRS.length;
+  const fn=S.m==="cet"?sc:vg;
+  $("s1sub").textContent=(S.m==="cet"?"Parcela das perguntas que partem de um risco, piora ou desconfiança.":"Parcela das respostas da gestão que ficam vagas ou defensivas.")+(S.q?` Só as calls do ${S.q}T de cada ano.`:" Todas as calls do ano.");
+  const ser=EMP.filter(e=>!S.e||S.e===e).map(e=>({e,p:YRS.map(y=>{const a=Q.filter(q=>q.e===e&&yr(q.c)===y&&qq(q));return{y,n:a.length,v:a.length>=4?fn(a):null}})}));
+  const mx=Math.max(.5,...ser.flatMap(s=>s.p.map(p=>p.v||0)));const top=Math.ceil(mx*4)/4;
+  const x=i=>m.l+(n<2?w/2:i*w/(n-1)),y=v=>m.t+h-v/top*h;
+  let s="";for(let v=0;v<=top+1e-9;v+=.25)s+=`<line x1="${m.l}" x2="${m.l+w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="ax" x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`;
+  const step=w/n<40?2:1;
+  YRS.forEach((yy,i)=>{if(i%step===0||i===n-1)s+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle" font-weight="${yy===S.y?700:400}">${yy}</text>`});
+  if(S.y){const i=YRS.indexOf(S.y);s+=`<rect x="${x(i)-12}" y="${m.t}" width="24" height="${h}" fill="var(--gold)" opacity=".18"/>`}
+  const labs=[];ser.forEach(({e,p})=>{const pts=p.map((d,i)=>d.v==null?null:[x(i),y(d.v)]);let path="",pen=false;pts.forEach(pt=>{if(!pt){pen=false;return}path+=(pen?"L":"M")+pt[0]+","+pt[1];pen=true});
+   s+=`<path d="${path}" fill="none" stroke="${COL[e]}" stroke-width="2" ${e==="TIM"?'stroke-dasharray="6 4"':""}/>`;
+   pts.forEach(pt=>{if(pt)s+=e==="TIM"?`<rect x="${pt[0]-4}" y="${pt[1]-4}" width="8" height="8" fill="${COL[e]}" stroke="var(--bg)" stroke-width="2"/>`:`<circle cx="${pt[0]}" cy="${pt[1]}" r="4.5" fill="${COL[e]}" stroke="var(--bg)" stroke-width="2"/>`});
+   const last=[...pts].reverse().find(Boolean);if(last)labs.push({e,x:last[0]+10,y:last[1]+4})});
+  if(labs.length===2&&Math.abs(labs[0].y-labs[1].y)<16){const [a,b]=labs[0].y<=labs[1].y?[labs[0],labs[1]]:[labs[1],labs[0]];const mid=(a.y+b.y)/2;a.y=mid-8;b.y=mid+8}
+  labs.forEach(l=>s+=`<text class="lbl" x="${l.x}" y="${l.y}" fill="${COL[l.e]}">${l.e}</text>`);
+  YRS.forEach((yy,i)=>{s+=`<rect data-i="${i}" x="${x(i)-Math.max(10,w/n/2)}" y="${m.t}" width="${Math.max(20,w/n)}" height="${h}" fill="transparent"/>`});
+  svg.innerHTML=s;
+  svg.querySelectorAll("rect[data-i]").forEach(r=>{r.onmousemove=ev=>{const i=+r.dataset.i;showTip(ev,`<b>${YRS[i]}${S.q?" · "+S.q+"T":""}</b>`+ser.map(({e,p})=>`<br>${e}: ${p[i].v==null?"sem dados":pct(p[i].v)+" de "+p[i].n+" perguntas"}`).join(""))};r.onmouseleave=hideTip});};
+ new ResizeObserver(chart).observe(svg);
+
+ // heatmap
+ const heat=()=>{const f=Q.filter(q=>qe(q)&&(S.h==="tri"?qy(q):qq(q)));
+  const cols=S.h==="ano"?YRS:["1","2","3","4"], key=q=>S.h==="ano"?yr(q.c):qt(q.c), lab=c=>S.h==="ano"?c:c+"T";
+  $("s2sub").textContent=S.h==="ano"?`Parcela das perguntas de cada ano por tema principal${S.q?", só nas calls do "+S.q+"T":""}. Mais escuro, mais o tema dominou o ano.`:`Parcela das perguntas de cada trimestre do ano por tema principal, somando ${S.y?"as calls de "+S.y:"todos os anos"}. Mostra o que volta sempre na mesma época (o 4T é a call do resultado anual e do guidance).`;
+  const tot=Object.fromEntries(cols.map(c=>[c,f.filter(q=>key(q)===c).length]));
+  let temas=Object.keys(TEMA).filter(t=>f.some(q=>q.t===t)).sort((a,b)=>f.filter(q=>q.t===b).length-f.filter(q=>q.t===a).length);
+  const nAll=temas.length;if(!S.all)temas=temas.slice(0,10);$("hAll").hidden=nAll<=10;$("hAll").textContent=S.all?"Ver só os 10 principais":`Ver todos os temas (${nAll})`;
+  const hm=$("heat");hm.style.gridTemplateColumns=`minmax(9em,13em) repeat(${cols.length},minmax(${S.h==="ano"?44:70}px,1fr))`;
+  let hh=`<div></div>`+cols.map(c=>`<div class="h">${lab(c)}<br><span class="note">${tot[c]||0}</span></div>`).join("");
+  temas.forEach(t=>{hh+=`<div class="l">${esc(TEMA[t])}</div>`+cols.map(c=>{const nn=f.filter(q=>q.t===t&&key(q)===c).length,sh=tot[c]?nn/tot[c]:0,a=Math.min(1,sh/.25);return`<div class="c" data-t="${t}" data-c="${c}" style="background:color-mix(in srgb,var(--brand) ${Math.round(a*100)}%,var(--panel));color:${a>.55?"var(--bg)":"var(--ink)"}">${nn?pct(sh):""}</div>`}).join("")});
+  hm.innerHTML=hh;
+  hm.querySelectorAll("[data-t]").forEach(d=>{d.onmousemove=e=>{const c=d.dataset.c,nn=f.filter(q=>q.t===d.dataset.t&&key(q)===c).length;showTip(e,`<b>${esc(TEMA[d.dataset.t])}, ${lab(c)}</b><br>${nn} de ${tot[c]} perguntas${S.e?" ("+S.e+")":""}`)};d.onmouseleave=hideTip});};
+ $("hAll").onclick=()=>{S.all=!S.all;heat()};
+
+ // banks
+ const banks=()=>{const f=Q.filter(q=>qe(q)&&qq(q)&&qy(q)&&q.b!=="a confirmar"&&q.b!=="Webcast");
+  const B={};f.forEach(q=>(B[q.b]=B[q.b]||[]).push(q));
+  const list=Object.entries(B).filter(([b,a])=>a.length>=6).sort((a,b)=>sc(b[1])-sc(a[1]));
+  $("banks").innerHTML=list.length?list.map(([b,a])=>`<div class="row"><span>${esc(b)}</span><div class="bb">${EMP.filter(e=>!S.e||S.e===e).map(e=>{const x=a.filter(q=>q.e===e);return`<div class="ln"><div class="trk"><div class="fill" style="width:${x.length?sc(x)*100:0}%;background:${COL[e]}"></div></div><span class="v">${x.length?pct(sc(x))+" · "+x.length:"–"} ${e}</span></div>`}).join("")}</div></div>`).join(""):`<p class="note">Poucas perguntas neste recorte.</p>`;};
+
+ // list
+ $("fT").innerHTML=`<option value="">Tema: todos</option>`+Object.keys(TEMA).filter(t=>Q.some(q=>q.t===t)).map(t=>`<option value="${t}">${esc(TEMA[t])}</option>`).join("");
+ $("fB").innerHTML=`<option value="">Banco: todos</option>`+[...new Set(Q.map(q=>q.b))].sort().map(b=>`<option>${esc(b)}</option>`).join("");
+ const order=q=>+yr(q.c)*10+ +qt(q.c);
+ const list=()=>{const s=$("q").value.toLowerCase(),t=$("fT").value,b=$("fB").value,a=$("fA").value;
+  const r=Q.filter(q=>qe(q)&&qq(q)&&qy(q)&&(!s||(q.p+" "+q.r+" "+q.m.join(" ")).toLowerCase().includes(s))&&(!t||q.t===t||q.ts.includes(t))&&(!b||q.b===b)&&(a===""||q.ta===+a)).sort((x,y)=>order(y)-order(x));
+  $("count").textContent=`${r.length} perguntas${r.length>S.lim?", mostrando as "+S.lim+" mais recentes":""}`;$("more").hidden=r.length<=S.lim;
+  $("list").tBodies[0].innerHTML=r.slice(0,S.lim).map(q=>`<tr><td><span class="dot${q.e==="TIM"?" sq":""}" style="background:${COL[q.e]}"></span>${esc(q.e)} ${esc(q.c)}</td><td>${esc(q.b)}${q.bc?' <span class="note">(a confirmar)</span>':""}</td><td>${esc(TEMA[q.t]||q.t)}</td><td>${esc(q.p)}</td><td>${esc(q.r)}</td><td><span class="pill ${q.ta<0?"neg":q.ta>0?"pos":""}">${TA[q.ta]}</span><br><span class="note">resposta ${esc(TG[q.tg])}</span></td></tr>`).join("");};
+ ["q","fT","fB","fA"].forEach(i=>$(i).addEventListener("input",()=>{S.lim=25;list()}));$("more").onclick=()=>{S.lim+=50;list()};
+ addEventListener("claude:export",e=>e.detail.setRows("#list",Q.map(q=>({Empresa:q.e,Call:q.c,Banco:q.b,Tema:TEMA[q.t]||q.t,Pergunta:q.p,Resposta:q.r,"Tom do analista":TA[q.ta],"Tom da gestão":TG[q.tg]}))));
+
+ const top=()=>{const f=Q.filter(q=>qe(q)&&qq(q)&&qy(q));if(!f.length){$("top").innerHTML="";return}
+  const nc=new Set(f.map(q=>q.e+q.c)).size, cnt={};f.forEach(q=>cnt[q.t]=(cnt[q.t]||0)+1);
+  const ts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  $("top").innerHTML=ts.map(([t,n],i)=>{const a=f.filter(q=>q.t===t),mc={};a.forEach(q=>q.m.forEach(m=>{const k=m.trim().toLowerCase();if(k)mc[k]=(mc[k]||0)+1}));
+   const mets=Object.entries(mc).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0]);
+   const ex=a.slice().sort((x,y)=>order(y)-order(x)).slice(0,2);
+   return`<div class="card${i?"":" first"}"><h3>${i?i+1+"º":"Tema mais frequente"}: ${esc(TEMA[t]||t)}</h3><div><span class="big">${pct(n/f.length)}</span> das perguntas · ${(n/nc).toFixed(1).replace(".",",")} por call · ${pct(sc(a))} céticas</div>${mets.length?`<div class="note">Métricas mais citadas: ${mets.map(esc).join(", ")}</div>`:""}<ul>${ex.map(q=>`<li>${esc(q.p)} <span class="note">(${esc(q.e)} ${esc(q.c)})</span></li>`).join("")}</ul></div>`}).join("");
+  $("topsub").textContent=`Em média, ${(f.length/nc).toFixed(1).replace(".",",")} perguntas por call no recorte (${nc} calls). Abaixo, os temas mais frequentes com exemplos recentes e, depois, todas as perguntas.`;};
+ const all=()=>{cmp();chart();heat();banks();top();list()};
+ seg("sE","e",all);seg("sQ","q",all);seg("sM","m",chart);seg("sH","h",heat);all();
+
+ const cl=e=>D.calls.filter(c=>c.e===e).map(c=>c.call), miss=["1T22","3T23"].filter(c=>!cl("TIM").includes(c));
+ const aud=e=>D.calls.filter(c=>c.e===e&&/udio/.test(c.fonte)).map(c=>c.call);
+ $("foot").innerHTML=`<b>Fontes.</b> Teleconferências de resultado nos sites de RI da Vivo (ri.telefonica.com.br) e da TIM (ri.tim.com.br). Vivo: ${cl("Vivo").length} calls; de ${esc(aud("Vivo")[0]||"")} a ${esc(aud("Vivo").slice(-1)[0]||"")} só havia áudio, transcrito automaticamente, e 2026 vem da transcrição oficial. TIM: ${cl("TIM").length} calls, quase todas com transcrição oficial; ${esc(aud("TIM").join(", "))} só tinham áudio ou vídeo e foram transcritas automaticamente${miss.length?`; ${esc(miss.join(" e "))} não têm call publicada no RI`:""}. Em 2016 e 2017 a TIM fazia uma call em português e outra em inglês; as duas entram no mesmo trimestre.<br><b>Método.</b> Classificação de tema e tom feita pelo Claude com uma régua fixa: pergunta cética parte de um risco, piora ou desconfiança; resposta vaga não traz número nem compromisso. Bancos marcados "a confirmar" vêm de nomes mal transcritos. <b>Cuidado ao comparar:</b> em 2020 trechos do áudio da Vivo se perderam (as respostas sem trecho audível contam como vagas) e a transcrição oficial mais completa pode mudar o nível das séries. Na TIM, as calls com transcrição oficial foram classificadas a partir de trechos resumidos do Q&amp;A e a TIM ainda não passou pela amostra de validação: compare mais a direção das linhas do que o nível entre as duas empresas. Anos com menos de 4 perguntas no recorte ficam sem ponto no gráfico.`;
+}).catch(()=>{$("lede").textContent="Não foi possível carregar os dados."});
+}
+</script>
+</body>
+</html>

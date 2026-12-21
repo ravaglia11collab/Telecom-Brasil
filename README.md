@@ -20,6 +20,7 @@ Usa só fontes gratuitas (Anatel Dados Abertos e relações com investidores das
 | `data.json` → `cadeia` | Cadeia de valor, quem paga o quê a quem, regulação de preço e linha do tempo (`scripts/cadeia.py`). Abas **Cadeia de valor** (`#cadeia`) e **Preços e planos hoje**. |
 | `data.json` → `kpiQ` | ARPU, churn, bases e receita trimestrais de 1T24 a 3T26, com fonte por número. Montado por `scripts/merge_kpiq.py`. |
 | `data.json` → `mav` | Transações de provedores usadas no valuation dos alvos, caixa dos compradores e EBITDA dos provedores listados. Montado por `scripts/merge_mav.py`. |
+| `calls/` | Página **Calls de resultado**: tom e temas das perguntas dos analistas nas teleconferências da Vivo e da TIM desde 2016 (`calls/index.html` lê `calls/data.json`). Classificação feita pelo Claude a partir das transcrições e áudios do RI das empresas. |
 | `scripts/` | Scripts Python que baixam e montam os dados da Anatel e dos RIs (veja `scripts/README.md`). Não são necessários para ver o site. |
 | `.github/workflows/update.yml` | Atualização automática diária (veja "Atualização automática" abaixo). |
 | `.nojekyll` | Arquivo vazio que avisa o GitHub Pages para publicar os arquivos como estão. Não apague. |
