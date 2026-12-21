@@ -52,6 +52,9 @@ svg{display:block;width:100%;overflow:visible}
 .banks .fill{height:100%;border-radius:0 4px 4px 0}
 .banks .v{color:var(--mut);font-size:13px}
 .leg{display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 22px}
+.sm h3{font-size:14px;margin:0 0 2px;color:var(--brand)}
+.sm .note{margin:0 0 4px}
 .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 22px}
 .top .card{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:12px 14px;font-size:14px}
 .top .card.first{background:var(--panel)}
@@ -102,6 +105,12 @@ footer{padding:22px 0 44px;font-size:13px;color:var(--mut);max-width:90ch}
 <span class="seg" id="sH"><button data-v="ano">Por ano</button><button data-v="tri">Por trimestre do ano</button></span></div>
 <div class="scroll"><div class="heat" id="heat"></div></div>
 <p><button class="more" id="hAll" type="button">Ver todos os temas</button></p>
+</section>
+
+<section>
+<div class="sh"><div><h2>Temas ano a ano</h2><p class="sub" id="s3sub">Parcela das perguntas de cada ano dedicada a cada tema, um gráfico por tema, na mesma escala. Os 8 temas mais frequentes no recorte.</p></div>
+<div class="leg"><span><span class="dot" style="background:var(--Vivo)"></span>Vivo</span><span><span class="dot sq" style="background:var(--TIM)"></span>TIM, tracejado</span></div></div>
+<div class="sm" id="sm"></div>
 </section>
 
 <section>
@@ -216,7 +225,25 @@ fetch("data.json").then(r=>r.json()).then(D=>{
    const ex=a.slice().sort((x,y)=>order(y)-order(x)).slice(0,2);
    return`<div class="card${i?"":" first"}"><h3>${i?i+1+"º":"Tema mais frequente"}: ${esc(TEMA[t]||t)}</h3><div><span class="big">${pct(n/f.length)}</span> das perguntas · ${(n/nc).toFixed(1).replace(".",",")} por call · ${pct(sc(a))} céticas</div>${mets.length?`<div class="note">Métricas mais citadas: ${mets.map(esc).join(", ")}</div>`:""}<ul>${ex.map(q=>`<li>${esc(q.p)} <span class="note">(${esc(q.e)} ${esc(q.c)})</span></li>`).join("")}</ul></div>`}).join("");
   $("topsub").textContent=`Em média, ${(f.length/nc).toFixed(1).replace(".",",")} perguntas por call no recorte (${nc} calls). Abaixo, os temas mais frequentes com exemplos recentes e, depois, todas as perguntas.`;};
- const all=()=>{cmp();chart();heat();banks();top();list()};
+ const smv=[];
+ const sm=()=>{const f=Q.filter(q=>qe(q)&&qq(q));const cnt={};f.forEach(q=>cnt[q.t]=(cnt[q.t]||0)+1);
+  const ts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);const E=EMP.filter(e=>!S.e||S.e===e);
+  const tot={};E.forEach(e=>YRS.forEach(y=>tot[e+y]=f.filter(q=>q.e===e&&yr(q.c)===y).length));
+  const val=(t,e,y)=>tot[e+y]>=4?f.filter(q=>q.t===t&&q.e===e&&yr(q.c)===y).length/tot[e+y]:null;
+  let mx=0;ts.forEach(t=>E.forEach(e=>YRS.forEach(y=>{const v=val(t,e,y);if(v>mx)mx=v})));const top=Math.max(.1,Math.ceil(mx*10)/10);
+  $("s3sub").textContent=`Parcela das perguntas de cada ano dedicada a cada tema${S.q?", só nas calls do "+S.q+"T":""}. Um gráfico por tema, todos na mesma escala (0 a ${Math.round(top*100)}%). Os 8 temas mais frequentes no recorte.`;
+  $("sm").innerHTML=ts.map((t,k)=>`<div><h3>${esc(TEMA[t])}</h3><p class="note">${pct(cnt[t]/f.length)} das perguntas no período</p><svg id="sm${k}" height="130"></svg></div>`).join("");
+  smv.length=0;
+  ts.forEach((t,k)=>{const svg=$("sm"+k);const draw=()=>{const W=svg.clientWidth,H=130,m={l:30,r:8,t:8,b:20},w=W-m.l-m.r,h=H-m.t-m.b,n=YRS.length;const x=i=>m.l+i*w/(n-1),y=v=>m.t+h-v/top*h;
+   let o="";[0,top/2,top].forEach(v=>o+=`<line x1="${m.l}" x2="${m.l+w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="ax" x="${m.l-4}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`);
+   [0,Math.floor((n-1)/2),n-1].forEach(i=>o+=`<text class="ax" x="${x(i)}" y="${H-4}" text-anchor="middle">${YRS[i]}</text>`);
+   if(S.y){const i=YRS.indexOf(S.y);o+=`<rect x="${x(i)-6}" y="${m.t}" width="12" height="${h}" fill="var(--gold)" opacity=".2"/>`}
+   E.forEach(e=>{let d="",pen=false;YRS.forEach((yy,i)=>{const v=val(t,e,yy);if(v==null){pen=false;return}d+=(pen?"L":"M")+x(i)+","+y(v);pen=true});o+=`<path d="${d}" fill="none" stroke="${COL[e]}" stroke-width="2" ${e==="TIM"?'stroke-dasharray="5 3"':""}/>`});
+   YRS.forEach((yy,i)=>o+=`<rect data-i="${i}" x="${x(i)-w/n/2}" y="${m.t}" width="${w/n}" height="${h}" fill="transparent"/>`);
+   svg.innerHTML=o;svg.querySelectorAll("rect[data-i]").forEach(r=>{r.onmousemove=ev=>{const yy=YRS[+r.dataset.i];showTip(ev,`<b>${esc(TEMA[t])}, ${yy}</b>`+E.map(e=>{const v=val(t,e,yy);return`<br>${e}: ${v==null?"sem dados":pct(v)+" de "+tot[e+yy]+" perguntas"}`}).join(""))};r.onmouseleave=hideTip})};
+   draw();smv.push(draw)});};
+ new ResizeObserver(()=>smv.forEach(f=>f())).observe($("sm"));
+ const all=()=>{cmp();chart();heat();sm();banks();top();list()};
  seg("sE","e",all);seg("sQ","q",all);seg("sM","m",chart);seg("sH","h",heat);all();
 
  const cl=e=>D.calls.filter(c=>c.e===e).map(c=>c.call), miss=["1T22","3T23"].filter(c=>!cl("TIM").includes(c));
